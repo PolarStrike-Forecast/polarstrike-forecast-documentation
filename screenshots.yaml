@@ -1,0 +1,58 @@
+# Screenshots the documentation pass captures from the seeded local stack (4 free Forecast sources).
+# Each entry also captures the dark variant (<file>-dark.png).
+- file: forecast-sources-inventory.png
+  route: /console/forecast/sources
+  wait_for: "table[aria-label='Intelligence source operations'] tr:has-text('Feodo Tracker botnet C2s (abuse.ch)'):has(:text-is('Active'))"
+  steps:
+    - {wait_for: "table[aria-label='Intelligence source operations'] tr:has-text('MITRE ATT&CK Enterprise'):has(:text-is('Active'))"}
+    - {wait_for: "table[aria-label='Intelligence source operations'] tr:has-text('MITRE ATT&CK ICS'):has(:text-is('Active'))"}
+    - {wait_for: "table[aria-label='Intelligence source operations'] tr:has-text('MITRE ATT&CK Mobile'):has(:text-is('Active'))"}
+  alt: "The Sources inventory listing the four free catalog sources as active, including MITRE ATT&CK Enterprise and Feodo Tracker botnet C2s (abuse.ch)"
+  caption: "The Sources inventory after the four free sources are active."
+- file: forecast-home-overview.png
+  route: /console/forecast
+  wait_for: "role=region[name='Priority brief']"
+  steps: []
+  alt: "Forecast Home with Priority brief, My work and Work to review"
+  caption: "Home groups urgent intelligence conditions and assigned work."
+- file: forecast-source-workspace.png
+  route: /console/forecast/sources
+  wait_for: "table[aria-label='Intelligence source operations'] tr:has-text('Feodo Tracker botnet C2s (abuse.ch)'):has(:text-is('Active'))"
+  steps:
+    - {click: "table[aria-label='Intelligence source operations'] tr:has-text('Feodo Tracker botnet C2s (abuse.ch)'):has(:text-is('Active'))"}
+    - {wait_for: "role=heading[name='Feodo Tracker botnet C2s (abuse.ch)']"}
+    - {wait_for: "text=Source controls"}
+  alt: "The source workspace of Feodo Tracker botnet C2s (abuse.ch) with source controls and the configuration sections"
+  caption: "The source workspace with Validate, lifecycle and Run now controls."
+- file: forecast-work-queue.png
+  route: /console/forecast/queue
+  wait_for: "role=tab[name=/All work/][selected=true]"
+  steps:
+    - {wait_for: "table[aria-label='Intelligence work queue'] tbody tr[tabindex]"}
+  alt: "The All work tab and its queue of items"
+  caption: "Choose an item in All work to review its next action."
+- file: forecast-indicator-catalog.png
+  route: /console/forecast/explore?tab=catalog&kind=indicators
+  wait_for: "table[aria-label='Indicators'] tbody tr:has(:text-is('ip'))"
+  steps: []
+  alt: "An IP indicator in the Explore catalog with its type, value and review status"
+  caption: "The indicator catalog in Explore."
+- file: forecast-attack-coverage.png
+  route: /console/forecast/explore?tab=attack&mode=coverage
+  wait_for: "text=Coverage by tactic"
+  steps:
+    - {wait_for: "table a[href*='tab=results'][href*='q=T']"}
+  alt: "Forecast ATT&CK coverage by tactic and the visible technique references"
+  caption: "Select a tactic to inspect its techniques and supporting intelligence."
+- file: forecast-sharing-destinations.png
+  route: /console/forecast/sharing
+  wait_for: "table[aria-label='Destinations']"
+  steps: []
+  alt: "The Sharing page with the Destinations view and the sharing tabs"
+  caption: "Sharing opens on the Destinations view."
+- file: forecast-settings-clearances.png
+  route: /console/forecast/settings?tab=clearances
+  wait_for: "table[aria-label='Clearances'] tbody td:has-text('TLP:')"
+  steps: []
+  alt: "The Clearances tab listing users with their role tier and TLP ceiling"
+  caption: "Clearances in Forecast Settings."
