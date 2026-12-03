@@ -2,7 +2,7 @@
 description: "Diagnose the Forecast problems you are most likely to meet: empty pages, sources that do not collect, missing search results and refused AI."
 tags: [Forecast, Troubleshooting]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-21"
+updatedAt: "2026-12-01"
 ---
 
 # Troubleshoot Forecast
@@ -34,7 +34,7 @@ Start with the symptom. Each row names the check and the fix. Codes are explaine
 | Symptom | Check | Fix |
 | --- | --- | --- |
 | Results mention pending changes or omitted records | Read the freshness notice on the affected result list | Check projection status in the affected realm and refresh after recent changes have been projected. See [Search freshness and the read plane](concepts/read-plane.md). |
-| Explore ranks by keyword | The notice gives the reason, such as `EMBEDDINGS_NOT_CONFIGURED` | Use the keyword results or ask an administrator to review the embedding assignment. On older servers that refuse the search, use **Query** or **Catalog**. |
+| Search by meaning ranks by keyword | The notice gives the reason, such as `EMBEDDINGS_NOT_CONFIGURED` | Use the keyword results or ask an administrator to review the embedding assignment. On older servers that refuse the search, search in Discover. |
 | Indicators are not matched in Atlas | Their review status | Only **Published** indicators reach Atlas and TAXII. See [Curate indicators and objects](intelligence/catalog.md) |
 
 ## Forecast AI is refused

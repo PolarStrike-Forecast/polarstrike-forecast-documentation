@@ -7,7 +7,7 @@ updatedAt: "2026-11-20"
 
 # Filter noise with warninglists
 
-A warninglist holds known-good values, such as your own address space or popular domains. When an incoming or manually added indicator matches an enabled list, Forecast tags it `warninglist` so you can filter it as a likely false positive. Open **Direct & Collect** > **Sources** and select **Data quality**.
+A warninglist holds known-good values, such as your own address space or popular domains. When an incoming or manually added indicator matches an enabled list, Forecast tags it `warninglist` so you can filter it as a likely false positive. Open **Collection** > **Sources** and select **Known good values**.
 
 ## Before you begin
 

@@ -7,7 +7,7 @@ updatedAt: "2026-11-20"
 
 # Set up a delivery destination
 
-A destination is a governed lane that delivers intelligence: a pull, a push, an export or a handoff to another PolarStrike product. A destination is bound to one audience and must pass a test before it can be activated. Open **Produce & Share** > **Sharing**, or press `g` then `d`. **Destinations** opens first.
+A destination is a governed lane that delivers intelligence: a pull, a push, an export or a handoff to another PolarStrike product. A destination is bound to one audience and must pass a test before it can be activated. Open **Sharing**. **Destinations** opens first.
 
 ## Before you begin
 

@@ -2,12 +2,12 @@
 description: "Read the collection plan across active requirements and create, task and track collection tasks."
 tags: [Forecast, Collection plan, Requirements]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-01"
 ---
 
 # Task collection from the collection plan
 
-The collection plan shows directed collection across every active requirement: what each requirement needs, which sources are tasked, and where collection is blocked or overdue. Open **Direct & Collect** > **Requirements** and select the **Collection plan** tab.
+The collection plan shows directed collection across every active requirement: what each requirement needs, which sources are tasked, and where collection is blocked or overdue. Open **Collection** > **Requirements** and select the **Collection plan** tab.
 
 ## Before you begin
 
@@ -43,7 +43,7 @@ With no active requirement, the plan shows **No directed collection work** and *
 
 ## Move a task through its lifecycle
 
-Task states are `draft`, `approved`, `queued`, `in_progress`, `blocked`, `satisfied` and `cancelled`. The task actions approve, queue, start, block (with a **Blockage reason**), resume, satisfy, cancel and reopen it. **Retask** creates follow-up collection work from a failed or insufficient task. A failed collection task appears in the Work Queue under **Collection failures**.
+Task states are `draft`, `approved`, `queued`, `in_progress`, `blocked`, `satisfied` and `cancelled`. The task actions approve, queue, start, block (with a **Blockage reason**), resume, satisfy, cancel and reopen it. **Retask** creates follow-up collection work from a failed or insufficient task. A failed collection task stands under **Needs you** on Home.
 
 ## Troubleshooting
 
@@ -56,4 +56,4 @@ Task states are `draft`, `approved`, `queued`, `in_progress`, `blocked`, `satisf
 
 * [Define an intelligence requirement](requirements.md)
 * [Add a source](add-a-source.md)
-* [Resolve work in the Work Queue](../overview/work-queue.md)
+* [Read the Home view](../overview/home.md)

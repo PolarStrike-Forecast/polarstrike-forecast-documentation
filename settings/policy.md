@@ -2,7 +2,7 @@
 description: "Change a Forecast policy section through draft, simulation, independent approval and publication, and restore an earlier version."
 tags: [Forecast, Settings, Policy]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-01"
 ---
 
 # Change Forecast policy
@@ -64,4 +64,3 @@ Open the version history, select a version and **Restore**. **Draft the restore*
 
 * [Use the runtime controls](runtime-controls.md)
 * [Manage retention and legal holds](retention.md)
-* [Ask Forecast a question](../intelligence/ask-forecast.md)

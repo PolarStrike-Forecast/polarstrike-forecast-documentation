@@ -2,7 +2,7 @@
 description: "Every Forecast permission, what it allows, and which built-in roles hold it."
 tags: [Forecast, Reference, Permissions]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-01"
 ---
 
 # Permissions
@@ -13,13 +13,13 @@ Forecast checks a named permission on every route. A route that maps to no permi
 
 | Permission | Allows | Roles that hold it |
 | --- | --- | --- |
-| `forecast:read` | Open Forecast; read indicators, sources, sightings, sharing and settings; jobs monitor; Explore and Match values; requirements, investigations and reports | All four built-in roles |
+| `forecast:read` | Open Forecast; read indicators, sources, sightings, sharing and settings; jobs monitor; Discover and value lookup; requirements, investigations and reports | All four built-in roles |
 | `forecast:manage` | Create and delete indicators, objects, feeds and reports; edit sources and their lifecycle; investigations and requirements; organizations and organizational context; Watch in SIEM | `realm_owner`, `security_admin`, `security_analyst` |
 | `forecast:publish` | Publish staged indicators, objects and reports; reinstate (unrevoke) indicators and objects; seal, schedule and release reports; decide automation proposals | `realm_owner`, `security_admin`, `security_analyst` |
 | `forecast:review` | Review decisions on reports, review comments, approvals, requirement answers and investigation attachments | `realm_owner`, `security_admin` |
 | `forecast:share` | Audiences, destinations, trusted circles, subscriptions, packages, publication policy previews, object grants, exports and STIX downloads, investigation snapshots | `realm_owner`, `security_admin`, `security_analyst` |
 | `forecast:admin_clearances` | Set other users' clearances | `realm_owner`, `security_admin` |
-| `forecast:intelligence.read` | Work Queue, intelligence profiles, watches | `realm_owner`, `security_admin`, `security_analyst`, `auditor` |
+| `forecast:intelligence.read` | Decisions, intelligence profiles, watches | `realm_owner`, `security_admin`, `security_analyst`, `auditor` |
 | `forecast:intelligence.assert` | Add evidence, relationships, sightings and verdicts; start the ledger migration | `realm_owner`, `security_admin`, `security_analyst` |
 | `forecast:intelligence.review` | Review assertions, identity candidates and conflicts | `realm_owner`, `security_admin`, `security_analyst` |
 | `forecast:intelligence.resolve` | Edit resolved fields, override signals, resolve conflicts, merge, split and revert, resolve identity reviews | `realm_owner`, `security_admin`, `security_analyst` |
@@ -38,7 +38,7 @@ Forecast checks a named permission on every route. A route that maps to no permi
 | `forecast:settings.export` | Export signed settings evidence | `realm_owner`, `security_admin`, `auditor` |
 | `forecast:settings.emergency` | Activate the emergency stop and recover the runtime | `realm_owner`, `security_admin` |
 | `forecast:retention.manage` | Create and release legal holds | `realm_owner`, `security_admin` |
-| `forecast:ai.use` | Ask Forecast and AI drafting | `realm_owner`, `security_admin`, `security_analyst` |
+| `forecast:ai.use` | AI drafting | `realm_owner`, `security_admin`, `security_analyst` |
 | `forecast:reference.load` | Load the reference scenario | `realm_owner`, `security_admin` |
 
 `super_admin` holds every permission.

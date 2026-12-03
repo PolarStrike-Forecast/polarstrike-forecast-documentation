@@ -2,7 +2,7 @@
 description: "Resolve unresolved identities, merge and split canonical identities, revert a decision, and decide conflicting assertions."
 tags: [Forecast, Identity resolution, Conflicts]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-01"
 ---
 
 # Resolve identities and conflicts
@@ -13,13 +13,13 @@ Different sources name the same thing differently, and sometimes they disagree. 
 
 * `forecast:intelligence.resolve` for every decision on this page. Splitting also needs `forecast:provenance.read`. See [Permissions](../reference/permissions.md).
 * A Forecast clearance that covers the evidence. See [Assign clearances](../settings/clearances.md).
-* Identity and conflict tasks in the [Work Queue](../overview/work-queue.md).
+* An identity or a conflict under **Needs you** on [Home](../overview/home.md).
 
 The `forecast.intelligence` `identity_resolution_mode` policy is `review_ambiguous` by default: unambiguous matches resolve automatically and ambiguous ones become identity reviews.
 
 ## Resolve an unresolved identity
 
-1. In the Work Queue, open the **Identity** tab and select **Resolve identity**.
+1. On Home, open the item under **Needs you**.
 2. The sheet **Resolve intelligence identity** shows the **Subject type** and the **Unresolved subject key**.
 3. Choose **Link existing** to attach the assertions to an identity of the same type. Search, review candidates (an **Identifier match** badge marks exact identifier matches) and their **Supporting assertions**.
 4. Or choose **Create new** and enter the **Canonical display name**.
@@ -47,7 +47,7 @@ In the profile **Identity** section, open the decision and select revert. The pr
 
 ## Decide a conflict
 
-Open the profile from the Work Queue **Conflicts** tab and pick the decision in **Conflicts**:
+On Home, open the conflict under **Needs you**, open its profile, and pick the decision in **Conflicts**:
 
 | Decision | Use it when |
 | --- | --- |
@@ -55,9 +55,9 @@ Open the profile from the Work Queue **Conflicts** tab and pick the decision in 
 | **Accept ambiguity** | The evidence does not settle it. Every competing assertion is kept |
 | **Dismiss** (**Dismiss conflict**) | The assertions do not contradict |
 
-Use **Reopen conflict** on a closed conflict when new evidence or a changed condition warrants another review. Enter the reason. The conflict returns to the Work Queue and **Activity** retains both the closure and reopening decisions. Reopening preserves the current field resolution until a reviewer records a new decision. If the close decision changed while the form was open, refresh the profile before deciding again.
+Use **Reopen conflict** on a closed conflict when new evidence or a changed condition warrants another review. Enter the reason. The conflict returns to **Needs you** and **Activity** retains both the closure and reopening decisions. Reopening preserves the current field resolution until a reviewer records a new decision. If the close decision changed while the form was open, refresh the profile before deciding again.
 
-Accept ambiguity and dismiss are also available as bulk decisions in the Work Queue. See [Resolve work in the Work Queue](../overview/work-queue.md).
+Accept ambiguity and dismiss are also available for several records at once. See [Read the Home view](../overview/home.md).
 
 ## Troubleshooting
 
@@ -70,5 +70,4 @@ Accept ambiguity and dismiss are also available as bulk decisions in the Work Qu
 ## Related
 
 * [Review an intelligence profile](intelligence-profile.md)
-* [Resolve work in the Work Queue](../overview/work-queue.md)
-* [Ask Forecast a question](ask-forecast.md)
+* [Read the Home view](../overview/home.md)

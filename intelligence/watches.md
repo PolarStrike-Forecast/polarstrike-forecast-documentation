@@ -2,12 +2,12 @@
 description: "Watch an intelligence identity and read every change other analysts and sources make to it."
 tags: [Forecast, Watches, Notifications]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-01"
 ---
 
 # Watch intelligence for changes
 
-A watch tells you when an identity you care about changes: a new version, new evidence, a decision, a sighting or a publication. Watches are personal; each one belongs to the analyst who started it. Open **Intelligence** > **Watches** to see yours.
+A watch tells you when an identity you care about changes: a new version, new evidence, a decision, a sighting or a publication. Watches are personal; each one belongs to the analyst who started it. Open **Analysis** > **Watches** to see yours.
 
 ## Before you begin
 
@@ -25,7 +25,7 @@ To stop, select **Watching** and then **Stop watching**, or **Keep watching** to
 
 ## Read your watches
 
-**Intelligence watches** lists the identities you watch with what each watches for. Select a row, or **Matches**, to see every change the watch matched. Only changes made by others after the watch started appear. With no watches, the page shows **No watches** and **Open Explore**.
+**Intelligence watches** lists the identities you watch with what each watches for. Select a row, or **Matches**, to see every change the watch matched. Only changes made by others after the watch started appear. With no watches, the page shows **No watches** and **Open Discover**.
 
 ## Other notifications
 
@@ -37,4 +37,4 @@ To stop, select **Watching** and then **Stop watching**, or **Keep watching** to
 ## Related
 
 * [Review an intelligence profile](intelligence-profile.md)
-* [Search intelligence in Explore](explore.md)
+* [Search intelligence in Discover](search.md)

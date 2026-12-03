@@ -7,7 +7,7 @@ updatedAt: "2026-11-20"
 
 # Add a source
 
-A source is a governed, versioned collection definition. It binds the endpoint, authentication, schedule, mapping, policy, quality thresholds, routing and alerting to an audited lifecycle. Open **Direct & Collect** > **Sources**, or press `g` then `s`.
+A source is a governed, versioned collection definition. It binds the endpoint, authentication, schedule, mapping, policy, quality thresholds, routing and alerting to an audited lifecycle. Open **Collection** > **Sources**.
 
 ## Before you begin
 

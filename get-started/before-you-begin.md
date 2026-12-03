@@ -2,7 +2,7 @@
 description: "Check the license, roles, clearance, network access and optional components Forecast needs before you connect a source."
 tags: [Forecast, Prerequisites, Access]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-21"
+updatedAt: "2026-12-01"
 ---
 
 # Before you begin
@@ -51,8 +51,8 @@ Credentials are never typed into a source. You store them in the platform secret
 
 | Component | What it adds | Without it |
 | --- | --- | --- |
-| A Forecast Indexer | Search projections for indicators, objects, relationships, sightings and the Work Queue, plus semantic search vectors | Supported lists show the current records your clearance allows. See [Search freshness and the read plane](../concepts/read-plane.md) |
-| An LLM for Forecast AI | **Ask Forecast** answers, merge proposals and report drafts | AI is refused with `FORECAST_AI_NOT_CONFIGURED`. AI is also off by default in the `forecast.ai` policy. See [Ask Forecast a question](../intelligence/ask-forecast.md) |
+| A Forecast Indexer | Search projections for indicators, objects, relationships, sightings and decisions, plus semantic search vectors | Supported lists show the current records your clearance allows. See [Search freshness and the read plane](../concepts/read-plane.md) |
+| An LLM for Forecast AI | Merge proposals and report drafts | AI is refused with `FORECAST_AI_NOT_CONFIGURED`. AI is also off by default in the `forecast.ai` policy. See [Change Forecast policy](../settings/policy.md) |
 | Atlas on the same Control Plane | Detection Rules from indicators, the `forecast_indicators` lookup, received intelligence | The Atlas lanes are not offered. See [Use Forecast intelligence in Atlas](../other-products/atlas.md) |
 
 ## Next steps

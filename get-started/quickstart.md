@@ -2,7 +2,7 @@
 description: "Assign your clearance, connect four free sources, run the first collection and publish the first indicators."
 tags: [Forecast, Quickstart, Sources]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-01"
 ---
 
 # Quickstart
@@ -25,7 +25,7 @@ The first clearance in a realm must be `admin` with `TLP:RED`. After that, nobod
 
 ## Add the four free sources
 
-Open **Sources** under **Direct & Collect** and select **Add source**. In **Connection template**, pick the template from the tab below. The template fills the source name, purpose, connector, wire format, trust class, interval and authentication header. Choose yourself as **Owner** and select **Create source draft**.
+Open **Sources** under **Collection** and select **Add source**. In **Connection template**, pick the template from the tab below. The template fills the source name, purpose, connector, wire format, trust class, interval and authentication header. Choose yourself as **Owner** and select **Create source draft**.
 
 {% tabs %}
 {% tab title="MITRE ATT&CK Enterprise" %}
@@ -49,7 +49,7 @@ The bundle is about 47 MiB, within the 128 MiB fetch limit. It populates attack 
 | Collection interval in minutes | `1440` (one day) |
 | Authentication | No authentication |
 
-A bundle of a few MB with industrial control system techniques, groups, malware and their relationships. Knowledge objects, not indicators. Add `ics` to the `forecast.taxonomies` `attack_domains` policy to measure ICS coverage. See [Analyze coverage, targeting and the graph](../intelligence/coverage-and-graph.md).
+A bundle of a few MB with industrial control system techniques, groups, malware and their relationships. Knowledge objects, not indicators. Add `ics` to the `forecast.taxonomies` `attack_domains` policy to measure ICS coverage. See [Browse the threat landscape](../intelligence/landscape.md).
 {% endtab %}
 
 {% tab title="MITRE ATT&CK Mobile" %}
@@ -99,10 +99,10 @@ The source header shows `active`, and **Configuration impact** shows the next ru
 
 In the workspace of an active source, select **Run now** (needs `forecast:source.run`). Open the run from **Run history** to see each stage, the counts of received, accepted, quarantined, rejected, duplicate and conflicting records, and the cursor. See [Operate sources and runs](../collect/operate-sources.md).
 
-## Clear the Work Queue and publish
+## Decide what was held and publish
 
-1. Open **Work Queue**. Records the collection policy held back appear under **Quarantine**. Select **Release** or **Reject**, give a rationale of 8 to 2,000 characters, and confirm.
-2. Open **Explore**, select the **Catalog** tab and the **Indicators** view. Collected indicators arrive **Staged**.
+1. Open **Sources** and choose **Held for review**. Records the collection policy held back stand here. Select **Release** or **Reject**, give a rationale of 8 to 2,000 characters, and confirm.
+2. Open **Indicators**. Collected indicators arrive **Staged**.
 3. Select the Feodo Tracker indicators, select **Bulk action**, choose **Publish (approve staged indicators)**, select **Preview changes**, then **Run on N records**.
 
 Published indicators are matchable, appear in the TAXII 2.1 collections within their marking, and reach Atlas through the `forecast_indicators` lookup. See [Use Forecast intelligence in Atlas](../other-products/atlas.md).
@@ -110,6 +110,6 @@ Published indicators are matchable, appear in the TAXII 2.1 collections within t
 ## Next steps
 
 * [Define an intelligence requirement](../collect/requirements.md)
-* [Search intelligence in Explore](../intelligence/explore.md)
+* [Search intelligence in Discover](../intelligence/search.md)
 * [Use Forecast intelligence in Atlas](../other-products/atlas.md)
 * [Automate indicator curation](../settings/automation-rules.md)

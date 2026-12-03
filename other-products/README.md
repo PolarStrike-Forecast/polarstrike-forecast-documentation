@@ -2,7 +2,7 @@
 description: "Every way Forecast exchanges intelligence with Atlas, Frontier, Polaris and other Forecast deployments, and what each needs."
 tags: [Forecast, Cross-product, Atlas, Federation]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-11-28"
 ---
 
 # Working with other products
@@ -21,7 +21,7 @@ Forecast is the threat intelligence store of the platform. Products composed in 
 | Packages to **Received Intelligence**, hunts and detection review | Forecast to Atlas | Forecast **Sharing**; Atlas **Received Intelligence**, Hunts, Detection Rules | A **PolarStrike product** destination |
 | Alert matches and **Promote to indicators** | Both ways | Atlas alert page, **Threat intelligence** section and action bar | `forecast:read`; `forecast:manage` to promote |
 | Verdicts and sightings | Atlas to Forecast | Atlas alerts and cases; Forecast handoff lanes and indicator sightings | A Forecast-authored Atlas rule |
-| Intelligence requests | Atlas to Forecast | Atlas alerts, incidents, cases and Discover; Forecast **Sharing** > **Product requests** | `discover:read` in Atlas; a Forecast clearance |
+| Intelligence requests | Atlas to Forecast | Atlas alerts, cases and Discover records; Forecast **Sharing** > **Product requests** | `discover:read` in Atlas; a Forecast clearance |
 | Federation over TAXII 2.1 | Forecast to Forecast | Source template **Federated PolarStrike Forecast** | An API key with the `taxii:read` scope on the peer |
 | Promote an AI security event | Frontier to Forecast | Frontier **Inspection** > **AI Indicators of Compromise** | `forecast:manage` |
 | Forecast-managed indicator store | Forecast to Polaris | Polaris **Threat intelligence** settings and intel view | Polaris mode **Auto** or **Forecast-managed** |

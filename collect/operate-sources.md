@@ -2,12 +2,12 @@
 description: "Read source health, edit a source, run it, inspect run evidence, retry or replay, respond to incidents, and quarantine or retire a source."
 tags: [Forecast, Sources, Runs, Incidents]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-01"
 ---
 
 # Operate sources and runs
 
-Once a source is active, the source workspace and the run workspace are where you keep collection healthy. Open **Direct & Collect** > **Sources** and select a source.
+Once a source is active, the source workspace and the run workspace are where you keep collection healthy. Open **Collection** > **Sources** and select a source.
 
 ## Before you begin
 
@@ -69,7 +69,7 @@ Actions on the run:
 
 ## Respond to an incident
 
-A failed run opens an **Operational incident** assigned to the source owner when **Alert on collection failure** is on, and a **Collection failure** task in the Work Queue. In the run workspace:
+A failed run opens an **Operational incident** assigned to the source owner when **Alert on collection failure** is on, and an item in **Needs you** on Home. In the run workspace:
 
 1. Select **Acknowledge** to record ownership while you investigate.
 2. Fix the cause and retry or replay. A successful governed retry resolves the incident.
@@ -100,7 +100,7 @@ Retirement is terminal. A retired source cannot be resumed; create a new source 
 
 * [Add a source](add-a-source.md)
 * [Measure source contribution](contribution.md)
-* [Resolve work in the Work Queue](../overview/work-queue.md)
+* [Read the Home view](../overview/home.md)
 
 ## Receive signed webhook or email deliveries
 

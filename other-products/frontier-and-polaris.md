@@ -2,7 +2,7 @@
 description: "Promote Frontier AI security events into Forecast indicators, and let Polaris read the Forecast-managed indicator store."
 tags: [Forecast, Frontier, Polaris, Cross-product]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-01"
 ---
 
 # Receive indicators from Frontier and Polaris
@@ -26,7 +26,7 @@ Frontier creates a Forecast indicator through the ordinary add-indicator path, t
 * An event that carries a SHA-256 observable becomes a `sha256` indicator.
 * An event without one is sent as type `ai_prompt_attack`, which Forecast does not accept as an indicator type. Forecast refuses it with `INDICATOR_TYPE_VALUE_MISMATCH` or `INDICATOR_VALUE_INVALID`, and Frontier shows the error.
 
-The new indicator follows the normal Forecast lifecycle: warninglists and automation rules run on it, and you review it in **Explore** > **Catalog** > **Indicators**. See [Curate indicators and objects](../intelligence/catalog.md).
+The new indicator follows the normal Forecast lifecycle: warninglists and automation rules run on it, and you review it in **Indicators**. See [Curate indicators and objects](../intelligence/catalog.md).
 
 ## Let Polaris read the Forecast indicator store
 

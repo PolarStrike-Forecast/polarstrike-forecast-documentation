@@ -2,7 +2,7 @@
 description: "The Forecast error codes you meet in the Console, what each means and how to fix it."
 tags: [Forecast, Reference, Errors]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-01"
 ---
 
 # Error codes
@@ -101,7 +101,7 @@ When Forecast refuses a request, the Console shows the server message, or the ac
 | `AUTOMATION_TLP_EXCEEDS_CLEARANCE`, `AUTOMATION_PROPOSAL_NOT_PENDING`, `AUTOMATION_PROPOSAL_REASON_REQUIRED` | Automation rule or proposal refused |
 | `ENRICHER_URL_BLOCKED`, `ENRICHER_AUTH_UNRESOLVED`, `ENRICHER_HTTP_REJECTED`, `ENRICHMENT_DAILY_BUDGET_EXHAUSTED` | Enrichment provider refused or the daily budget is spent |
 | `WARNINGLIST_CIDR_INVALID`, `WARNINGLIST_HOSTNAME_INVALID`, `WARNINGLIST_BUILTIN_CONTENT_IMMUTABLE` | Warninglist entry invalid or a built-in list edited |
-| `FORECAST_AI_DISABLED`, `FORECAST_AI_NOT_CONFIGURED`, `FORECAST_AI_TASK_DISABLED`, `FORECAST_AI_PROVIDER_NOT_APPROVED`, `FORECAST_AI_EXTERNAL_PROCESSING_DISABLED`, `FORECAST_AI_CLEARANCE_UNASSIGNED` | Forecast AI refused, see [Ask Forecast a question](../intelligence/ask-forecast.md) |
+| `FORECAST_AI_DISABLED`, `FORECAST_AI_NOT_CONFIGURED`, `FORECAST_AI_TASK_DISABLED`, `FORECAST_AI_PROVIDER_NOT_APPROVED`, `FORECAST_AI_EXTERNAL_PROCESSING_DISABLED`, `FORECAST_AI_CLEARANCE_UNASSIGNED` | Forecast AI refused, see [Change Forecast policy](../settings/policy.md) |
 
 ## Related
 

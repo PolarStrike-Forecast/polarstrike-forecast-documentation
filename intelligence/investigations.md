@@ -2,12 +2,12 @@
 description: "Create an investigation, define its scope, test hypotheses against evidence, get findings independently reviewed and conclude."
 tags: [Forecast, Investigations, Analysis]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-21"
+updatedAt: "2026-12-01"
 ---
 
 # Run an investigation
 
-An investigation directs analytical work from a bounded question to evidence-backed findings. It holds a versioned direction, collaborators, notebook sections, hypotheses, immutable evidence, findings, tasks, comments, a timeline, graph snapshots and an append-only decision ledger. Open **Intelligence** > **Investigations**, or press `g` then `i`.
+An investigation directs analytical work from a bounded question to evidence-backed findings. It holds a versioned direction, collaborators, notebook sections, hypotheses, immutable evidence, findings, tasks, comments, a timeline, graph snapshots and an append-only decision ledger. Open **Analysis** > **Investigations**.
 
 ## Before you begin
 
@@ -31,7 +31,7 @@ The **Lifecycle readiness** panel lists the server-enforced controls for the nex
 
 ## Create and activate
 
-1. Select **New draft** (or press `c` then `i`).
+1. Select **New investigation**.
 2. Enter the **Title**, **Analytic objective**, **Working summary**, **Handling** (marking), **Priority** (**Critical**, **High**, **Medium**, **Low**), **Due time**, an optional **Primary requirement** and the **Lead analyst**.
 3. In **Analyst notebook**, add a section of kind `scope` and describe what the investigation covers. Other section kinds are `timeline`, `analysis`, `assessment`, `gaps`, `next_steps` and `custom`.
 4. Select **Activate**.
@@ -51,7 +51,7 @@ A requirement can also create an investigation: in the requirement workspace sel
 | **Analysis tasks** | **Add task**. Task states: `in_progress`, `blocked`, `completed`, `cancelled` |
 | **Review comments** | **Add comment** on the investigation or any part of it |
 
-In **Direction**, select **Find evidence in Explore**. Search, select the records to cite, then choose **Cite selected evidence**. The sheet opens with this investigation selected. You can also add indicators in bulk from the catalog with **Add to investigation**. See [Run bulk actions and exports](../overview/jobs.md).
+In **Direction**, select **Find evidence**. Search, select the records to cite, then choose **Cite selected evidence**. The sheet opens with this investigation selected. You can also add indicators in bulk from the catalog with **Add to investigation**. See [Run bulk actions and exports](../overview/jobs.md).
 
 ## Draft and review findings
 

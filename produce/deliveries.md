@@ -2,12 +2,12 @@
 description: "Follow deliveries in the delivery ledger, retry or cancel them, record acknowledgements, and withdraw a package and its deliveries."
 tags: [Forecast, Sharing, Deliveries, Withdrawal]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-01"
 ---
 
 # Track deliveries and withdraw packages
 
-Every delivery is recorded in the delivery ledger with its destination, state, attempts, acknowledgements and an integrity digest. When something delivered was wrong, withdrawal recalls it from the destinations that support recall and records the correction. Open **Produce & Share** > **Sharing** and select **Delivery ledger**.
+Every delivery is recorded in the delivery ledger with its destination, state, attempts, acknowledgements and an integrity digest. When something delivered was wrong, withdrawal recalls it from the destinations that support recall and records the correction. Open **Sharing** and select **Delivery ledger**.
 
 ## Before you begin
 
@@ -27,7 +27,7 @@ Each row shows the **Subject**, **Destination**, **State**, **Execution**, **Ack
 | `sending` | Dispatch started; the transport outcome will be recorded |
 | `succeeded` | Delivered |
 | `partial` | Some attempts failed |
-| `failed` | Delivery failed. A **Delivery failure** task appears in the Work Queue |
+| `failed` | Delivery failed. It stands under **Needs you** on Home |
 | `cancelled` | Cancelled before dispatch |
 | `withdrawn` | Withdrawn with its package |
 
@@ -72,4 +72,4 @@ Atlas receivers support recall: an untouched planned hunt is archived, and a rec
 
 * [Build and seal a package](packages.md)
 * [Set up a delivery destination](destinations.md)
-* [Resolve work in the Work Queue](../overview/work-queue.md)
+* [Read the Home view](../overview/home.md)

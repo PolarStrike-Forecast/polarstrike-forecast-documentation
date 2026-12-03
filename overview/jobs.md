@@ -2,7 +2,7 @@
 description: "Preview and run bulk actions over indicators and queue items, export intelligence, and follow each job to its receipt."
 tags: [Forecast, Jobs, Export, Bulk actions]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-01"
 ---
 
 # Run bulk actions and exports
@@ -18,7 +18,7 @@ Bulk actions and exports run as durable jobs. Each job previews exactly which re
 
 ## Run a bulk action on indicators
 
-1. Open **Explore** > **Catalog** > **Indicators**.
+1. Open **Indicators**.
 2. Select indicators, or filter the list and use select all matching.
 3. Select **Bulk action** and choose the **Action**.
 4. Fill the parameters: **Tags to add** (separate tags with commas; existing tags are kept), or the **Investigation** and relevance for **Add to investigation**.
@@ -46,7 +46,7 @@ Queue verbs need a reason of 8 to 2,000 characters. An action you cannot run sho
 
 ## Export intelligence
 
-1. From the indicator catalog, an object catalog or the Work Queue, select **Export** or **Export selection**.
+1. From the indicators, a page of the threat landscape or the list of decisions, select **Export** or **Export selection**.
 2. Choose the **Format**: **CSV**, **JSON** or **STIX 2.1 bundle**. STIX 2.1 is offered for indicators and intelligence objects only.
 3. Select **Preview export**. The preview shows how many records your clearance includes, the fields, the markings, and how long the file is kept.
 4. Select **Export N records**.
@@ -90,5 +90,5 @@ Open a job to see per-item outcomes (succeeded, failed, skipped with the detail)
 ## Related
 
 * [Curate indicators and objects](../intelligence/catalog.md)
-* [Resolve work in the Work Queue](work-queue.md)
+* [Read the Home view](home.md)
 * [Limits](../reference/limits.md)

@@ -15,19 +15,17 @@
 ## Overview
 
 * [Read the Home view](overview/home.md)
-* [Resolve work in the Work Queue](overview/work-queue.md)
 * [Run bulk actions and exports](overview/jobs.md)
 
 ## Intelligence
 
-* [Search intelligence in Explore](intelligence/explore.md)
+* [Search intelligence in Discover](intelligence/search.md)
+* [Browse the threat landscape](intelligence/landscape.md)
 * [Curate indicators and objects](intelligence/catalog.md)
 * [Review an intelligence profile](intelligence/intelligence-profile.md)
 * [Resolve identities and conflicts](intelligence/identity-and-conflicts.md)
-* [Analyze coverage, targeting and the graph](intelligence/coverage-and-graph.md)
 * [Run an investigation](intelligence/investigations.md)
 * [Watch intelligence for changes](intelligence/watches.md)
-* [Ask Forecast a question](intelligence/ask-forecast.md)
 
 ## Direct and collect
 
@@ -38,7 +36,7 @@
 * [Measure source contribution](collect/contribution.md)
 * [Filter noise with warninglists](collect/warninglists.md)
 * [Configure enrichment providers](collect/enrichment-providers.md)
-* [Extract observables from text](collect/import.md)
+* [Import intelligence](collect/import.md)
 
 ## Produce and share
 

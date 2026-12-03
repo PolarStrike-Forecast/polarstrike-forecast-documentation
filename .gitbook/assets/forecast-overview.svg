@@ -14,7 +14,7 @@
 <text x="360.0" y="90" text-anchor="middle" font-size="14" fill="#161616">Runs and stage evidence</text>
 <text x="360.0" y="110" text-anchor="middle" font-size="14" fill="#161616">Collection policy</text>
 <text x="360.0" y="130" text-anchor="middle" font-size="14" fill="#161616">Quarantine and</text>
-<text x="360.0" y="150" text-anchor="middle" font-size="14" fill="#161616">Work Queue decisions</text>
+<text x="360.0" y="150" text-anchor="middle" font-size="14" fill="#161616">Decisions</text>
 <rect x="500" y="40" width="200" height="170" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="2"/>
 <text x="600.0" y="66" text-anchor="middle" font-size="16" font-weight="600" fill="#0f62fe">Intelligence</text>
 <text x="600.0" y="90" text-anchor="middle" font-size="14" fill="#161616">Indicators</text>

@@ -2,7 +2,7 @@
 description: "Turn Forecast intelligence into Atlas detection, enrichment, hunts and received packages, and read the verdicts and sightings Atlas sends back."
 tags: [Forecast, Atlas, Detection Rules, Cross-product]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-21"
+updatedAt: "2026-12-01"
 ---
 
 # Use Forecast intelligence in Atlas
@@ -18,7 +18,7 @@ Forecast and Atlas exchange intelligence in both directions when both run on the
 
 ## Create a Detection Rule from indicators
 
-1. In Forecast, open **Explore** > **Catalog** > **Indicators** and select published indicators, for example Feodo Tracker C2 addresses.
+1. In Forecast, open **Indicators** and select published indicators, for example Feodo Tracker C2 addresses.
 2. Select **Watch in SIEM**.
 3. Enter an optional **Rule name** (default "Forecast intel watch (N indicators)"), a severity (**Auto (highest of the indicators)** or fixed), and **Run every** (**1 minute**, **5 minutes**, **15 minutes** or **1 hour**).
 4. Select **Create detection rule**.
@@ -102,7 +102,7 @@ The rule requires the exact domain account SID in `actor.user.uid` on a Windows 
 
 ## Answer questions from Atlas analysts
 
-On an Atlas alert, incident, case or Discover value, an analyst opens **Intelligence requests** and selects a suggestion such as **Ask Forecast intelligence about 203.0.113.45**, **Ask about another value**, or **Ask Forecast intelligence** when the record holds no suggested value. In a Discover record the section is **Ask Forecast about a value in this document**. They choose **An indicator** or **An entity (actor, malware, campaign)**, enter the **Value** and an optional **Question**, and select **Ask**.
+On an Atlas alert or case, an analyst opens **Intelligence requests** and selects a suggestion such as **Ask Forecast intelligence about 203.0.113.45**, **Ask about another value**, or **Ask Forecast intelligence** when the record holds no suggested value. In a Discover record, the analyst opens the **Ask Forecast** view of the **Document details** sheet and picks one of the **Values in this document**, or types a value. They choose **An indicator** or **An entity (actor, malware, campaign)**, enter the **Value** and an optional **Question**, and select **Ask**.
 
 Forecast answers at once from published indicators and the evidence ledger, within the asking analyst's own Forecast clearance, with up to 10 items. An analyst without a Forecast clearance gets a refusal with `INTELLIGENCE_REQUEST_CLEARANCE_UNASSIGNED`. In Forecast, open **Sharing** > **Product requests** to read each request, see the **Answer from the ledger**, and add an **Analyst answer** with **Record answer** (needs `forecast:share`). Atlas shows the updated answer on the same record.
 

@@ -7,7 +7,7 @@ updatedAt: "2026-11-20"
 
 # Define an intelligence requirement
 
-A requirement states a question that steers collection and analysis, who needs the answer, and what would count as an answer. Requirements drive the collection plan, source routing, investigations and reports. Open **Direct & Collect** > **Requirements**, or press `g` then `r`.
+A requirement states a question that steers collection and analysis, who needs the answer, and what would count as an answer. Requirements drive the collection plan, source routing, investigations and reports. Open **Collection** > **Requirements**.
 
 ## Before you begin
 
@@ -36,7 +36,7 @@ A requirement states a question that steers collection and analysis, who needs t
 
 ## Create a requirement
 
-1. Select **New draft** (or press `c` then `r`).
+1. Select **New requirement**.
 2. Choose the **Kind**, then enter the **Title**, **Requirement statement** and **Decision context**.
 3. Set **Priority** (low, medium, high, critical), **Cadence** (`realtime`, `daily`, `weekly`, `monthly`, `on_demand`), **Handling** (marking) and **Due time**.
 4. **Add consumer**: **Consumer kind** (`user`, `group`, `audience`, `organization`, `external`), **Consumer name**, **Expected use** and delivery preference (`workspace`, `email_brief`, `report`, `package`, `meeting`).

@@ -7,7 +7,7 @@ updatedAt: "2026-11-21"
 
 # Write and release a report
 
-Reports are finished intelligence. A report is composed of structured sections and immutable citations, reviewed by someone other than the author, approved, and released to an audience through a sealed package. Open **Produce & Share** > **Reports**, or press `g` then `p`.
+Reports are finished intelligence. A report is composed of structured sections and immutable citations, reviewed by someone other than the author, approved, and released to an audience through a sealed package. Open **Analysis** > **Reports**.
 
 ## Before you begin
 
@@ -33,12 +33,12 @@ Reports are finished intelligence. A report is composed of structured sections a
 
 ## Compose the report
 
-1. Select **New report** (or press `c` then `p`). Choose the type: **Daily brief**, **Intelligence note**, **Threat advisory**, **Actor profile**, **Campaign report**, **Vulnerability advisory**, **Intelligence estimate**, **Executive brief**, **RFI response** or **Machine package**. Set the title, marking and direction (requirement and investigation links).
+1. Select **New report**. Choose the type: **Daily brief**, **Intelligence note**, **Threat advisory**, **Actor profile**, **Campaign report**, **Vulnerability advisory**, **Intelligence estimate**, **Executive brief**, **RFI response** or **Machine package**. Set the title, marking and direction (requirement and investigation links).
 2. **Add section** for each part of the report and write its content. **Save section** creates a new section version.
 3. **Add citation** to cite intelligence, evidence or a source. Citations are immutable; remove one with **Remove citation**.
 4. In **Analytic judgments**, record each judgment with its confidence (**Save judgment**).
 
-To generate a draft from existing analysis, open the investigation and select **Create report**. Set the report title, type and decision purpose, choose at least one accepted finding and enter a conversion rationale. Select **Create report draft**. Open the resulting draft to review its sections and trace the citations back to the accepted findings and evidence before submitting it for review. **Ask Forecast** also supports creating a draft from a conversation. See [Run an investigation](../intelligence/investigations.md).
+To generate a draft from existing analysis, open the investigation and select **Create report**. Set the report title, type and decision purpose, choose at least one accepted finding and enter a conversion rationale. Select **Create report draft**. Open the resulting draft to review its sections and trace the citations back to the accepted findings and evidence before submitting it for review. See [Run an investigation](../intelligence/investigations.md).
 
 ## Review and approve
 
@@ -91,7 +91,7 @@ An editor can choose **Preview update**. A reviewer can confirm **No material ch
 
 In **Publication ledger**, open a delivered release and select **Report exports**. The panel lists the formats already saved for this release. Choose a format and select **Download saved file** or **Prepare and download**. **Preview web page** prepares an HTML copy. **Preview saved web page** opens the retained copy. The email brief downloads as a file you can open in a mail client.
 
-If a connection ends before the result arrives, select **Refresh saved exports**. A completed export is available to download again. **Download signature** saves the signed receipt for the selected format. The receipt identifies the release, source manifest, renderer and output digest. Each download checks your current access, the original audience and the release's handling rules.
+If a connection ends before the result arrives, open the report again. A completed export is available to download again. **Download signature** saves the signed receipt for the selected format. The receipt identifies the release, source manifest, renderer and output digest. Each download checks your current access, the original audience and the release's handling rules.
 
 Releases without historical recipient proof, withdrawn releases, and releases requiring encryption or source anonymization are ineligible for these local exports. The PDF uses an embedded font. Choose Word or Web if a passage requires a script the PDF renderer cannot reproduce.
 

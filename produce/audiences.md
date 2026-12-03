@@ -7,7 +7,7 @@ updatedAt: "2026-11-20"
 
 # Define audiences and handling policy
 
-An audience is a governed set of recipients with one handling policy: how restricted intelligence may be, what it may be used for, and how it may travel. Every release, destination and package names an audience. Open **Produce & Share** > **Sharing** and select **Audience policy**.
+An audience is a governed set of recipients with one handling policy: how restricted intelligence may be, what it may be used for, and how it may travel. Every release, destination and package names an audience. Open **Sharing** and select **Audience policy**.
 
 ## Before you begin
 

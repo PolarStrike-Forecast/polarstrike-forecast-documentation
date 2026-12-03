@@ -1,13 +1,13 @@
 ---
-description: "Create, import, publish, revoke and reinstate indicators and intelligence objects from the Explore catalog."
+description: "Create, import, publish, revoke and reinstate indicators and intelligence objects in Forecast."
 tags: [Forecast, Indicators, Catalog]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-01"
 ---
 
 # Curate indicators and objects
 
-The catalog lists indicators and intelligence objects by type. Open it from **Explore** > **Catalog** and pick **Indicators**, **Threat actors**, **Campaigns**, **Malware & tools** or **Vulnerabilities**. Attack patterns are under **ATT&CK** > **Techniques**.
+Indicators and objects stand on the pages of the [threat landscape](landscape.md): **Indicators**, **Threats**, **Arsenal**, **Techniques** and **Targets**.
 
 ## Before you begin
 
@@ -16,11 +16,11 @@ The catalog lists indicators and intelligence objects by type. Open it from **Ex
 * A Forecast clearance at or above the marking you assign. See [Assign clearances](../settings/clearances.md).
 * For **Watch in SIEM**, Atlas on the same Control Plane. See [Use Forecast intelligence in Atlas](../other-products/atlas.md).
 
-## Read the indicator catalog
+## Read the indicators
 
 Filter by **Review status** (**Staged**, **Published**) and **Validity** (**Active**, **Expiring in 7 days**, **Expired**, **Revoked**), or search by value or type. A priority score from 0 to 100 combines confidence, severity, source reliability, freshness and sightings; hover it to see the parts. Indicators that are revoked or expired show **Not active**.
 
-<figure><picture><source srcset="../.gitbook/assets/forecast-indicator-catalog-dark.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-indicator-catalog.png" alt="An IP indicator in the Explore catalog with its type, value and review status"></picture><figcaption><p>The indicator catalog in Explore.</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/forecast-indicator-catalog-dark.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-indicator-catalog.png" alt="An IP indicator with its type, value and review status"></picture><figcaption><p>The indicators.</p></figcaption></figure>
 
 Select a row to open **Indicator provenance**, with its **Sightings**: where it was observed or asserted, newest first. Sightings arrive from feed pulls, alert promotions, inline Node matches and Atlas Detection Rules created from Forecast.
 
@@ -28,7 +28,7 @@ Select a row to open **Indicator provenance**, with its **Sightings**: where it 
 
 ## Add an indicator
 
-1. Select **New indicator**.
+1. On **Indicators**, choose **Add indicator**.
 2. Choose the **Type**: **IP**, **CIDR**, **Domain**, **URL**, **Email**, **MD5**, **SHA-1** or **SHA-256**.
 3. Enter the **Value**. Forecast checks that the value matches the type and refangs it, so `hxxps://` and `[.]` are accepted.
 4. Set **Severity** (**Low**, **Medium**, **High**, **Critical**), **Verdict** and **TLP**.
@@ -36,21 +36,9 @@ Select a row to open **Indicator provenance**, with its **Sightings**: where it 
 
 A new indicator is **Staged**. Confidence defaults to the `forecast.general` `default_confidence` (50) and the marking to `forecast.intelligence` `default_tlp` (TLP:AMBER). A value that matches an enabled warninglist is tagged `warninglist`, and automation rules run on it.
 
-## Import indicators from CSV
+## Import indicators
 
-1. Select **Import CSV**.
-2. Paste the CSV. A header row is required. Recognized columns: `indicator_type`, `value`, `severity`, `confidence`, `description`, `tags` (semicolon-separated), `tlp`. A blank type is classified by the server.
-3. Select **Import**. **Skipped rows** lists rows that failed validation and why.
-
-{% code title="indicators.csv" %}
-```csv
-indicator_type,value,severity,tlp
-ip,203.0.113.10,high,amber
-ip,198.51.100.23,medium,green
-```
-{% endcode %}
-
-An import holds at most 5,000 rows and 5,000,000 bytes.
+Choose **Import** to bring in a table, a file or a text. See [Import intelligence](../collect/import.md).
 
 ## Publish, revoke, reinstate and delete
 
@@ -74,9 +62,9 @@ Select published indicators and select **Watch in SIEM** (needs `forecast:manage
 
 ## Work with intelligence objects
 
-Each object catalog has its own create button: **New actor** (intrusion sets and threat actors), **New campaign**, **New entry** (malware and tools), **New vulnerability**, **New technique**. Enter the **Name**, **Aliases**, **Description** and **ATT&CK references** (technique, group or software IDs such as `T1566`), then select **Create**.
+Each page adds its own kind, for example **Add group**, **Add malware** or **Add vulnerability**. Enter the **Name**, **Aliases**, **Description** and **ATT&CK references** (technique, group or software IDs such as `T1566`), then select **Create**.
 
-Objects from the MITRE ATT&CK Enterprise source arrive automatically, for example the intrusion set `FIN7` with its aliases and techniques. The **Vulnerabilities** catalog shows CVSS, EPSS and a **Known exploited** flag (CISA KEV or exploitation in the wild).
+Objects from the MITRE ATT&CK Enterprise source arrive automatically, for example the intrusion set `FIN7` with its aliases and techniques. **Vulnerabilities** shows CVSS, EPSS and a **Known exploited** flag (CISA KEV or exploitation in the wild).
 
 Select an object to open its dossier with **Profile**, **TTPs (ATT&CK)**, **Related intelligence**, **Indicators** and **Sharing**. From the dossier:
 

@@ -7,7 +7,7 @@ updatedAt: "2026-11-20"
 
 # Manage trusted circles and subscriptions
 
-A trusted circle binds TAXII subscriber identities to one outbound handling ceiling. A dissemination subscription is a recurring, policy-gated publication contract for an audience. Open **Produce & Share** > **Sharing** and select **Trusted circles** or **Subscriptions**.
+A trusted circle binds TAXII subscriber identities to one outbound handling ceiling. A dissemination subscription is a recurring, policy-gated publication contract for an audience. Open **Sharing** and select **Trusted circles** or **Subscriptions**.
 
 ## Before you begin
 

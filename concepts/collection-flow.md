@@ -2,7 +2,7 @@
 description: "Follow a record from a source run through policy, the evidence ledger and analysis to a delivered package."
 tags: [Forecast, Concepts, Sources, Sharing]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-01"
 ---
 
 # From collection to sharing
@@ -15,7 +15,7 @@ Every piece of intelligence in Forecast follows the same path: a governed source
 2. **Apply policy.** The source's saved policy decides per record: deduplicate, reject invalid records, quarantine unknown markings. Records outside the policy are rejected or held in quarantine. Admitted records that needed a repair carry the tag `forecast:policy-flagged`.
 3. **Record evidence.** Each admitted record becomes an immutable source record. Forecast derives assertions from it, resolves canonical identities and opens conflicts where assertions contradict.
 4. **Curate.** Warninglists tag known-good values `warninglist`. Automation rules add tags, set confidence, severity or TLP, and can publish trusted matches.
-5. **Decide.** The Work Queue collects every decision that blocks trusted use: quarantined records, conflicts, identity reviews, duplicates, approvals and failures.
+5. **Decide.** **Needs you** on Home collects every decision that blocks trusted use: quarantined records, conflicts, identity reviews, duplicates, approvals and failures.
 6. **Analyze and produce.** Requirements state what you need to know. Investigations test hypotheses against evidence. Reports turn accepted findings into finished intelligence.
 7. **Share.** A sealed package, a destination or a product lane delivers the result. Every delivery has a receipt, and withdrawal propagates to the destinations that support it.
 
@@ -53,5 +53,5 @@ Every transition records the configuration version it applies to, the actor, a r
 
 * [Add a source](../collect/add-a-source.md)
 * [Operate sources and runs](../collect/operate-sources.md)
-* [Resolve work in the Work Queue](../overview/work-queue.md)
+* [Read the Home view](../overview/home.md)
 * [Build and seal a package](../produce/packages.md)

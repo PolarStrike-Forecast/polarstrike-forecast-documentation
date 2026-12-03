@@ -2,12 +2,12 @@
 description: "Add external enrichment providers such as VirusTotal, AbuseIPDB, AlienVault OTX and GreyNoise, test them and scope them to indicator types."
 tags: [Forecast, Enrichment, Integrations]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-01"
 ---
 
 # Configure enrichment providers
 
-Enrichment providers attach external context to indicators. The built-in local and self-lookup enrichers always run; external providers are HTTP services you add with your own API key. Open **Direct & Collect** > **Sources** and select **Enrichment providers**.
+Enrichment providers attach external context to indicators. The built-in local and self-lookup enrichers always run; external providers are HTTP services you add with your own API key. Open **Collection** > **Sources** and select **Enrichment**.
 
 ## Before you begin
 
@@ -57,5 +57,5 @@ Provider calls count against the `forecast.collection` `enrichment_budget_per_da
 
 ## Related
 
-* [Search intelligence in Explore](../intelligence/explore.md)
+* [Search intelligence in Discover](../intelligence/search.md)
 * [Change Forecast policy](../settings/policy.md)

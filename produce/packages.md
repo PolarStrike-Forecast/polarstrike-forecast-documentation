@@ -7,7 +7,7 @@ updatedAt: "2026-11-20"
 
 # Build and seal a package
 
-A dissemination package bundles selected intelligence for one audience, with a marking ceiling, a purpose and an expiry. It is approved, sealed into an immutable version, and delivered to its destinations. Open **Produce & Share** > **Sharing** and select **Package builder**.
+A dissemination package bundles selected intelligence for one audience, with a marking ceiling, a purpose and an expiry. It is approved, sealed into an immutable version, and delivered to its destinations. Open **Sharing** and select **Package builder**.
 
 ## Before you begin
 

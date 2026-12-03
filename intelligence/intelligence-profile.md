@@ -2,12 +2,12 @@
 description: "Read an intelligence profile, add evidence, set a verdict, override a signal, revoke and publish an intelligence version."
 tags: [Forecast, Intelligence profile, Evidence]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-01"
 ---
 
 # Review an intelligence profile
 
-An intelligence profile is the analyst-governed view of one canonical identity: an actor, campaign, malware, vulnerability, attack pattern, targeted identity or indicator. You reach profiles from Explore results, the Work Queue and search; they have no navigation item of their own.
+An intelligence profile is the analyst-governed view of one canonical identity: an actor, campaign, malware, vulnerability, attack pattern, targeted identity or indicator. You reach profiles from Discover, the threat landscape and search.
 
 ## Before you begin
 
@@ -68,7 +68,7 @@ Overrides expire after the `forecast.scoring` `override_expiry_days` (90 days) u
 3. Choose the delivery: **Workspace** (seal and publish inside this realm) or **Governed destination** (deliver through a bound pull, push, export or product lane). Pick the destination and the **Delivery priority** (**Low**, **Normal**, **High**, **Critical**).
 4. Confirm when the policy check says "The current version and release scope satisfy the published policy."
 
-The policy check refuses the release with a reason, for example "This intelligence exceeds the audience TLP ceiling." or "This audience has no active governed delivery destination." When the `forecast.dissemination` policy requires approval (the default), the release becomes a **Publication approval** in the Work Queue.
+The policy check refuses the release with a reason, for example "This intelligence exceeds the audience TLP ceiling." or "This audience has no active governed delivery destination." When the `forecast.dissemination` policy requires approval (the default), the release waits for an approval under **Needs you** on Home.
 
 ## Export and watch
 

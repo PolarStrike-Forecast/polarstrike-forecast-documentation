@@ -2,7 +2,7 @@
 description: "Create automation rules that tag, score, mark or publish matching indicators as they arrive, and simulate them first."
 tags: [Forecast, Automation, Indicators]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-21"
+updatedAt: "2026-12-01"
 ---
 
 # Automate indicator curation
@@ -12,7 +12,7 @@ Automation rules apply curation to indicators as they arrive from sources, impor
 ## Before you begin
 
 * A role with `forecast:manage` to create, edit and delete rules. `forecast:read` runs simulations. See [Permissions](../reference/permissions.md).
-* `forecast:publish` to decide automation proposals in the Work Queue.
+* `forecast:publish` to decide automation proposals on Home.
 * A Forecast clearance at or above any TLP a rule sets. See [Assign clearances](clearances.md).
 
 ## Create a rule
@@ -88,13 +88,13 @@ A requirement link needs a visible requirement and an essential element. An inve
 
 Choose a **Synthetic event** and select **Simulate revision**. The result shows whether the trigger matched and which local action the revision would propose. The default realm policy requires a matching simulation before the author can select **Request independent approval**. A second person with the automation approval permission can open the revision directly from the Core approval request, inspect its digest and destination, provide a decision reason and choose **Approve revision** or **Decline revision**. A decision applies to the displayed digest. **Disable revision** requires a reason and stops future execution for the selected revision.
 
-Open **Run history** to see visible events, processing outcomes, the pinned entity and destination version when applicable, and reasons for withheld work. **Refresh history** retrieves newly committed outcomes. A daily-budget hold defers the event to the next budget day. A transient processing failure schedules a retry. The realm automation kill switch and emergency stop pause processing. Each effect requires current source and destination access for the author and reviewer, the author's native action permission and the exact active approval.
+Open **Run history** to see visible events, processing outcomes, the pinned entity and destination version when applicable, and reasons for withheld work. Newly committed outcomes appear by themselves. A daily-budget hold defers the event to the next budget day. A transient processing failure schedules a retry. The realm automation kill switch and emergency stop pause processing. Each effect requires current source and destination access for the author and reviewer, the author's native action permission and the exact active approval.
 
 **Propose a handoff for review** records a local proposal in run history. An independent reviewer can inspect its source event reference, enter a note and choose **Mark reviewed** or **Return proposal**. The proposal and decision remain in Forecast for a human to follow up.
 
 ## Automation proposals
 
-When a rule asks to publish an indicator whose resulting confidence is below the `forecast.automation` `approval_threshold` (100 by default), Forecast holds the publication and creates an **Automation proposal** in the Work Queue **Approvals** tab. A user with `forecast:publish` selects **Accept** (publishes through the ordinary publish command, with every manual check) or **Reject** with a reason.
+When a rule asks to publish an indicator whose resulting confidence is below the `forecast.automation` `approval_threshold` (100 by default), Forecast holds the publication and creates an **Automation proposal** under **Needs you** on Home. A user with `forecast:publish` selects **Accept** (publishes through the ordinary publish command, with every manual check) or **Reject** with a reason.
 
 The policy also sets a `daily_action_budget` (1,000) and a `kill_switch` that stops all automated actions.
 
@@ -111,5 +111,5 @@ The policy also sets a `daily_action_budget` (1,000) and a `kill_switch` that st
 ## Related
 
 * [Filter noise with warninglists](../collect/warninglists.md)
-* [Resolve work in the Work Queue](../overview/work-queue.md)
+* [Read the Home view](../overview/home.md)
 * [Change Forecast policy](policy.md)

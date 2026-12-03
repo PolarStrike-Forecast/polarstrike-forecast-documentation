@@ -7,7 +7,7 @@ updatedAt: "2026-11-20"
 
 # Measure source contribution
 
-The **Contribution** tab scores each source on what it delivers: indicators contributed, how many were published, how many warninglists flagged as likely false positives, and when it last produced something. Open **Direct & Collect** > **Sources** and select **Contribution**.
+The **What each brings** tab scores each source on what it delivers: indicators contributed, how many were published, how many warninglists flagged as likely false positives, and when it last produced something. Open **Collection** > **Sources** and select **What each brings**.
 
 ## Before you begin
 
@@ -27,7 +27,7 @@ The headline shows **Sources**, **Indicators contributed**, **Published (actiona
 | **Review / retire** | Enabled but has never produced an indicator |
 
 {% hint style="info" %}
-MITRE ATT&CK Enterprise delivers knowledge objects, not indicators, so it shows "enabled but has never produced an indicator". That is expected. Judge it by the **ATT&CK** coverage it supplies instead. See [Analyze coverage, targeting and the graph](../intelligence/coverage-and-graph.md).
+MITRE ATT&CK Enterprise delivers knowledge objects, not indicators, so it shows "enabled but has never produced an indicator". That is expected. Judge it by the **ATT&CK** coverage it supplies instead. See [Browse the threat landscape](../intelligence/landscape.md).
 {% endhint %}
 
 ## Poisoning signals
