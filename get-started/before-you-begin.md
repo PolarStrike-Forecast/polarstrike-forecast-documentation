@@ -1,62 +1,78 @@
 ---
-description: "Check the license, roles, clearance, network access and optional components Forecast needs before you connect a source."
+description: "Check the License, roles, clearance, network access and optional components Forecast needs before you connect a source."
 tags: [Forecast, Prerequisites, Access]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-01"
+updatedAt: "2026-12-05"
 ---
 
 # Before you begin
 
-Forecast runs inside the Control Plane. It needs no Node to collect intelligence: the Control Plane fetches every source itself. Complete the checks on this page before you follow the [Quickstart](quickstart.md).
+Forecast runs inside the Control Plane. It needs no Node to collect intelligence: the Control Plane reads every source itself. Check the points on this page before you follow the [Quickstart](quickstart.md).
+
+| You want to | Read |
+| --- | --- |
+| Make Forecast available | [License](#license) |
+| Give people the right actions | [Roles and permissions](#roles-and-permissions) |
+| Let people read marked intelligence | [Clearance](#clearance) |
+| Let the Control Plane reach your sources | [Network access for sources](#network-access-for-sources) |
+| Connect a source that needs an account | [Credentials for authenticated sources](#credentials-for-authenticated-sources) |
+| Know what else adds to Forecast | [Optional components](#optional-components) |
 
 ## License
 
-Forecast is licensed under the product key `forecast`. Without an active license the Forecast navigation is not offered and Forecast data reads are refused with `PRODUCT_READ_LOCKED`. Apply the license as described in the [platform documentation](/docs/platform/getting-started.md).
+Forecast needs an active License that includes it. Without one, Forecast is not offered in the navigation and its pages cannot be read. See [Import a License](/docs/platform/administration/import-a-license.md).
 
 ## Roles and permissions
 
-Every Forecast page and action checks a named permission. The built-in platform roles receive these Forecast permissions:
+Every Forecast page and action checks a permission, and an administrator grants permissions in roles under **Identity & Access**. The built-in roles cover the usual jobs:
 
-| Role | Forecast permissions |
+| Role | In Forecast |
 | --- | --- |
-| `realm_owner`, `security_admin` | Every Forecast permission, including `forecast:admin_clearances`, `forecast:settings.approve`, `forecast:settings.publish`, `forecast:settings.emergency`, `forecast:retention.manage` and `forecast:reference.load` |
-| `security_analyst` | `forecast:read`, `forecast:manage`, `forecast:publish`, `forecast:share`, `forecast:settings.edit`, `forecast:ai.use` and the intelligence permissions except `forecast:intelligence.revoke` and `forecast:source.quarantine` |
-| `auditor` | `forecast:read`, `forecast:settings.export`, `forecast:intelligence.read`, `forecast:provenance.read`, `forecast:integrity.verify`, `forecast:source.read`, `forecast:jobs.read` |
-| `super_admin` | Every permission |
+| **Realm Owner**, **Security Administrator** | Everything, including clearances, policy approval and publication, the emergency stop, legal holds and the reference scenario. |
+| **Security Analyst** | Collects, curates, publishes and shares. Cannot approve others' work, revoke, release held records or administer clearances. |
+| **Auditor** | Reads, and exports signed settings evidence. |
 
-The complete list, with the action each permission controls, is in [Permissions](../reference/permissions.md). Roles are assigned in the platform identity settings, see the [platform documentation](/docs/platform/README.md).
+The complete list is in [Permissions](../reference/permissions.md). To give someone a role, see [Assign a role](/docs/platform/identity/assign-a-role.md).
 
 ## Clearance
 
-Permissions decide what you can do. A Forecast clearance decides what you can read. Every user needs a clearance with a role tier (`analyst`, `reviewer`, `consumer` or `admin`) and a TLP ceiling. A user without a clearance reads no marked intelligence and is refused with `CLEARANCE_ASSIGNMENT_REQUIRED` or `CLEARANCE_UNASSIGNED` on most commands.
+A permission says what a person may do; a Forecast clearance says what they may read. Each person needs a clearance with a role tier (**Analyst**, **Reviewer**, **Consumer** or **Admin**) and a TLP ceiling. Without one, they read no marked intelligence and most actions are refused.
 
-In a realm where no clearance exists yet, the first assignment must be `admin` with a `TLP:RED` ceiling. See [Assign clearances](../settings/clearances.md).
+In a realm with no clearance yet, the first one must be **Admin** with **TLP:RED**. See [Assign clearances](../settings/clearances.md).
 
 ## Network access for sources
 
-Sources are fetched by the Control Plane over HTTPS. The Control Plane needs outbound access to each source endpoint:
+The Control Plane reads each source over HTTPS, from the **Endpoint** the source names. Allow outbound HTTPS from the Control Plane to every endpoint you use; the free templates in the [Quickstart](quickstart.md) fill theirs in for you.
 
-| Source template | Endpoint host |
-| --- | --- |
-| MITRE ATT&CK Enterprise, MITRE ATT&CK ICS, MITRE ATT&CK Mobile | `raw.githubusercontent.com` |
-| Feodo Tracker botnet C2s (abuse.ch) | `feodotracker.abuse.ch` |
+- Forecast refuses an endpoint that resolves to a private or internal address, unless the source's **Network route** is **Private route**. **Managed proxy** sends the request through the platform's proxy.
+- Forecast never follows a redirect. Give the final address.
+- When the Control Plane cannot reach the endpoint, **Fetch sample** fails and runs stop at their first stage.
 
-Without a route, **Fetch sample** fails with `SOURCE_SAMPLE_FETCH_FAILED` and runs fail at the connect stage. The Control Plane resolves the endpoint host, refuses it if any resolved address is in a blocked range (unless the source uses the private network route), and then tries every vetted address, IPv4 first. Redirects are refused. See [Add a source](../collect/add-a-source.md).
+See [Add a source](../collect/add-a-source.md) and [Operate sources and runs](../collect/operate-sources.md).
 
-## Secrets for authenticated sources
+## Credentials for authenticated sources
 
-Credentials are never typed into a source. You store them in the platform secret store and select them by reference in the **Authentication** field. The Federated PolarStrike Forecast, MISP instance, TAXII 2.1 collection, Recorded Future, Mandiant Advantage Threat Intelligence and CISA Automated Indicator Sharing (AIS) templates need a stored secret. The four free templates in the [Quickstart](quickstart.md) need none. See the [platform documentation](/docs/platform/README.md) for the secret store.
+Nobody types a credential into a source. Store it for the platform first, then choose it in the source's **Authentication**. The templates for another Forecast deployment, a MISP instance, a TAXII 2.1 collection and the commercial providers need one; the free templates need none. Enrichment providers and delivery destinations choose their credentials the same way. See [Store and rotate secrets](/docs/platform/administration/manage-secrets.md).
 
 ## Optional components
 
 | Component | What it adds | Without it |
 | --- | --- | --- |
-| A Forecast Indexer | Search projections for indicators, objects, relationships, sightings and decisions, plus semantic search vectors | Supported lists show the current records your clearance allows. See [Search freshness and the read plane](../concepts/read-plane.md) |
-| An LLM for Forecast AI | Merge proposals and report drafts | AI is refused with `FORECAST_AI_NOT_CONFIGURED`. AI is also off by default in the `forecast.ai` policy. See [Change Forecast policy](../settings/policy.md) |
-| Atlas on the same Control Plane | Detection Rules from indicators, the `forecast_indicators` lookup, received intelligence | The Atlas lanes are not offered. See [Use Forecast intelligence in Atlas](../other-products/atlas.md) |
+| An Indexer for Forecast | Fast search over indicators, threat records, relationships, sightings and decisions. | Lists show the current records your clearance allows, read directly. See [Search freshness](../concepts/read-plane.md) and [Enroll an Indexer](/docs/platform/infrastructure/enroll-an-indexer.md). |
+| Atlas on the same Control Plane | Detection Rules from indicators, indicator matches on your Telemetry, packages Atlas receives, and questions from Atlas analysts. | Forecast still collects, curates and shares. See [Use Forecast intelligence in Atlas](../other-products/atlas.md). |
+| Enrichment providers | Context from outside services for the indicators you choose. | Indicators carry only what sources and analysts gave them. See [Configure enrichment providers](../collect/enrichment-providers.md). |
+
+## If something goes wrong
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| Forecast is not in the navigation | The License does not include Forecast, or your role holds no Forecast permission. | Import a License that includes Forecast, or ask for a role. |
+| Pages open but show no intelligence | You have no clearance. | Ask a clearance administrator, or assign the first one. See [Assign clearances](../settings/clearances.md). |
+| **Fetch sample** fails | The Control Plane cannot reach the endpoint, or the endpoint resolves to an address Forecast refuses. | Open outbound HTTPS to it, or choose the right **Network route**. |
+| **Authentication** offers no credential | No credential is stored for the platform. | Store it first. See [Store and rotate secrets](/docs/platform/administration/manage-secrets.md). |
 
 ## Next steps
 
-* [Quickstart](quickstart.md)
-* [Assign clearances](../settings/clearances.md)
-* [Permissions](../reference/permissions.md)
+- [Quickstart](quickstart.md)
+- [Assign clearances](../settings/clearances.md)
+- [Permissions](../reference/permissions.md)

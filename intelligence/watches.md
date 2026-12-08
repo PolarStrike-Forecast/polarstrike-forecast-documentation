@@ -1,40 +1,86 @@
 ---
-description: "Watch an intelligence identity and read every change other analysts and sources make to it."
+description: "Watch an identity, a saved search or a workflow record, and read every change each watch matched."
 tags: [Forecast, Watches, Notifications]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-01"
+updatedAt: "2026-12-05"
 ---
 
 # Watch intelligence for changes
 
-A watch tells you when an identity you care about changes: a new version, new evidence, a decision, a sighting or a publication. Watches are personal; each one belongs to the analyst who started it. Open **Analysis** > **Watches** to see yours.
+A watch tells you when something you care about changes: new evidence about an actor, a sighting of an indicator, a decision, a publication. Watches are personal: each one belongs to the analyst who started it, and it reports only changes made by others after it started.
 
-## Before you begin
-
-* A role with `forecast:intelligence.read`. See [Permissions](../reference/permissions.md).
-* A Forecast clearance that covers the identity. See [Assign clearances](../settings/clearances.md).
-* Notifications for watch changes are on by default (`forecast.notifications` `watch_changes`). See [Change Forecast policy](../settings/policy.md).
+| You want to | Read |
+| --- | --- |
+| Start watching an identity | [Start a watch](#start-a-watch) |
+| See your watches | [Read your watches](#read-your-watches) |
+| See what a watch matched | [Read the matches](#read-the-matches) |
+| Watch a search, a requirement, a report, a source or a destination | [Watch searches and workflow](#watch-searches-and-workflow) |
 
 ## Start a watch
 
-1. Open the intelligence profile, for example the intrusion set `FIN7` imported from MITRE ATT&CK Enterprise.
-2. Select **Watch** and choose what to watch for.
-3. Confirm. The button changes to **Watching**.
+<figure><picture><source srcset="../.gitbook/assets/forecast-watch-new-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-watch-new.webp" alt="The Watch intelligence sheet with what to be told about, the severity to be notified at and when the watch expires"></picture><figcaption><p>Watch intelligence</p></figcaption></figure>
 
-To stop, select **Watching** and then **Stop watching**, or **Keep watching** to close the sheet.
+Open the intelligence profile of the actor, campaign, indicator or other record, and select **Watch**.
+
+1. **Notify me about.** The changes that count: **New evidence**, **New versions**, **Conflicts opened or decided**, **Sightings**, **Verdicts**, **Relationship changes**, **Revocation, merge and split**, **Signal overrides** and **Publications**.
+2. **Notify at or above.** The lowest severity that notifies you. Changes below it are still recorded.
+3. **Expires (optional).** When the watch ends by itself.
+
+**Start watching** starts it, and the button on the profile becomes **Watching**. To change or end it, select **Watching**: **Save watch** keeps your changes, and **Stop watching** ends the watch.
 
 ## Read your watches
 
-**Intelligence watches** lists the identities you watch with what each watches for. Select a row, or **Matches**, to see every change the watch matched. Only changes made by others after the watch started appear. With no watches, the page shows **No watches** and **Open Discover**.
+<figure><picture><source srcset="../.gitbook/assets/forecast-watches-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-watches.webp" alt="Intelligence watches with each watched identity, what it watches for, the severity it notifies at, its state and its matches"></picture><figcaption><p>Intelligence watches</p></figcaption></figure>
 
-## Other notifications
+Open **Analysis**, then **Watches**.
 
-| Notification | Where you set it |
+1. **Searches and workflow** lists your watches on saved searches and workflow records. **Intelligence** lists your watches on identities.
+2. **Credential phishing campaign** is one watched identity, with its type below. Select a name to open its profile.
+3. **Watching for** lists the changes that count.
+4. **Notify at** is the lowest severity that notifies you.
+5. **Matches** counts the changes the watch matched, and when it last matched. Select a row to read them.
+
+**State** says whether the watch is **Active**, **Expired** or **Disabled**. The search box and the **Notify at** filter above the list narrow it.
+
+## Read the matches
+
+<figure><picture><source srcset="../.gitbook/assets/forecast-watch-matches-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-watch-matches.webp" alt="The matches of one watch, with each change, what triggered it, its severity, whether you were notified and when it happened"></picture><figcaption><p>Watch matches</p></figcaption></figure>
+
+1. **Change** says what happened, with its detail.
+2. **Trigger** is the kind of change that matched.
+3. **Notification** says whether you were notified, whether the change was below your severity and only recorded, or whether the notification failed.
+4. **Open profile** opens the watched identity.
+
+**Severity** and **Happened** say how serious the change was and when it happened.
+
+## Watch searches and workflow
+
+On **Searches and workflow**, **Watch** watches a saved search, a requirement, a report, a source or a destination. Choose the **Type**, then the **Subject** in **Choose a subject**, what to **Watch for**, and whom it notifies. The list shows each watch's **Subject**, **Type**, what it **Watches for**, whom it **Notifies** and when it was **Last checked**.
+
+Other notifications are set elsewhere: **Alert me on** on **Indicators** tells you about new indicators at or above a severity. See [Work with indicators](catalog.md).
+
+## Who can do what
+
+An administrator grants these in roles. The names are the ones listed under **Identity & Access**, **Permissions**. See [Permissions](../reference/permissions.md).
+
+| To | You need |
 | --- | --- |
-| New indicators at or above a severity | **Alert me on** in the indicator catalog. See [Curate indicators and objects](catalog.md) |
-| New intelligence linked to an object | The notification control on the object dossier |
+| Watch identities and read your watches | `forecast:intelligence.read` |
 
-## Related
+You also need a clearance at or above the marking of what you watch. See [Assign clearances](../settings/clearances.md). Whether watch changes send a notification at all is set in the **Notifications** policy. See [Change Forecast policy](../settings/policy.md).
 
-* [Review an intelligence profile](intelligence-profile.md)
-* [Search intelligence in Discover](search.md)
+## If something goes wrong
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| **No watches** | You watch nothing yet. | Open a profile and select **Watch**. |
+| **No matches yet** | Nobody else changed the identity since the watch started. | Wait; your own changes never match. |
+| A match says it was only recorded | The change was below **Notify at or above**. | Lower the severity of the watch. |
+| A watch shows **Expired** | Its expiry passed. | Select **Watching** on the profile and give a later expiry. |
+| You are not notified of any match | Watch notifications are turned off for the realm, or in your notification preferences. | Ask an administrator, or check your preferences. |
+
+## Next steps
+
+- [Review an intelligence profile](intelligence-profile.md)
+- [Search intelligence in Discover](search.md)
+- [Work with indicators](catalog.md)

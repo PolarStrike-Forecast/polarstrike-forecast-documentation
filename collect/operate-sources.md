@@ -1,132 +1,160 @@
 ---
-description: "Read source health, edit a source, run it, inspect run evidence, retry or replay, respond to incidents, and quarantine or retire a source."
-tags: [Forecast, Sources, Runs, Incidents]
+description: "Keep sources healthy: change their settings, run them, read a run and its stages, retry or replay it, answer incidents, decide held records, and quarantine or retire a source."
+tags: [Forecast, Sources, Runs, Collection]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-01"
+updatedAt: "2026-12-05"
 ---
 
 # Operate sources and runs
 
-Once a source is active, the source workspace and the run workspace are where you keep collection healthy. Open **Collection** > **Sources** and select a source.
+Once a source is active, its workspace and the workspace of each run are where you keep collection healthy: what it collects and how, what each run did, and what to do when a run fails or a record is held.
 
-## Before you begin
-
-* A role with `forecast:source.read` to read sources and runs, `forecast:manage` to edit, `forecast:source.run` to run, cancel, retry and replay. See [Permissions](../reference/permissions.md).
-* An active source. See [Add a source](add-a-source.md).
-
-## Read the inventory
-
-The **Inventory** tab lists every source with its lifecycle and health, and **Last successful collection**. The headline counts **Run issues in 24h**, **Paused or quarantined**, **Drafts** and **Credentials expiring**. Filter by **Lifecycle**, **Health** (**Healthy**, **Degraded**, **Failed**, **Unknown**), **Connector** and **Operational state**.
-
-## Edit a source
-
-The workspace has one continuous form with these sections: **Identity**, **Connection**, **Collection**, **Mapping**, **Sample preview**, **Policy**, **Quality**, **Routing** and **Observability**.
-
-| Section | Key settings |
+| You want to | Read |
 | --- | --- |
-| Connection | **Endpoint URL**, **Network route** (**Default egress**, **Private route**, **Managed proxy**), **Timeout in seconds** (1 to 300) |
-| Collection | **Interval in minutes**, **Cursor strategy** (**Incremental high-water mark**, **Provider cursor**, **Time window**, **Full snapshot**), **Concurrency** (1 to 32), **Maximum records per run** (capped by `forecast.collection` `maximum_records_per_run`, 100,000 by default) |
-| Mapping | **Normalized target** (**STIX 2.1**, **Native object**, **MISP object**), **Controlled vocabulary**, **Field map**, **Transform chain** (up to 100 steps) |
-| Policy | **Deduplicate records**, **Reject invalid records**, **Quarantine unknown markings**, **Allow enrichment**, **Raw evidence retention in days** (1 to 36,500) |
-| Quality | **Minimum acceptance percentage**, **Maximum latency in minutes**, **Schema drift detection**, **Validation sample size** (1 to 1,000) |
-| Routing | **Review queue**, **Eligible for automatic publication**, **Intelligence requirements** |
-| Observability | **Alert on collection failure**, **Consecutive failures before alert** |
+| Change how a source collects | [Change a source](#change-a-source) |
+| Run it and read what a run did | [Read a run](#read-a-run) |
+| Answer a failed run | [Respond to an incident](#respond-to-an-incident) |
+| Decide the records that wait for a person | [Decide held records](#decide-held-records) |
+| Stop a source | [Quarantine or retire a source](#quarantine-or-retire-a-source) |
+| Push deliveries to Forecast from a relay | [Receive signed webhook or email deliveries](#receive-signed-webhook-or-email-deliveries) |
 
-A draft, ready, activation-requested or paused source is editable. An active source must be paused first. Enter a **Change summary**, then **Save draft**; **Discard** drops local changes. Saving creates a new configuration version that needs validation and activation again.
+Open **Collection**, then **Sources**, and select a source.
 
-## Run a source
+## Change a source
 
-Select **Run now** on an active source (needs `forecast:source.run`). Scheduled runs follow the interval. **Run history** lists each run with its **Status** and **Trigger**:
+The source workspace is one form in these sections. See [Add a source](add-a-source.md#preview-validate-and-activate) for the workspace itself.
 
-| Status | Meaning |
+| Section | What you set there |
 | --- | --- |
-| **Queued** | Waiting to start |
-| **Running** | Stages executing |
-| **Succeeded** | Every stage completed |
-| **Partial** | Some records or stages failed |
-| **Failed** | The run failed |
-| **Cancelled** | An operator cancelled it |
+| **Connection** | The endpoint, the **Network route** (**Default egress**, **Private route** or **Managed proxy**) and the **Timeout in seconds**. |
+| **Collection** | The interval, how Forecast remembers where it stopped (**Incremental high-water mark**, **Provider cursor**, **Time window** or **Full snapshot**), the **Concurrency** and the **Maximum records per run**. |
+| **Mapping** | What records become (**Normalized target**), the **Controlled vocabulary**, and the fields that hold each record's value, type, confidence and description. |
+| **Policy** | Whether to remove duplicates, reject invalid records, hold records with an unknown marking, allow enrichment, and how many days to keep the raw evidence. |
+| **Quality** | The share of records that must be accepted, the latest a run may be, whether to notice changes in the feed's structure, and the size of the validation sample. |
+| **Routing** | The review queue its records go to, whether they may be published automatically, and the requirements they serve. |
+| **Observability** | Whether a failed run alerts its owner, and after how many failures in a row. |
 
-## Inspect a run
+A source that is active must be paused before you change it. Write a **Change summary** and select **Save draft**; **Discard** drops your changes. Each save is a new version of the settings, which must be validated and activated again.
 
-Open a run from **Run history** or **Open exact run evidence**. The run workspace shows:
+## Read a run
 
-* Counts: **Received**, **Accepted**, **Quarantined**, **Rejected**, **Duplicates**, **Conflicts**.
-* **Stage execution**: connect, collect, parse, map, policy, persist and downstream stages with input, output and errors.
-* **Source policy outcome**: what the saved policy decided for every record.
-* **Execution contract**: the exact connector and configuration version bound to the run.
-* **Cursor and resource state**, **Requirement routing**, **Record manifest** and **Replay lineage**.
+<figure><picture><source srcset="../.gitbook/assets/forecast-source-run-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-source-run.webp" alt="A source run with its counts, Download receipt, Held for review, Replay and the execution of each stage"></picture><figcaption><p>A source run</p></figcaption></figure>
 
-Actions on the run:
+An active source runs on its interval; **Run now** in the source workspace runs it at once. **Run history** at the bottom of the workspace lists every run. Select one to open it.
 
-| Action | Effect |
+1. **received** and **accepted** count the records the run received and kept. The counts beside them say how many were held, rejected, duplicates or in conflict.
+2. **Download receipt** saves the record of the run. It never holds a credential.
+3. **Held for review** opens the records that wait for a decision. See [Decide held records](#decide-held-records).
+4. **Replay** processes the records again as a new run, for the **Entire run**, a **Time window** or **Selected records**. **Retry stage** runs a failed stage again, and **Cancel run** stops a run that is still going.
+5. **Stage execution** shows each stage, from connecting to keeping the records, with what went in, what came out and any error.
+
+Further down, **Source policy outcome** says what the policy decided for the records, **Execution contract** the connector and settings the run used, **Cursor and resources** where it started and stopped, **Requirement routing** the requirements its records matched, **Record manifest** every record and its outcome, and **Replay lineage** its retries and replays.
+
+| Run state | Means |
 | --- | --- |
-| **Cancel run** | Stops the current cancellable stage. Completed work and partial evidence stay in the receipt |
-| **Retry stage** | Re-runs a **Failed stage** as a new run linked to this one |
-| **Replay** | Re-processes records as a new run with a **Replay scope**: **Entire run**, **Time window** or **Selected records** |
-| **Download receipt** | Downloads the run receipt, without secret values |
-| **Open records** | Opens the run's source records |
+| **Queued** | Waiting to start. |
+| **Running** | Its stages are running. |
+| **Succeeded** | Every stage completed. |
+| **Partial** | Some records or stages failed. |
+| **Failed** | The run failed. |
+| **Cancelled** | Someone stopped it. |
 
 ## Respond to an incident
 
-A failed run opens an **Operational incident** assigned to the source owner when **Alert on collection failure** is on, and an item in **Needs you** on Home. In the run workspace:
+When **Observability** asks for alerts, a failed run opens an **Operational incident** for the source owner and adds the run to the work that needs you on Home. In the run:
 
-1. Select **Acknowledge** to record ownership while you investigate.
-2. Fix the cause and retry or replay. A successful governed retry resolves the incident.
-3. Or select **Resolve** to record the verified recovery or accepted disposition. **Reopen** restores an incident when recovery was not enough.
+1. Select **Acknowledge** to say you are on it.
+2. Fix the cause, then retry or replay. A retry that succeeds resolves the incident.
+3. Or select **Resolve** with what you did. **Reopen** brings the incident back if the fix did not hold.
+
+## Decide held records
+
+<figure><picture><source srcset="../.gitbook/assets/forecast-held-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-held.webp" alt="Held for review in Sources with each record that waits for a person, what it needs, its priority, who has it and since when"></picture><figcaption><p>Held for review</p></figcaption></figure>
+
+Open **Collection**, then **Sources**, then **Held for review**.
+
+1. **Search** finds a held record by its title.
+2. **203.0.113.77 marked TLP:RED by a Class C source** is one held record. Its title says what is held, and the line below says why. Select a row to decide it.
+3. **High** is its priority: how urgent it is.
+
+**What it needs** says what kind of decision waits: **Held record**, **Conflicting values**, **Which record is it**, **Possible duplicate**, **Expires soon** or **Source failed**. **With** says who has it, and **Since** how long it has waited.
+
+<figure><picture><source srcset="../.gitbook/assets/forecast-held-record-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-held-record.webp" alt="A held record opened, with its priority, state, source, marking and detail, why it has its priority, and Release"></picture><figcaption><p>A held record</p></figcaption></figure>
+
+1. **Work item** shows its **Priority**, **State**, **Records**, **Marking**, **Source** and **Detail**.
+2. **Why this priority** lists what made it urgent.
+3. **Release** lets the record count, with your reason. **Reject**, under **More actions**, discards it with your reason. **Assign or defer** gives it to someone or sets it aside until a time, new evidence or a higher priority.
+
+Conflicting values and records that may be the same thing are decided where the record is. See [Resolve identities and conflicts](../intelligence/identity-and-conflicts.md).
 
 ## Quarantine or retire a source
 
-In **Restricted actions**:
+Under **Restricted actions** in the source workspace:
 
-* **Quarantine source** stops new downstream use at once. Evidence and run history stay for poisoning review. Select **Restore to paused** later, then **Resume**.
-* **Retire source** stops scheduling permanently and keeps history. Review requirement contribution first.
+- **Quarantine source** stops its records from being used at once, and keeps its evidence and run history for review. **Restore to paused**, then **Resume**, brings it back.
+- **Retire source** stops it for good and keeps its history. Check what it brings to your requirements first. See [Measure source contribution](contribution.md).
 
-{% hint style="warning" %}
-Retirement is terminal. A retired source cannot be resumed; create a new source instead.
+{% hint style="info" %}
+Retiring cannot be undone. A retired source cannot be resumed; add a new source instead.
 {% endhint %}
-
-## Troubleshooting
-
-| Code | Cause and fix |
-| --- | --- |
-| `SOURCE_RUN_FAILED` | Open the run and read the failed stage. |
-| `SOURCE_REPLAY_SCOPE_TOO_LARGE`, `SOURCE_REPLAY_SCOPE_EMPTY` | Narrow or widen the replay scope. |
-| `SOURCE_RECORD_LIMIT_EXCEEDS_POLICY` | **Maximum records per run** is above the realm maximum. |
-| `SOURCE_INCIDENT_REASON_INVALID` | Enter a decision reason for the incident action. |
-| `VERSION_CONFLICT` | The configuration changed. Reload the workspace. |
-
-## Related
-
-* [Add a source](add-a-source.md)
-* [Measure source contribution](contribution.md)
-* [Read the Home view](../overview/home.md)
 
 ## Receive signed webhook or email deliveries
 
-1. In **Sources**, create a source using **Webhook** or **Mailbox**. Select **Signed push from a relay** as the delivery method. For email, configure the relay to send the original RFC 5322 message. Forecast extracts the preferred inline MIME body, checks other inline alternatives and part-level handling headers for stricter TLP, and skips attachment subtrees. For a webhook, select the payload's wire format.
-2. In **Signing key**, select a realm secret containing the relay's HMAC-SHA256 key (32 to 4096 bytes). Save the draft. The source workspace shows the intake path and the saved configuration version.
-3. Open **Sample preview**, paste a representative delivery, and choose **Preview body**. Review the mapping and handling decisions. A preview accepts up to 256 KiB. Validate the saved configuration, mark it ready, and complete the realm's activation workflow.
-4. Have the relay POST the original body over HTTPS to the displayed path. Use an uncompressed body of at most 1 MiB. Send one value for each header below.
+A **Webhook** or **Mailbox** source can receive deliveries that a relay pushes to Forecast, instead of Forecast collecting them.
+
+1. Add the source with the delivery method **Signed push from a relay**. For email, have the relay send the original message; Forecast reads its text and skips attachments. For a webhook, choose the wire format of what it sends.
+2. In **Signing key**, choose the stored secret that holds the relay's signing key. Save the draft. The workspace shows where the relay sends deliveries and the version of the settings.
+3. In **Sample preview**, paste a typical delivery and select **Preview body**. Then validate, mark ready and activate as for any source.
+4. Have the relay send each delivery over HTTPS to the address the workspace shows, uncompressed, up to 1 MiB, with these headers:
 
 | Header | Value |
 | --- | --- |
-| `X-Forecast-Timestamp` | Current Unix time in seconds, within five minutes of the Control Plane clock |
-| `X-Forecast-Delivery` | A unique UUID for this delivery, retained for retries |
-| `X-Forecast-Version` | The source configuration version shown in its workspace |
-| `X-Forecast-Signature` | `v1=` followed by the hexadecimal HMAC-SHA256 signature |
+| `X-Forecast-Timestamp` | The current time in seconds since 1970, within five minutes of the Control Plane's clock. |
+| `X-Forecast-Delivery` | A new unique identifier for the delivery, kept the same when the relay retries. |
+| `X-Forecast-Version` | The version of the source settings shown in the workspace. |
+| `X-Forecast-Signature` | `v1=` and the HMAC-SHA256 signature, in hexadecimal, of the text below. |
 
-Construct the signed UTF-8 string from these eight lines, separated by a single LF, with no final newline. Use lowercase hyphenated UUIDs, decimal version and time, and the lowercase SHA-256 digest of the exact body bytes.
+The signed text is these eight lines, separated by a line feed, without a final line feed. Identifiers are lowercase with hyphens, and the last line is the lowercase SHA-256 of the exact body.
 
 ```text
 forecast-source-v1
 POST
-<realm UUID>
-<source UUID>
+<realm identifier>
+<source identifier>
 <source version>
-<Unix timestamp>
-<delivery UUID>
+<time in seconds>
+<delivery identifier>
 <body SHA-256>
 ```
 
-A successful request returns HTTP 202 with the delivery and run IDs. Follow the run in the source workspace for parsing and policy decisions. A retry with the same delivery ID and bytes returns the retained run. Sign the retry with a fresh timestamp. Reusing an ID with different bytes returns HTTP 409. An overloaded inbox returns HTTP 429, and unavailable storage returns HTTP 503.
+Each accepted delivery starts a run you can follow in the source workspace. A retry with the same delivery identifier and body returns the same run; sign it with a new time. The same identifier with a different body is refused.
+
+## Who can do what
+
+An administrator grants these in roles. The names are the ones listed under **Identity & Access**, **Permissions**. See [Permissions](../reference/permissions.md).
+
+| To | You need |
+| --- | --- |
+| Read sources and runs | `forecast:source.read` |
+| Change a source | `forecast:source.edit` |
+| Pause a source | `forecast:source.manage` |
+| Run, cancel, retry and replay | `forecast:source.run` |
+| Release or reject held records, quarantine a source and restore it | `forecast:source.quarantine` |
+| Retire a source | `forecast:source.retire` |
+
+## If something goes wrong
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| A run **Failed** | A stage failed. | Open the run, read **Stage execution**, fix the cause and retry the stage. |
+| The replay is refused | It covers no records, or too many. | Widen or narrow the **Replay scope**. |
+| **Maximum records per run** is refused | It is above what the **Collection** policy allows. | Choose a lower number, or ask an administrator. |
+| The incident action is refused | It needs a reason. | Write why. |
+| Your change is refused because the source changed | Someone saved a new version after you opened it. | Reload the workspace and make your change again. |
+| **Release** cannot be selected | Your role cannot decide held records. | Ask for the permission in the table above. |
+
+## Next steps
+
+- [Add a source](add-a-source.md)
+- [Measure source contribution](contribution.md)
+- [Read the Home view](../overview/home.md)

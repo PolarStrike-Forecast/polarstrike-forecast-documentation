@@ -1,59 +1,82 @@
 ---
-description: "Read the collection plan across active requirements and create, task and track collection tasks."
+description: "Read the collection behind every active requirement, find gaps and blocked work, and create and task collection work."
 tags: [Forecast, Collection plan, Requirements]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-01"
+updatedAt: "2026-12-05"
 ---
 
 # Task collection from the collection plan
 
-The collection plan shows directed collection across every active requirement: what each requirement needs, which sources are tasked, and where collection is blocked or overdue. Open **Collection** > **Requirements** and select the **Collection plan** tab.
+The collection plan shows, for every requirement being worked on, whether something is collecting for it: which tasks are open, which sources are tasked, and where collection is blocked, late or missing. Use it to find the requirements nobody is collecting for.
 
-## Before you begin
+| You want to | Read |
+| --- | --- |
+| See where collection is missing or late | [Read the plan](#read-the-plan) |
+| Ask for collection on one question | [Create a collection task](#create-a-collection-task) |
+| Choose which sources collect for a task | [Task sources](#task-sources) |
 
-* A role with `forecast:read` to read and `forecast:manage` to create and change collection tasks. See [Permissions](../reference/permissions.md).
-* At least one active requirement. See [Define an intelligence requirement](requirements.md).
-* Sources to task. See [Add a source](add-a-source.md).
+Open **Collection**, then **Requirements**, and choose **Collection plan**.
 
 ## Read the plan
 
-The plan shows **Directed requirements**, **Open tasks**, **Tasked sources** and **Collection gaps**. Filter by **Lifecycle**, **Priority** and **Collection posture**:
+<figure><picture><source srcset="../.gitbook/assets/forecast-collection-plan-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-collection-plan.webp" alt="The Collection plan tab with the filters and each requirement with its open tasks, sources and collection posture"></picture><figcaption><p>Collection plan</p></figcaption></figure>
 
-| Posture | Meaning |
+1. **Lifecycle**, **Priority** and **Collection posture** keep some requirements, and **Search directed collection** finds one by its title. The plan lists active, paused and answered requirements only.
+2. **Manage requirements** opens the list of requirements.
+3. **Requirement** shows each requirement's title, its statement, its kind and priority, and how many essential elements it has. Select one to open its workspace.
+4. **Open tasks** and **Sources** count its open collection tasks, the blocked and late ones among them, and the sources tasked for them.
+5. **Collection posture** says where collection stands. The list is sorted by it, the worst first.
+
+| Posture | Means |
 | --- | --- |
-| **Blocked** | A collection task is blocked |
-| **Overdue** | A task passed its SLA. Satisfied and cancelled tasks are excluded |
-| **Collection gap** | An essential element has no collecting source |
-| **Sources pending** | Candidate sources are not yet tasked |
-| **Tasked** | Every element has a tasked source |
+| **Blocked** | A collection task is blocked. |
+| **Overdue** | A task passed its due time. |
+| **Collection gap** | No collection task is open. |
+| **Sources pending** | Tasks are open but no source is tasked yet. |
+| **Tasked** | Every open task has a tasked source. |
 
-With no active requirement, the plan shows **No directed collection work** and **Open requirements**.
+**Direction due** says when the requirement must be answered. With no active requirement the plan says **No directed collection work**; activate a requirement first. See [Define an intelligence requirement](requirements.md).
 
 ## Create a collection task
 
-1. Open the requirement and go to **Collection tasks**. Select **New task**.
-2. Enter the **Task title**, the type (`source_monitoring`, `targeted_search`, `enrichment`, `partner_request`, `internal_telemetry`, `human_research`, `technical_collection`), **Instructions**, **Success criteria**, the **Response owner** and **Due**.
-3. Select **Create task**.
+Open the requirement, go to **Collection** and select **New task**.
+
+1. **Task title**, and the **Essential element** it serves, or **Requirement level** for the whole requirement.
+2. **Objective**, **Success criteria** and **Collection instructions**: what evidence is missing and when the task is done.
+3. **Method**, **Priority**, **Cadence** and **Due**: how it is collected and by when.
+4. **Initial collection source**: a first candidate source, its **Role** and why you chose it.
+5. Select **Create task**.
+
+A task moves from draft through approved, queued and in progress to satisfied, or it is blocked with a reason or cancelled. **Retask** creates follow-up work from a task that failed or found too little. A task that failed stands under **Needs you** on Home.
 
 ## Task sources
 
-1. In the task, select **Add source** and choose the **Source kind**: `feed`, `taxii_collection`, `import`, `enricher`, `query`, `partner`, `product_bridge` or `manual`. For a feed, pick it in **Select feed**, for example Feodo Tracker botnet C2s (abuse.ch).
-2. Choose the role: `primary`, `supporting` or `validation`.
-3. Use **Task collection source** to task a candidate, **Decline collection source** to decline it, or **Mark collection source unavailable** when it cannot collect.
+1. In the task, select **Add source**, choose the **Source kind**, the **Role** and give a **Rationale**, then select **Add candidate**.
+2. Decide each candidate: **Task collection source** to put it to work, **Decline collection source** to leave it out, or **Mark collection source unavailable** when it cannot collect.
+3. Record each collection run on the task with the **Items returned**, so the plan shows what the source brought.
 
-## Move a task through its lifecycle
+A candidate stays a proposal until someone tasks it. Every decision asks for a reason and is kept.
 
-Task states are `draft`, `approved`, `queued`, `in_progress`, `blocked`, `satisfied` and `cancelled`. The task actions approve, queue, start, block (with a **Blockage reason**), resume, satisfy, cancel and reopen it. **Retask** creates follow-up collection work from a failed or insufficient task. A failed collection task stands under **Needs you** on Home.
+## Who can do what
 
-## Troubleshooting
+An administrator grants these in roles. The names are the ones listed under **Identity & Access**, **Permissions**. See [Permissions](../reference/permissions.md).
 
-| Code | Cause and fix |
+| To | You need |
 | --- | --- |
-| `COLLECTION_TASK_ACTION_INVALID` | The action does not apply to the task state. |
-| `VERSION_CONFLICT` | The task changed since you loaded it. Reload and repeat. |
+| Read the collection plan | `forecast:read` |
+| Create and change collection tasks, and task sources | `forecast:requirement.manage` |
 
-## Related
+## If something goes wrong
 
-* [Define an intelligence requirement](requirements.md)
-* [Add a source](add-a-source.md)
-* [Read the Home view](../overview/home.md)
+| You see | Why | What to do |
+| --- | --- | --- |
+| **No directed collection work** | No requirement is active, paused or answered. | Activate a requirement. See [Define an intelligence requirement](requirements.md). |
+| **New task** is missing in a requirement | The requirement is a draft, paused or retired. | Activate or resume it first. |
+| A task action is refused | The task is not in a state that allows it, for example queueing a task that was not approved. | Approve the task, then try again. |
+| Saving says the task changed | A colleague saved a newer version. | Reload the requirement and make your change again. |
+
+## Next steps
+
+- [Define an intelligence requirement](requirements.md)
+- [Add a source](add-a-source.md)
+- [Operate sources and runs](operate-sources.md)

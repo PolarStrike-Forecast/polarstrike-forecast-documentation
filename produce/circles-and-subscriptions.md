@@ -1,59 +1,82 @@
 ---
-description: "Group TAXII subscribers into trusted circles with one release ceiling, and set up recurring dissemination subscriptions."
+description: "Group TAXII subscribers in a trusted circle with one handling limit, and set up subscriptions that publish to an audience on a schedule."
 tags: [Forecast, Sharing, TAXII, Subscriptions]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Manage trusted circles and subscriptions
 
-A trusted circle binds TAXII subscriber identities to one outbound handling ceiling. A dissemination subscription is a recurring, policy-gated publication contract for an audience. Open **Sharing** and select **Trusted circles** or **Subscriptions**.
+A trusted circle is a group of TAXII subscribers, such as partner organizations, that share one handling limit. A subscription publishes intelligence to an audience on a schedule: whatever matches its scope, in its format, through one destination, each time within the audience's policy.
 
-## Before you begin
-
-* A role with `forecast:share`. See [Permissions](../reference/permissions.md).
-* API keys with the `taxii:read` scope for each subscriber, issued in the platform API key settings. See the [platform documentation](/docs/platform/README.md).
-* An active audience for subscriptions. See [Define audiences and handling policy](audiences.md).
+| You want to | Read |
+| --- | --- |
+| Group TAXII subscribers under one limit | [Create a trusted circle](#create-a-trusted-circle) |
+| Publish to an audience on a schedule | [Create a subscription](#create-a-subscription) |
+| Pause, resume or renew a subscription | [Run a subscription](#run-a-subscription) |
 
 ## Create a trusted circle
 
-1. Select **Trusted circles**, then **New circle**.
-2. Enter the **Circle name** and the release ceiling (TLP:CLEAR, TLP:GREEN or TLP:AMBER) and an operating note.
-3. Save.
-4. Open the circle and select **Add subscriber**. Choose an active `taxii:read` key in **Select an API key**.
+<figure><picture><source srcset="../.gitbook/assets/forecast-circle-new-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-circle-new.webp" alt="The New Trusted Circle sheet with the circle name, the operating note and the release ceiling"></picture><figcaption><p>New Trusted Circle</p></figcaption></figure>
 
-Each subscriber identity belongs to one circle at most. **Remove** takes a subscriber out of the circle; the API key stays active. Filter circles by **Release ceiling** and **Membership** (**Has subscribers**, **No subscribers**).
+Open **Sharing**, then **Trusted circles**, and select **New circle**.
 
-Subscribers read the Forecast TAXII 2.1 server at `/taxii2/api/collections/`. It serves two collections and never exposes TLP:AMBER+STRICT or TLP:RED:
+1. **Circle name.** A name the members recognize.
+2. **Operating note.** Optional. Why the circle exists and how it shares.
+3. **Release ceiling.** The most restricted marking its subscribers receive: **TLP:CLEAR**, **TLP:GREEN** or **TLP:AMBER**.
 
-| Collection | Contents |
+**Create circle** saves it. Then open the circle and select **Add subscriber** under **TAXII subscribers** to add a subscriber's API key from **Select an API key**. A subscriber belongs to one circle at most. **Remove subscriber** takes it out of the circle; its API key stays active.
+
+The list keeps circles by **Release ceiling** and by **Membership**: **Has subscribers** or **No subscribers**. Subscribers read the Forecast TAXII server, which offers a collection of TLP:CLEAR intelligence and a collection up to TLP:AMBER, and never serves TLP:AMBER+STRICT or TLP:RED. A peer Forecast deployment reads it the same way. See [Federate with another Forecast deployment](../other-products/federation.md).
+
+## Create a subscription
+
+<figure><picture><source srcset="../.gitbook/assets/forecast-subscription-new-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-subscription-new.webp" alt="The New dissemination subscription sheet with the name, the purpose, the audience, the destination, the output format, the cadence and the match scope"></picture><figcaption><p>New dissemination subscription</p></figcaption></figure>
+
+Open **Sharing**, then **Subscriptions**, and select **New subscription**.
+
+1. **Name** and **Purpose.** What the subscription is and which of the audience's purposes it serves.
+2. **Audience.** Who receives it. See [Define audiences and handling policy](audiences.md).
+3. **Destination.** One of the audience's destinations that can take the format.
+4. **Output format.** **STIX 2.1**, **MISP event**, **Forecast JSON**, **CSV** or **Product bundle**.
+5. **Cadence.** **Near real time**, **Hourly**, **Daily** or **Weekly**.
+6. **Match scope.** Which published intelligence it sends: a **Text query** and filters. **Match all** sends only what meets every filter, and **Require no open conflicts** leaves out records whose values are still disputed.
+
+**Preview policy** checks the subscription against the audience's policy and shows the result under **Policy preview**. When the policy allows it, the button becomes **Create subscription**.
+
+## Run a subscription
+
+The **Subscriptions** list shows each one's **Contract**, its **Match scope**, its **Activity**, its **Outcomes**, its **Schedule** and its **State**. **Subscription state** keeps some of them, and **Search subscription, audience, or destination** finds one.
+
+| Action | What it does |
 | --- | --- |
-| `tlp-clear` | TLP:CLEAR indicators |
-| `tlp-amber` | Indicators up to TLP:AMBER |
+| **Pause** | Stops publishing. Give a **Reason**. |
+| **Resume** | Starts publishing again. |
+| **Renew** | Sets a later end for the subscription. An expired subscription is paused until it is renewed. |
 
-A peer Forecast deployment subscribes with its **Federated PolarStrike Forecast** source template. See [Federate with another Forecast deployment](../other-products/federation.md).
+## Who can do what
 
-## Create a dissemination subscription
+An administrator grants these in roles. The names are the ones listed under **Identity & Access**, **Permissions**. See [Permissions](../reference/permissions.md).
 
-1. Select **Subscriptions**, then **New subscription**.
-2. Enter the **Name** and **Purpose**, and choose the audience in **Select audience**.
-3. Choose the **Output format**: **STIX 2.1**, **MISP event**, **Forecast JSON**, **CSV** or **Product bundle**.
-4. Choose the **Cadence**: **Near real time**, **Hourly**, **Daily** or **Weekly**.
-5. Define what it selects with a **Text query** and filters, and choose **Match all** if every filter must apply.
-6. Run the **Policy preview**, then save.
-
-Pause, resume or renew a subscription from its row. **Renew subscription** sets the next expiry boundary. An expired subscription returns to paused. Filter by **Subscription state**.
-
-## Troubleshooting
-
-| Message | Cause and fix |
+| To | You need |
 | --- | --- |
-| A Trusted Circle with that name already exists | Choose another name. |
-| This TAXII subscriber already belongs to another Trusted Circle | Remove it from the other circle first. |
-| `TAXII_LIMIT_INVALID` | A TAXII request asked for more than 1,000 objects per page. |
+| Read circles and subscriptions | `forecast:read` |
+| Create and change circles and their subscribers | `forecast:share` |
+| Create, pause, resume and renew subscriptions | `forecast:share` and `forecast:intelligence.publish` |
 
-## Related
+## If something goes wrong
 
-* [Federate with another Forecast deployment](../other-products/federation.md)
-* [Define audiences and handling policy](audiences.md)
-* [Set up a delivery destination](destinations.md)
+| You see | Why | What to do |
+| --- | --- | --- |
+| The circle name is refused | Another circle has that name. | Choose another name. |
+| The subscriber is refused | It already belongs to another circle. | Remove it from the other circle first. |
+| **Select an API key** offers nothing | No active API key may read the TAXII server. | Ask an administrator for a subscriber key. |
+| **Destination** offers nothing | The audience has no active destination that takes the chosen format. | Choose another format, or add a destination. See [Set up a delivery destination](destinations.md). |
+| **Create subscription** does not appear | The policy preview refused the subscription. | Read **Policy preview**, then change the purpose, the audience or the scope. |
+| A subscriber's TAXII client is refused a page | It asked for more than 1,000 objects at once. | Ask for 1,000 or fewer per page. |
+
+## Next steps
+
+- [Federate with another Forecast deployment](../other-products/federation.md)
+- [Define audiences and handling policy](audiences.md)
+- [Set up a delivery destination](destinations.md)

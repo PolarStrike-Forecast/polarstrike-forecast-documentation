@@ -1,39 +1,56 @@
 ---
-description: "Load the generated Forecast reference scenario into a realm to explore every workspace with consistent sample records."
-tags: [Forecast, Reference data, Settings]
+description: "Load the generated reference scenario into a realm to evaluate or learn Forecast with sources, evidence, a requirement, an investigation and a report."
+tags: [Forecast, Reference data, Evaluation]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Load the reference scenario
 
-Forecast ships one generated reference scenario, `forecast-reference-scenario-v1`, titled "Northstar supplier-access campaign". Loading it creates sources, source runs, ledger evidence, a requirement, an investigation and a report through the same commands analysts use, with receipts. Every record is generated; nothing in it is live intelligence. Open **Administration** > **Settings** and select **Reference data**.
-
-## Before you begin
-
-* `forecast:reference.load` and `forecast:manage` (both granted to `realm_owner` and `security_admin`). See [Permissions](../reference/permissions.md).
-* A Forecast clearance. See [Assign clearances](clearances.md).
+Forecast ships one generated scenario, the **Northstar supplier-access campaign**. Loading it creates sources, source runs, evidence, a requirement, an investigation and a report, through the same steps analysts use. Every record in it is generated; nothing in it is live intelligence.
 
 ## Load the scenario
 
-1. Select **Load the reference scenario**.
-2. If the realm already holds Forecast records, the dialog shows **This realm already holds Forecast records**. Select **Load the generated scenario into this realm anyway** to continue.
-3. Confirm.
+<figure><picture><source srcset="../.gitbook/assets/forecast-reference-data-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-reference-data.webp" alt="Reference data with the reference scenario, its state and Load into this realm"></picture><figcaption><p>Reference data</p></figcaption></figure>
 
-The load is idempotent. A completed load does nothing the second time; a failed load resumes from the steps its receipt already records.
+Open **Settings** in the Forecast navigation, then **Settings**, then **Reference data**.
+
+1. **Not Loaded** is the state of the scenario in this realm. It changes as a load starts, finishes or stops.
+2. **Load into this realm** opens **Load the reference scenario**. When the realm already holds Forecast records, tick **Load the generated scenario into this realm anyway**, then select **Load scenario**.
+
+A load cannot be undone from here. A load that stopped shows **Resume load**, which continues after the last step it recorded; completed steps are not repeated. A finished load does nothing a second time.
 
 ## What the scenario creates
 
-* Three sources that stay drafts and never poll: reference sources have no reachable endpoint.
-* Source runs and STIX 2.1 source records ingested through the evidence ledger, which resolves canonical entities, records assertions and opens a conflict.
-* A record held in quarantine, which never contributes.
-* A PIR, an investigation with scope, hypotheses, assumptions and collection gaps, and a report. The requirement and investigation are activated.
+- Three sources that stay drafts and never collect.
+- Source runs and the records they brought, with claims, resolved identities and one conflict to decide.
+- One record held for review, which never counts.
+- A priority intelligence requirement, an investigation with its hypotheses and gaps, and a report.
 
 {% hint style="info" %}
 Load the scenario into a realm used for evaluation or training. In a production realm, connect real sources instead. See [Add a source](../collect/add-a-source.md).
 {% endhint %}
 
-## Related
+## Who can do what
 
-* [Quickstart](../get-started/quickstart.md)
-* [Define an intelligence requirement](../collect/requirements.md)
+An administrator grants these in roles. The names are the ones listed under **Identity & Access**, **Permissions**. See [Permissions](../reference/permissions.md).
+
+| To | You need |
+| --- | --- |
+| Load the scenario | `forecast:reference.load` and `forecast:manage` |
+
+You also need a clearance. See [Assign clearances](clearances.md).
+
+## If something goes wrong
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| **Load into this realm** cannot be selected | Your role cannot load reference data, or the realm already holds the scenario. | Ask for the permissions above, or use the scenario already loaded. |
+| A message says the load stopped | A step failed. | Select **Resume load**. It continues after the last step it recorded. |
+| **No reference datasets** | This release ships no scenario. | Connect real sources instead. |
+
+## Next steps
+
+- [Quickstart](../get-started/quickstart.md)
+- [Define an intelligence requirement](../collect/requirements.md)
+- [Run an investigation](../intelligence/investigations.md)

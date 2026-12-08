@@ -1,61 +1,82 @@
 ---
-description: "Add external enrichment providers such as VirusTotal, AbuseIPDB, AlienVault OTX and GreyNoise, test them and scope them to indicator types."
-tags: [Forecast, Enrichment, Integrations]
+description: "Add external enrichment providers that look up indicators with your own API keys, test them, and keep them within the daily budget."
+tags: [Forecast, Enrichment]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-01"
+updatedAt: "2026-12-05"
 ---
 
 # Configure enrichment providers
 
-Enrichment providers attach external context to indicators. The built-in local and self-lookup enrichers always run; external providers are HTTP services you add with your own API key. Open **Collection** > **Sources** and select **Enrichment**.
+Enrichment adds outside context to indicators: reputation, the hosts behind a domain, what other services know about a file. Forecast's own lookups always run. External providers are web services you add with your own API key.
 
-## Before you begin
+| You want to | Read |
+| --- | --- |
+| See the providers | [Read the providers](#read-the-providers) |
+| Add one | [Add a provider](#add-a-provider) |
+| Check, change or remove one | [Test and maintain a provider](#test-and-maintain-a-provider) |
 
-* A role with `forecast:manage`. See [Permissions](../reference/permissions.md).
-* An API key from the provider, stored in the platform secret store. See the [platform documentation](/docs/platform/README.md).
-* Outbound HTTPS from the Control Plane to the provider.
+Open **Collection**, then **Sources**, then **Enrichment**.
 
-## Provider presets
+## Read the providers
 
-**Start from a preset** fills the URL template, method and authentication header:
+<figure><picture><source srcset="../.gitbook/assets/forecast-enrichers-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-enrichers.webp" alt="Enrichment in Sources with the filters, New enricher and each provider with its request, the indicator types it applies to and its status"></picture><figcaption><p>Enrichment</p></figcaption></figure>
 
-| Preset | Applies to | Auth header |
-| --- | --- | --- |
-| VirusTotal \| Domain | `domain` | `x-apikey` |
-| VirusTotal \| IP | `ip` | `x-apikey` |
-| VirusTotal \| File hash | `md5`, `sha1`, `sha256` | `x-apikey` |
-| AbuseIPDB \| IP check | `ip` | `Key` |
-| AlienVault OTX \| Domain | `domain` | `X-OTX-API-KEY` |
-| AlienVault OTX \| IP | `ip` | `X-OTX-API-KEY` |
-| GreyNoise \| Community | `ip` | `key` |
+1. **Status** and **Coverage** keep the enabled or disabled providers, and those for **All indicator types** or **Selected types**.
+2. **New enricher** adds one. See [Add a provider](#add-a-provider).
+3. **Provider** names each provider and the address it calls.
+4. **Applies to** lists the indicator types it looks up; **All types** when none is chosen.
+
+**Request** shows the method and the timeout, and **Authentication** how Forecast signs in to the provider. Each row has **Edit**, **Test** and **Delete**.
 
 ## Add a provider
 
-1. Select **New enricher**.
-2. Pick a preset in **Start from a preset**, or **Custom configuration**.
-3. Check the **Name** and the URL template. `{value}` is replaced by the observable, for example `https://www.virustotal.com/api/v3/domains/{value}`.
-4. Set the observable scope (empty means all observable types) and the **Timeout (seconds)**.
-5. In **Authentication**, select the secret that holds the API key.
-6. Select **Add enricher**.
+<figure><picture><source srcset="../.gitbook/assets/forecast-enricher-new-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-enricher-new.webp" alt="The New enricher sheet with the preset, the name, the request URL and the observable scope"></picture><figcaption><p>New enricher</p></figcaption></figure>
 
-## Test and maintain
+Select **New enricher**.
 
-Select a provider to see its **Request** and **Coverage and access**. Select **Test** to call it once. **Edit** opens the form again (**Save enricher**); **Delete** removes it. Filter the list by **Status** and **Coverage** (**All indicator types**, **Selected types**).
+1. **Start from a preset.** A ready-made provider that fills the fields below, or **Custom configuration** to fill them yourself.
+2. **Name.** A name your team recognizes.
+3. **Request URL.** The address Forecast calls. `{value}` stands for the indicator and `{type}` for its type.
+4. **Observable scope.** The indicator types it looks up: **Domain**, **IP address**, **URL**, **Email address**, **MD5**, **SHA-1** or **SHA-256**. Leave it empty for all of them.
 
-Provider calls count against the `forecast.collection` `enrichment_budget_per_day` (10,000 by default). Enrichment results appear in **Match values** as the **Enrichment document** and raise **Enrichment coverage** on Home.
+Below, choose the stored credential that holds your API key. **Add enricher** saves the provider, enabled.
 
-## Troubleshooting
+A request URL for a domain lookup looks like this:
 
-| Code | Cause and fix |
+```text
+https://reputation.example.com/api/v3/lookup/{value}
+```
+
+## Test and maintain a provider
+
+- **Test** calls the provider once and shows what it answered.
+- **Edit** changes its **Name**, **Request URL**, **Observable scope**, **Method** (GET, or POST that also sends the value) and **Timeout (seconds)**. **Save enricher** keeps the change.
+- **Delete** removes it after you confirm.
+
+Calls to providers count against the daily enrichment budget of the **Collection** policy (10,000 a day unless changed). See [Change Forecast policy](../settings/policy.md). What providers answer appears on the indicator and in Discover. See [Search intelligence in Discover](../intelligence/search.md).
+
+## Who can do what
+
+An administrator grants these in roles. The names are the ones listed under **Identity & Access**, **Permissions**. See [Permissions](../reference/permissions.md).
+
+| To | You need |
 | --- | --- |
-| `ENRICHER_URL_BLOCKED` | The URL resolves to a blocked address. Use the provider's public endpoint. |
-| `ENRICHER_URL_TEMPLATE_INVALID` | The template must contain `{value}`. |
-| `ENRICHER_AUTH_UNRESOLVED` | The secret reference does not resolve. |
-| `ENRICHER_HTTP_REJECTED` | The provider rejected the call, often an invalid API key. |
-| `ENRICHER_TRANSPORT_FAILED`, `ENRICHER_RESPONSE_TOO_LARGE`, `ENRICHER_RESPONSE_INVALID_JSON` | The call failed or answered with an unusable body. |
-| `ENRICHMENT_DAILY_BUDGET_EXHAUSTED` | The daily budget is spent. It resets the next day, or raise it in policy. |
+| Read the providers | `forecast:read` |
+| Add, test, edit and delete providers | `forecast:manage` |
 
-## Related
+## If something goes wrong
 
-* [Search intelligence in Discover](../intelligence/search.md)
-* [Change Forecast policy](../settings/policy.md)
+| You see | Why | What to do |
+| --- | --- | --- |
+| The address is refused | It leads somewhere Forecast may not connect to. | Use the provider's public address. |
+| The request URL is refused | It does not contain `{value}`. | Put `{value}` where the indicator goes. |
+| The test says the credential cannot be read | The stored credential is missing or cannot be used. | Choose another stored credential. |
+| The test says the provider refused the request | The API key is wrong or has no rights. | Check the key with the provider and store it again. |
+| The test failed or the answer cannot be read | The provider did not answer, or answered too much or not in JSON. | Check the address and try again. |
+| Enrichment stops for the day | Today's budget is spent. | Wait for tomorrow, or ask an administrator to raise the budget. |
+
+## Next steps
+
+- [Search intelligence in Discover](../intelligence/search.md)
+- [Change Forecast policy](../settings/policy.md)
+- [Work with indicators](../intelligence/catalog.md)

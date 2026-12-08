@@ -10,7 +10,7 @@
 
 * [Intelligence, markings and clearances](concepts/intelligence-model.md)
 * [From collection to sharing](concepts/collection-flow.md)
-* [Search freshness and the read plane](concepts/read-plane.md)
+* [Search freshness](concepts/read-plane.md)
 
 ## Overview
 
@@ -21,7 +21,8 @@
 
 * [Search intelligence in Discover](intelligence/search.md)
 * [Browse the threat landscape](intelligence/landscape.md)
-* [Curate indicators and objects](intelligence/catalog.md)
+* [Read ATT&CK and ATLAS coverage](intelligence/techniques.md)
+* [Work with indicators](intelligence/catalog.md)
 * [Review an intelligence profile](intelligence/intelligence-profile.md)
 * [Resolve identities and conflicts](intelligence/identity-and-conflicts.md)
 * [Run an investigation](intelligence/investigations.md)
@@ -34,7 +35,7 @@
 * [Add a source](collect/add-a-source.md)
 * [Operate sources and runs](collect/operate-sources.md)
 * [Measure source contribution](collect/contribution.md)
-* [Filter noise with warninglists](collect/warninglists.md)
+* [Filter noise with known good values](collect/warninglists.md)
 * [Configure enrichment providers](collect/enrichment-providers.md)
 * [Import intelligence](collect/import.md)
 

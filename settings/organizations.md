@@ -1,42 +1,74 @@
 ---
-description: "Create partner organizations that own and share intelligence inside the realm, and manage their members."
+description: "Create partner organizations, add their members, and see what depends on an organization before you delete it."
 tags: [Forecast, Organizations, Sharing]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Manage partner organizations
 
-An organization is a sub-tenant ownership boundary inside the realm. Intelligence owned by an organization is visible to its members, subject to their TLP clearance. The realm stays the hard isolation boundary; an organization only narrows visibility inside it. Open **Administration** > **Settings** and select **Organizations**.
+An organization is a boundary inside the realm: intelligence it owns is visible to its members, within their clearance. Organizations also receive packages through audiences and consume requirements. The realm stays the hard boundary; an organization only narrows who sees what inside it.
 
-## Before you begin
+| You want to | Read |
+| --- | --- |
+| See the organizations | [Read the organizations](#read-the-organizations) |
+| Add one | [Create an organization](#create-an-organization) |
+| Add or remove people | [Manage members](#manage-members) |
 
-* A role with `forecast:manage` to create organizations and manage members. `forecast:read` shows them. See [Permissions](../reference/permissions.md).
-* Members need Forecast clearances. See [Assign clearances](clearances.md).
+Open **Settings** in the Forecast navigation, then **Settings**, then **Organizations**.
+
+## Read the organizations
+
+<figure><picture><source srcset="../.gitbook/assets/forecast-organizations-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-organizations.webp" alt="Organizations with New organization and each partner organization with its description and creation date"></picture><figcaption><p>Organizations</p></figcaption></figure>
+
+1. **New organization** adds one. See [Create an organization](#create-an-organization).
+2. **Organization** names each organization, with its slug below.
+3. **Description** says who it is.
+
+**Created** filters by when they were added. Select an organization to edit its name and description, manage its members, and read what depends on it.
 
 ## Create an organization
 
-1. Select **New organization**.
-2. Enter the **Slug** (a stable identifier), the **Name** and an optional **Description**.
-3. Select **Add organization**.
+<figure><picture><source srcset="../.gitbook/assets/forecast-organization-new-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-organization-new.webp" alt="The New organization sheet with the slug, the name, the description and Add organization"></picture><figcaption><p>New organization</p></figcaption></figure>
+
+Select **New organization**.
+
+1. **Slug.** A short, permanent name in lowercase with hyphens. It cannot change later.
+2. **Name.** The name people read.
+3. **Description (optional).** Who the organization is.
+4. **Add organization** creates it.
 
 ## Manage members
 
-1. Select the organization. The detail shows **Members**, **Owned intelligence**, **Sharing references** and **Requirement consumers**.
-2. Select **Add member**, choose the user and the role: **Member** or **Admin**. The organization role is local to the organization and separate from the platform roles.
-3. Change a member's role from the members list, or **Remove** a member.
+Select an organization. **Members** lists who belongs to it and their role in it.
 
-Organizations appear as recipients in audiences and as consumers of requirements. See [Define audiences and handling policy](../produce/audiences.md).
+1. Select **Add member**, choose the user, and choose **Member** or **Admin**. This role applies only to this organization.
+2. Change a member's role in the list, or select **Remove**, then **Remove member**.
 
-## Troubleshooting
+An organization keeps at least one administrator. Members still need a clearance to read marked intelligence. See [Assign clearances](clearances.md).
 
-| Message | Cause and fix |
+Below the members, **Organization dependencies** counts what refers to it: **Intelligence records**, **Reports**, **Sharing grants**, **Audience memberships** and **Requirement consumers**. **Delete** needs all of them to be reassigned or removed first.
+
+## Who can do what
+
+An administrator grants these in roles. The names are the ones listed under **Identity & Access**, **Permissions**. See [Permissions](../reference/permissions.md).
+
+| To | You need |
 | --- | --- |
-| An organization with that slug already exists | Choose another slug. |
-| Assign another organization administrator before changing this member's role | An organization keeps at least one administrator. |
-| Reassign owned intelligence and remove sharing or requirement references before deleting this organization | The organization still owns intelligence or is referenced. |
+| Read the organizations | `forecast:read` |
+| Create, edit and delete organizations, and manage members | `forecast:manage` |
 
-## Related
+## If something goes wrong
 
-* [Assign clearances](clearances.md)
-* [Define audiences and handling policy](../produce/audiences.md)
+| You see | Why | What to do |
+| --- | --- | --- |
+| The slug is refused | Another organization has it. | Choose another slug. |
+| **Assign another organization administrator first** | The member is its last administrator. | Make another member an administrator, then change this one. |
+| **Delete** is refused | Records, reports, grants, audiences or requirements still refer to it. | Reassign or remove them, as **Organization dependencies** lists. |
+| **Every user is already a member** | Nobody else can be added. | Add the user to the realm first in **Identity & Access**. |
+
+## Next steps
+
+- [Assign clearances](clearances.md)
+- [Define audiences and handling policy](../produce/audiences.md)
+- [Manage trusted circles and subscriptions](../produce/circles-and-subscriptions.md)

@@ -1,57 +1,70 @@
 ---
-description: "Follow a record from a source run through policy, the evidence ledger and analysis to a delivered package."
+description: "Follow one record from a source run through the source's rules, the evidence and the decisions people take, to publication and sharing."
 tags: [Forecast, Concepts, Sources, Sharing]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-01"
+updatedAt: "2026-12-05"
 ---
 
 # From collection to sharing
 
-Every piece of intelligence in Forecast follows the same path: a governed source collects it, policy decides whether it is admitted, analysts review it, and a package or lane delivers it. Each step leaves evidence that you can open later.
+Every piece of intelligence in Forecast follows the same path: a source collects it, the source's rules decide whether it is admitted, people decide what is unclear, and sharing delivers what is ready. Each step leaves a record you can open later.
+
+| You want to know | Read |
+| --- | --- |
+| What happens to one record | [The path of one record](#the-path-of-one-record) |
+| How a source goes from draft to running | [The life of a source](#the-life-of-a-source) |
+| Who may do each step | [Who can do what](#who-can-do-what) |
 
 ## The path of one record
 
-1. **Collect.** An active source runs on its interval, or when you select **Run now**. The Control Plane fetches the endpoint and records each stage: connect, collect, parse, map, policy, persist and downstream.
-2. **Apply policy.** The source's saved policy decides per record: deduplicate, reject invalid records, quarantine unknown markings. Records outside the policy are rejected or held in quarantine. Admitted records that needed a repair carry the tag `forecast:policy-flagged`.
-3. **Record evidence.** Each admitted record becomes an immutable source record. Forecast derives assertions from it, resolves canonical identities and opens conflicts where assertions contradict.
-4. **Curate.** Warninglists tag known-good values `warninglist`. Automation rules add tags, set confidence, severity or TLP, and can publish trusted matches.
-5. **Decide.** **Needs you** on Home collects every decision that blocks trusted use: quarantined records, conflicts, identity reviews, duplicates, approvals and failures.
-6. **Analyze and produce.** Requirements state what you need to know. Investigations test hypotheses against evidence. Reports turn accepted findings into finished intelligence.
-7. **Share.** A sealed package, a destination or a product lane delivers the result. Every delivery has a receipt, and withdrawal propagates to the destinations that support it.
+1. **Source runs.** An active source runs on its interval, or when someone selects **Run now**. The Control Plane fetches it and records each stage of the run. See [Operate sources and runs](../collect/operate-sources.md).
+2. **Rules check.** The source's rules decide for each record: drop duplicates, reject what is invalid, hold what carries an unknown marking. Held records wait under **Held for review**.
+3. **Evidence.** Each admitted record is kept exactly as it came. Forecast reads the claims in it, links them to the record they describe and opens a conflict where sources disagree.
+4. **Decisions.** **Needs you** on Home collects everything that waits for a person: held records, conflicts, unclear identities, possible duplicates, approvals and failures. Lists of known good values and automation rules take the routine decisions. See [Filter noise with known good values](../collect/warninglists.md) and [Automate indicator curation](../settings/automation-rules.md).
+5. **Publish.** A person or an automation rule publishes what is worth acting on. Published indicators are matched by Nodes and Atlas.
+6. **Share.** Requirements, investigations and reports turn the intelligence into answers, and a package or a destination delivers it. Every delivery has a receipt, and a withdrawal reaches the destinations that can take it back. See [Build and seal a package](../produce/packages.md).
 
-## Source lifecycle
+## The life of a source
 
-A source is a versioned definition with an explicit lifecycle. Validation never activates a source by itself.
+A source is a definition with versions and states. You create it as a draft, preview a sample of what it sends, validate it and mark it ready, and then it is activated, with an approval when Forecast Settings ask for one. Validating it never activates it by itself.
 
-<figure><picture><source srcset="../.gitbook/assets/forecast-source-lifecycle-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-source-lifecycle.svg" alt="Source states draft, ready, activation_requested, active and paused, with quarantined returning to paused and retired as the terminal state."></picture><figcaption><p>Source lifecycle and the Console action for each transition.</p></figcaption></figure>
-
-| State | Meaning |
+| State | Means |
 | --- | --- |
-| `draft` | Editable. Each **Save draft** creates a new configuration version. |
-| `ready` | The latest validation passed or warned, and an operator marked it ready. |
-| `activation_requested` | Waiting for activation, because `forecast.collection` `connector_approval_required` is on (the default). |
-| `active` | Runs on its interval. |
-| `paused` | Scheduling stopped. A paused source can be revised; saving returns it to the validation path. |
-| `quarantined` | New downstream use stopped. Evidence and run history stay for poisoning review. **Restore to paused** returns it. |
-| `retired` | Terminal. Scheduling stops and history is kept. |
+| **Draft** | Being written. Each save makes a new version of its settings. |
+| **Ready** | Its last validation passed or warned, and someone marked it ready. |
+| **Activation requested** | Waiting for someone to activate it, because Forecast Settings ask for an approval. |
+| **Active** | Runs on its interval. |
+| **Paused** | Not scheduled. A paused source can be changed; saving sends it back through validation. |
+| **Quarantined** | Stopped at once, for example because its records may be poisoned. Its evidence and runs stay for review. **Restore to paused** brings it back. |
+| **Retired** | Stopped for good. Its history stays. |
 
-Every transition records the configuration version it applies to, the actor, a reason and an idempotency receipt.
+Every change of state records the version it applies to, who made it and why. See [Add a source](../collect/add-a-source.md).
 
-## What each step needs
+## Who can do what
 
-| Step | Permission |
+An administrator grants these in roles. The names are the ones listed under **Identity & Access**, **Permissions**. See [Permissions](../reference/permissions.md).
+
+| Step | You need |
 | --- | --- |
-| Create, edit, validate and change the lifecycle of a source | `forecast:manage` |
-| Start a run, cancel it, retry a stage or replay | `forecast:source.run` |
-| Release or reject a quarantined record | `forecast:source.quarantine` |
-| Resolve conflicts and identities | `forecast:intelligence.resolve` |
-| Publish staged indicators and objects | `forecast:publish` |
-| Publish an intelligence version | `forecast:intelligence.publish` |
-| Manage audiences, destinations and packages | `forecast:share` |
+| Create, edit and validate a source | `forecast:source.create`, `forecast:source.edit` and `forecast:source.test` |
+| Activate a source | `forecast:source.activate` |
+| Run a source, cancel, retry or replay a run | `forecast:source.run` |
+| Release or reject held records | `forecast:source.quarantine` |
+| Decide conflicts and identities | `forecast:intelligence.resolve` |
+| Publish staged indicators | `forecast:publish` |
+| Publish an intelligence profile | `forecast:intelligence.publish` |
+| Build packages and manage destinations | `forecast:share` |
 
-## Related
+## If something goes wrong
 
-* [Add a source](../collect/add-a-source.md)
-* [Operate sources and runs](../collect/operate-sources.md)
-* [Read the Home view](../overview/home.md)
-* [Build and seal a package](../produce/packages.md)
+| You see | Why | What to do |
+| --- | --- | --- |
+| A run brought records but no new intelligence | The source's rules held them, or they repeat what Forecast already holds. | Read the run's counts. See [Operate sources and runs](../collect/operate-sources.md). |
+| A profile does not change after new evidence | The new claim contradicts others, so it opened a conflict. | Decide the conflict. See [Resolve identities and conflicts](../intelligence/identity-and-conflicts.md). |
+| Collected indicators are not matched | They are still **Staged**. | Publish them. See [Work with indicators](../intelligence/catalog.md). |
+
+## Next steps
+
+- [Add a source](../collect/add-a-source.md)
+- [Operate sources and runs](../collect/operate-sources.md)
+- [Read the Home view](../overview/home.md)

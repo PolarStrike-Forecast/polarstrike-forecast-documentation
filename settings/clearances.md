@@ -1,64 +1,72 @@
 ---
-description: "Assign each user a Forecast role tier and TLP ceiling, including the first administrator in a new realm."
-tags: [Forecast, Clearances, Access]
+description: "Give each person a Forecast role tier and the highest marking they may read, starting with the first administrator."
+tags: [Forecast, Clearances, TLP, Access]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Assign clearances
 
-Clearance is explicit. Unassigned users cannot read marked intelligence. Assigned users see only through their TLP ceiling and the organization or trusted circle scope that applies to them. Open **Administration** > **Settings** and select **Clearances**.
+Clearance is explicit in Forecast. A person without a clearance cannot read marked intelligence. A person with one reads only up to their TLP ceiling, and only within the organizations and circles they belong to. Roles give the actions; the clearance gives the markings.
 
-## Before you begin
+| You want to | Read |
+| --- | --- |
+| See who may read what | [Read the clearances](#read-the-clearances) |
+| Give or change a clearance | [Set a clearance](#set-a-clearance) |
+| Start a new realm | [Assign the first administrator](#assign-the-first-administrator) |
 
-* `forecast:admin_clearances` to set clearances (granted to `realm_owner` and `security_admin`). `forecast:read` shows the list. See [Permissions](../reference/permissions.md).
-* The users must be active users of the realm. See the [platform documentation](/docs/platform/README.md).
+Open **Settings** in the Forecast navigation, then **Settings**, then **Clearances**.
+
+## Read the clearances
+
+<figure><picture><source srcset="../.gitbook/assets/forecast-clearances-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-clearances.webp" alt="Clearances with the filters, Set a clearance and each user with their role tier and TLP ceiling"></picture><figcaption><p>Clearances</p></figcaption></figure>
+
+1. **Role** keeps the people of one role tier.
+2. **TLP ceiling** keeps the people of one ceiling.
+3. **Set a clearance** gives one. See [Set a clearance](#set-a-clearance).
+4. **Role** is the person's tier in Forecast: **Analyst**, **Reviewer**, **Consumer** or **Admin**.
+5. **TLP ceiling** is the highest marking they may read.
+
+Select a person to read or change their clearance.
+
+## Set a clearance
+
+<figure><picture><source srcset="../.gitbook/assets/forecast-clearance-set-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-clearance-set.webp" alt="The Set a clearance sheet with the user, the role tier, the TLP ceiling and Save clearance"></picture><figcaption><p>Set a clearance</p></figcaption></figure>
+
+Select **Set a clearance**.
+
+1. **User.** An active user of the realm.
+2. **Role tier.** **Analyst**, **Reviewer**, **Consumer** or **Admin**.
+3. **TLP ceiling.** The highest marking they may read. It starts at **TLP:AMBER**.
+4. **Save clearance** keeps it. Lowering a ceiling hides the higher-marked intelligence from them at once.
 
 ## Assign the first administrator
 
-In a realm with no clearance, the list shows **No clearances assigned**. The first assignment must be `admin` with a `TLP:RED` ceiling. It is the only time a user may assign a clearance to themselves.
+In a realm with no clearance yet, the first one is fixed to **Admin** with **TLP:RED**, and it is the only time you may give a clearance to yourself. Select **Set a clearance**, choose yourself, and select **Save clearance**.
 
-1. Select **Set a clearance**.
-2. Choose yourself in **User**, **Admin** in **Role tier** and **TLP:RED** in **TLP ceiling**.
-3. Select **Save clearance**.
+After that, nobody can change their own clearance, and nobody can grant a ceiling above their own.
 
-## Assign or change a clearance
+## Who can do what
 
-1. Select **Set a clearance**, or select a user and then **Edit**.
-2. Choose the **User** and the **Role tier**: **Analyst**, **Reviewer**, **Consumer** or **Admin**.
-3. Choose the **TLP ceiling**, or keep the role default:
+An administrator grants these in roles. The names are the ones listed under **Identity & Access**, **Permissions**. See [Permissions](../reference/permissions.md).
 
-   | Role tier | Default ceiling |
-   | --- | --- |
-   | Consumer | TLP:GREEN |
-   | Analyst | TLP:AMBER |
-   | Reviewer | TLP:RED |
-   | Admin | TLP:RED |
-
-4. Select **Save clearance**.
-
-<figure><picture><source srcset="../.gitbook/assets/forecast-settings-clearances-dark.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-settings-clearances.png" alt="The Clearances tab listing users with their role tier and TLP ceiling"></picture><figcaption><p>Clearances in Forecast Settings.</p></figcaption></figure>
-
-Filter the list by **Role** and **TLP ceiling**. Select a user to see **Identity** and **Access boundary** with the last change.
-
-## Rules
-
-* You cannot change your own clearance after the first assignment.
-* You cannot grant a ceiling above your own.
-* An unassigned user is read as `unassigned` with ceiling `none`.
-
-## Troubleshooting
-
-| Code | Cause and fix |
+| To | You need |
 | --- | --- |
-| `CLEARANCE_SELF_MODIFY_FORBIDDEN` | Ask another clearance administrator to change your clearance. |
-| `CLEARANCE_CEILING_EXCEEDS_GRANTOR` | You cannot grant visibility above your own ceiling. |
-| `CLEARANCE_ASSIGNMENT_REQUIRED` | You have no valid clearance yourself. |
-| `CLEARANCE_USER_INVALID` | The user is not an active user of this realm. |
-| `CLEARANCE_ROLE_INVALID`, `CLEARANCE_TLP_INVALID` | Use a listed role tier and TLP ceiling. |
+| Read the clearances | `forecast:read` |
+| Set and change clearances | `forecast:admin_clearances` |
 
-## Related
+## If something goes wrong
 
-* [Intelligence, markings and clearances](../concepts/intelligence-model.md)
-* [Manage partner organizations](organizations.md)
-* [Permissions](../reference/permissions.md)
+| You see | Why | What to do |
+| --- | --- | --- |
+| **Save clearance** cannot be selected on your own clearance | Clearance administrators cannot change their own. | Ask another clearance administrator. |
+| The ceiling is refused | It is above your own ceiling. | Choose a lower ceiling, or ask someone with a higher one. |
+| The clearance is refused because you have none | You have no valid clearance yourself. | Ask a clearance administrator for one. |
+| The user is refused | They are not an active user of this realm. | Check the user in **Identity & Access**. |
+| A person cannot see intelligence they should | Their ceiling is below its marking, or they are outside its organization or circle. | Raise the ceiling, or add them to the organization. See [Manage partner organizations](organizations.md). |
+
+## Next steps
+
+- [Intelligence, markings and clearances](../concepts/intelligence-model.md)
+- [Manage partner organizations](organizations.md)
+- [Permissions](../reference/permissions.md)

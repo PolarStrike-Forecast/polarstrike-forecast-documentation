@@ -1,66 +1,109 @@
 ---
-description: "Change a Forecast policy section through draft, simulation, independent approval and publication, and restore an earlier version."
+description: "Change a Forecast policy section through a draft, a simulation, an independent approval and publication, follow its rollout, and restore an earlier version."
 tags: [Forecast, Settings, Policy]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-01"
+updatedAt: "2026-12-05"
 ---
 
 # Change Forecast policy
 
-Forecast settings are versioned policy, not immediate toggles. Each section is a settings domain named `forecast.<section>`. A change is drafted, simulated, approved by a second person and published; Forecast then acts on the new active version. Open **Administration** > **Settings**. **Policy** opens first.
+Forecast policy is versioned, not a set of switches. A change is drafted with a reason, simulated, approved by a second person and published; Forecast then acts on the new version. Until a section has a published version, it runs on its default values.
 
-## Before you begin
-
-* `forecast:settings.edit` to draft and simulate, `forecast:settings.approve` to approve, `forecast:settings.publish` to publish, `forecast:settings.restore` to restore. `forecast:read` shows the policy. See [Permissions](../reference/permissions.md).
-* A second person to approve. Every Forecast domain requires simulation, approval and a separate approver.
-
-## Policy sections
-
-| Domain | Controls (defaults in parentheses) |
+| You want to | Read |
 | --- | --- |
-| `forecast.general` | `default_marking` (amber), `default_confidence` (50) |
-| `forecast.intelligence` | `default_tlp` (amber), `default_ttl_seconds` (7,776,000 = 90 days), `decay_enabled` (on), `decay_floor` (10), `decay_per_day` (2), `identity_resolution_mode` (`review_ambiguous`), confidence scale, verdicts |
-| `forecast.analytic_standards` | Required judgment fields, review rubric, structured techniques, `require_citations` (on), `require_alternatives` (on) |
-| `forecast.collection` | `default_schedule_seconds` (3,600), `minimum_schedule_seconds` (60), `maximum_records_per_run` (100,000), `connector_approval_required` (on), `enrichment_budget_per_day` (10,000), `source_classes` (A to F) |
-| `forecast.dissemination` | `default_format` (`stix_2_1`), `approval_required` (on), `transforms_enabled` (off), `package_expiry_days` (30), `withdrawal_propagation` (on), `destination_health_required` (on) |
-| `forecast.automation` | `simulation_required` (on), `daily_action_budget` (1,000), `kill_switch` (off), `approval_threshold` (100) |
-| `forecast.ai` | `enabled` (off), `provider_refs`, `allowed_tasks`, `external_processing_allowed` (off), `evidence_required` (on) |
-| `forecast.retention` | `source_records_days` (365), `assertions_days` (1,095), `reports_days` (2,555), `audit_days` (2,555), `legal_hold_blocks_deletion` (on), `archive_before_delete` (on) |
-| `forecast.integrations` | `node_pushback_enabled` (off), `misp_url`, `misp_verify_tls` (on), `misp_auth_secret_ref`, `misp_default_tlp` (amber), `misp_default_sharing` |
-| `forecast.scoring` | Weights: relevance 35, impact 25, freshness 20, activity 20; thresholds: critical 80, high 60, medium 35; `freshness_horizon_days` (90), `override_expiry_days` (90) |
-| `forecast.taxonomies` | Sectors, regions, curated tags, `enforce_tags` (off), `attack_domains` (`enterprise`), `kill_chain` (`mitre_attack`) |
-| `forecast.notifications` | Assignments, watch changes, job completion, source failures, delivery failures (all on), `requirement_due_days` (3), `delivery_mode` (`immediate`) |
+| Find a setting | [Read a policy section](#read-a-policy-section) |
+| Change it | [Draft and publish a change](#draft-and-publish-a-change) |
+| See where a published change has reached | [Follow a rollout](#follow-a-rollout) |
+| Go back to an earlier version | [Restore an earlier version](#restore-an-earlier-version) |
 
-Until a version is published, Forecast uses these defaults. With `node_pushback_enabled` on, published indicators are pushed to Nodes for inline matching.
+Open **Settings** in the Forecast navigation, then **Settings**.
+
+## Read a policy section
+
+<figure><picture><source srcset="../.gitbook/assets/forecast-policy-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-policy.webp" alt="The Intelligence policy in Forecast Settings with the list of sections, Discard changes, Review changes, Start a draft, the tabs of the section and its settings"></picture><figcaption><p>A Forecast policy section</p></figcaption></figure>
+
+1. **Intelligence** is one of the sections in the list, which groups them by the work they govern. The table below says what each section holds.
+2. **Discard changes** drops the changes you have not saved.
+3. **Review changes** shows your changes beside the values in force, then saves the draft.
+4. **Start a draft** opens a version you can change. See [Draft and publish a change](#draft-and-publish-a-change).
+5. **Policy**, **Versions** and **Activity** show the values, every version and every decision. **Rollout** and **Drift**, the last two tabs, appear only on the sections Forecast delivers to running components.
+6. **Default indicator marking** is one of the settings of the section. Each setting shows its allowed range below it.
+
+**Status** says what is **In force**: **The default values**, or the version published. **Open version** names a version that waits for a decision.
+
+| Group | Section | What it holds |
+| --- | --- | --- |
+| Intelligence | **Intelligence** | The default marking and lifetime of indicators, how confidence decays over time, whether unclear identity matches wait for review, the confidence scale and the verdicts. |
+| Intelligence | **Defaults** | The marking (Amber) and the confidence (50) used when a source gives none. |
+| Intelligence | **Scoring** | How priority is weighed from relevance, impact, freshness and activity, the bands for **Critical**, **High** and **Medium**, and how long a signal override lasts (90 days). |
+| Intelligence | **Taxonomies** | Sectors, regions, curated tags and the kill chain, and whether only curated tags may be used. |
+| Collection | **Collection** | The default and shortest interval of a source, the most records a run may take (100,000), whether a new connector needs approval, and the daily enrichment budget (10,000). |
+| Collection | **Integrations** | Whether published indicators are pushed to Nodes, and the connection to a MISP server. |
+| Analysis and sharing | **Analytic standards** | The fields a judgment needs, the review rubric, the structured techniques, and whether citations and alternatives are required. |
+| Analysis and sharing | **Dissemination** | Whether a release needs approval, the default format, how long a package lasts (30 days), and whether a withdrawal reaches the recipients. |
+| Automation | **Automation limits** | Whether a rule must be simulated first, the daily budget of automated actions (1,000), the threshold for an approval, and the kill switch that stops them all. |
+| Automation | **Notifications** | Which events notify whom: assignments, watch changes, finished jobs, failing sources and deliveries, and how many days before a requirement is due. |
+| Governance | **Retention periods** | How long each kind of record stays. See [Manage retention and legal holds](retention.md). |
+
+The other entries of the list are pages of their own: [Organizational context](organizational-context.md), [Organizations](organizations.md), [Automation rules](automation-rules.md), [Clearances](clearances.md), [Legal holds](retention.md#place-a-legal-hold), [Audit and Runtime controls](runtime-controls.md) and [Reference data](reference-data.md).
 
 ## Draft and publish a change
 
-1. Choose the domain and select **Start draft**. Give a reason for the change.
-2. Edit the values and select **Save draft**.
-3. Select **Simulate**. The simulation reads the realm's sources, objects, indicators, destinations, automation rules, open reports, retention candidates and approvers, and reports the impact.
-4. Select **Submit for approval**.
-5. A second person reviews the exact version and selects **Approve**, or **Reject version** with a reason.
-6. Select **Publish**. Publication starts a rollout.
+<figure><picture><source srcset="../.gitbook/assets/forecast-policy-draft-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-policy-draft.webp" alt="The Start draft dialog with the reason for the change"></picture><figcaption><p>Start a draft</p></figcaption></figure>
 
-`forecast.intelligence` and `forecast.integrations` apply to the runtime through a staged rollout. The rollout panel offers **Advance**, **Halt**, **Resume** and **Cancel rollout** for a queued rollout. **Withdraw** abandons an open version.
+Select **Start a draft**.
+
+1. **Reason for this change.** Why the change is needed. Reviewers read it with the change.
+2. **Start draft** opens the draft.
+
+Then:
+
+1. Change the values. **Review changes** lists each **Setting** with its **Saved draft** and **New value**. **Save draft** keeps them.
+2. Select **Simulate**. The simulation tries the exact values on what the realm holds and reports the effect. A change after the simulation makes it a **Stale simulation**; simulate again.
+3. Select **Submit for approval**.
+4. Another person reviews the exact version and selects **Approve**, or **Reject** with a reason that the author is told.
+5. Select **Publish**. The version goes into force, or starts a rollout on the sections that have one.
+
+**Validation** lists what must change before the version can be published. **Withdraw** abandons an open version. A section holds one open version at a time.
+
+## Follow a rollout
+
+On **Intelligence** and **Integrations**, a published version is delivered to the running components ring by ring. **Rollout** shows each ring and target as **Not yet delivered**, **Awaiting acknowledgement**, **Applied**, **Rejected** or **Failed**. **Halt rollout** stops the promotion, and **Cancel rollout** ends it, each with a reason; targets that already applied the version keep it.
+
+**Drift** compares what each target runs with the active version: **In sync**, **Drifted**, **Ahead of active** or **Not observed**. **Accept** keeps a difference you agree with.
 
 ## Restore an earlier version
 
-Open the version history, select a version and **Restore**. **Draft the restore** creates a new draft with those values. It goes through the same simulation, approval and publication; history is never edited.
+On **Versions**, **Policy versions** lists each **Version**, its **State**, **Reason**, **Fields changed** and when it was **Drafted** and **Published**. Select **Restore** on a version, give the reason, and select **Draft the restore**. The restore is a new draft with those values, and goes through the same simulation, approval and publication. History is never edited.
 
-{% hint style="info" %}
-`PUT /api/v1/forecast/settings` does not change live settings either. Each changed field goes into a draft of `forecast.intelligence` or `forecast.integrations` and needs approval and publication.
-{% endhint %}
+**Activity** lists every change and decision on the section.
 
-## Troubleshooting
+## Who can do what
 
-| Code | Cause and fix |
+An administrator grants these in roles. The names are the ones listed under **Identity & Access**, **Permissions**. See [Permissions](../reference/permissions.md).
+
+| To | You need |
 | --- | --- |
-| `SETTINGS_POLICY_OPEN_VERSION_EXISTS` | A version of that domain is already open. Decide it before drafting another change. |
-| `SETTINGS_CHANGE_EMPTY` | The change contains no field. |
-| `MISP_URL_BLOCKED` | The MISP URL resolves to a blocked address. |
+| Read the policy | `forecast:read` |
+| Start, change and simulate a draft | `forecast:settings.edit` |
+| Approve or reject a version | `forecast:settings.approve` |
+| Publish a version | `forecast:settings.publish` |
+| Restore an earlier version | `forecast:settings.restore` |
 
-## Related
+The person who approves a version must not be the person who drafted it.
 
-* [Use the runtime controls](runtime-controls.md)
-* [Manage retention and legal holds](retention.md)
+## If something goes wrong
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| **Start a draft** cannot be selected | The section already has an open version. | Decide or withdraw the open version first. |
+| **Submit for approval** cannot be selected | The draft is not saved, has validation errors, or was not simulated with these exact values. | Save, fix the errors, then simulate again. |
+| **Approve** cannot be selected | You drafted the version. | Ask another person with the permission. |
+| The MISP address is refused | It leads somewhere Forecast may not connect to. | Use the server's reachable public address. |
+| **Rollout halted** | Someone halted it, or a target failed to apply the version. | Read the targets, fix the cause, then resume or cancel the rollout. |
+
+## Next steps
+
+- [Use the runtime controls](runtime-controls.md)
+- [Manage retention and legal holds](retention.md)
+- [Automate indicator curation](automation-rules.md)

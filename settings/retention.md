@@ -1,40 +1,75 @@
 ---
-description: "Read retention runs and protect a workspace or exact evidence from retention processing with legal holds."
+description: "Set how long each kind of Forecast record stays, read the daily retention passes, and protect records from them with legal holds."
 tags: [Forecast, Retention, Legal hold]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Manage retention and legal holds
 
-Forecast runs a daily retention pass that archives terminal operational records according to the published `forecast.retention` policy. It never deletes source payloads, immutable versions or the Core audit chain. A legal hold protects records from that pass. Open **Administration** > **Settings** and select **Retention**.
+Every day, Forecast archives the finished records that are older than the retention periods allow. It never removes source payloads, the versions of a record or the audit trail. A legal hold keeps records out of that pass for as long as it stands.
 
-## Before you begin
+| You want to | Read |
+| --- | --- |
+| Set how long records stay | [Set the retention periods](#set-the-retention-periods) |
+| Protect records from retention | [Place a legal hold](#place-a-legal-hold) |
+| Read what the daily passes did | [Read the retention passes](#read-the-retention-passes) |
 
-* `forecast:retention.manage` to create and release legal holds and inspect runs. Without it the tab shows **Retention governance is restricted**. See [Permissions](../reference/permissions.md).
-* A published `forecast.retention` policy. The first pass runs after one is published. See [Change Forecast policy](policy.md).
+Open **Settings** in the Forecast navigation, then **Settings**.
 
-## Read retention
+## Set the retention periods
 
-The tab shows **Active holds**, the **Retention version** in force and the **Latest run**. **Retention evidence** lists each daily pass with when it started and the counts **Archived** and **Held**.
+<figure><picture><source srcset="../.gitbook/assets/forecast-retention-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-retention.webp" alt="Retention periods in Forecast Settings with the days each kind of record stays, and whether legal holds block deletion and records are archived first"></picture><figcaption><p>Retention periods</p></figcaption></figure>
 
-The default policy keeps source records 365 days, assertions 1,095 days, reports and audit 2,555 days, archives before deleting, and lets a legal hold block deletion.
+Select **Retention periods**. It is a policy section: changes go through a draft, a simulation and an approval. See [Change Forecast policy](policy.md).
 
-## Create a legal hold
+1. **Source records.** Days the records collected from sources stay. 365 unless changed.
+2. **Assertions.** Days the claims taken from them stay. 1,095 unless changed.
+3. **Reports.** Days finished reports stay. 2,555 unless changed.
+4. **Governance events.** Days decisions and other governance events stay. 2,555 unless changed.
+5. **Legal holds block deletion.** A legal hold stops retention from removing what it covers.
+6. **Archive before delete.** Records are archived before they leave the working set.
 
-1. Select **Create legal hold**.
-2. Enter the **Hold name**.
-3. Choose the **Scope**: **Entire Forecast workspace**, or an exact **Report**, **Source evidence** or **Assertion**. Search and select the records.
-4. Enter the **Preservation reason** (at least 8 characters). It becomes audit evidence.
-5. Confirm.
+Each period takes 1 to 36,500 days.
 
-All otherwise eligible records in the scope are held until you release the hold.
+## Place a legal hold
 
-## Release a legal hold
+<figure><picture><source srcset="../.gitbook/assets/forecast-legal-hold-new-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-legal-hold-new.webp" alt="The Create legal hold sheet with the hold name, the scope, the preservation reason and Create legal hold"></picture><figcaption><p>Create legal hold</p></figcaption></figure>
 
-Select **Release** on the hold, then **Release hold**. The decision is permanent evidence, and retention may archive newly eligible records on the next pass. Released holds stay visible as governance evidence.
+Select **Legal holds**, then **Create legal hold**.
 
-## Related
+1. **Hold name.** What the hold is for, such as an investigation preservation order.
+2. **Scope.** **Workspace** holds everything retention could remove in the realm. **Report**, **Investigation**, **Source evidence** or **Assertion** holds the exact records you search and select.
+3. **Preservation reason.** Why the evidence must stay. At least 8 characters; it becomes audit evidence.
+4. **Create legal hold** places it.
 
-* [Change Forecast policy](policy.md)
-* [Use the runtime controls](runtime-controls.md)
+**Protected evidence** lists the holds. Select **Release legal hold** on one, give the reason and select **Release hold** to end it. Retention may then archive what it covered on the next pass. Released holds stay listed as evidence.
+
+## Read the retention passes
+
+On **Legal holds**, the top shows **Active holds**, the **Retention version** in force and the **Latest run**. **Retention evidence** lists each daily pass with when it started and how many records it **Archived**. The first pass runs after a retention policy is published.
+
+## Who can do what
+
+An administrator grants these in roles. The names are the ones listed under **Identity & Access**, **Permissions**. See [Permissions](../reference/permissions.md).
+
+| To | You need |
+| --- | --- |
+| Read the retention periods | `forecast:read` |
+| Change the retention periods | `forecast:settings.edit`, then approval and publication |
+| Read the passes, place and release legal holds | `forecast:retention.manage` |
+
+## If something goes wrong
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| **Retention governance is restricted** | Your role cannot manage retention. | Ask for `forecast:retention.manage`. |
+| **No completed retention pass** | No retention policy was published yet, or the first pass has not run. | Publish the retention periods, then wait a day. |
+| **Create legal hold** cannot be selected in the sheet | The name, the reason or the scope is missing. | Give a name, a reason of at least 8 characters, and select the records. |
+| **No records under this retention policy** | Nothing of that kind can be removed by retention. | Choose another scope, or **Workspace**. |
+
+## Next steps
+
+- [Change Forecast policy](policy.md)
+- [Use the runtime controls](runtime-controls.md)
+- [Limits](../reference/limits.md)

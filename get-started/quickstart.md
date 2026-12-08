@@ -1,115 +1,115 @@
 ---
-description: "Assign your clearance, connect four free sources, run the first collection and publish the first indicators."
+description: "Assign your clearance, connect the free sources, run the first collection and publish the first indicators."
 tags: [Forecast, Quickstart, Sources]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-01"
+updatedAt: "2026-12-05"
 ---
 
 # Quickstart
 
-This quickstart connects the four free sources in the Forecast source catalog, collects from them and publishes indicators that other products can use. None of them needs an account or a credential. It takes about 20 minutes, most of it waiting for the first MITRE ATT&CK Enterprise bundle (about 47 MiB) to download.
+This quickstart connects the free sources Forecast offers as templates, collects from them, and publishes the first indicators that Atlas and your Nodes can match. None of them needs an account or a credential. Plan about 20 minutes; most of it is the first download of the MITRE ATT&CK Enterprise knowledge base.
 
-## Before you begin
+| You want to | Read |
+| --- | --- |
+| Be allowed to read marked intelligence | [Assign your clearance](#assign-your-clearance) |
+| Connect the free sources | [Add the free sources](#add-the-free-sources) |
+| Start collecting | [Validate and activate each source](#validate-and-activate-each-source) |
+| See what came in | [Run the first collection](#run-the-first-collection) |
+| Make indicators usable | [Publish the first indicators](#publish-the-first-indicators) |
 
-* A Forecast license and a role with `forecast:manage`, `forecast:source.run` and `forecast:publish`. The `security_admin` role has all three. See [Before you begin](before-you-begin.md).
-* Outbound HTTPS from the Control Plane to `raw.githubusercontent.com` and `feodotracker.abuse.ch`. See [Before you begin](before-you-begin.md#network-access-for-sources).
+Before you start, check the License, your role and the network access in [Before you begin](before-you-begin.md). The **Security Administrator** role holds every permission this quickstart needs.
 
 ## Assign your clearance
 
-1. Open **Settings** and select the **Clearances** tab.
-2. Select **Set a clearance**.
-3. In **User**, choose your account. In **Role tier**, choose **Admin**. In **TLP ceiling**, choose **TLP:RED**.
-4. Select **Save clearance**.
+<figure><picture><source srcset="../.gitbook/assets/forecast-clearance-set-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-clearance-set.webp" alt="The Set a clearance sheet with the user, the role tier, the TLP ceiling and Save clearance"></picture><figcaption><p>Set a clearance</p></figcaption></figure>
 
-The first clearance in a realm must be `admin` with `TLP:RED`. After that, nobody can change their own clearance. See [Assign clearances](../settings/clearances.md).
+Open **Settings** in the Forecast navigation, then **Settings**, then **Clearances**, and select **Set a clearance**.
 
-## Add the four free sources
+1. **User.** Choose yourself.
+2. **Role tier.** **Admin**.
+3. **TLP ceiling.** **TLP:RED**.
+4. **Save clearance** keeps it.
 
-Open **Sources** under **Collection** and select **Add source**. In **Connection template**, pick the template from the tab below. The template fills the source name, purpose, connector, wire format, trust class, interval and authentication header. Choose yourself as **Owner** and select **Create source draft**.
+In a realm with no clearance yet, the first one must be **Admin** with **TLP:RED**, and it is the only clearance anyone may give themselves. See [Assign clearances](../settings/clearances.md).
 
-{% tabs %}
-{% tab title="MITRE ATT&CK Enterprise" %}
-| Field | Value the template sets |
-| --- | --- |
-| Endpoint | `https://raw.githubusercontent.com/mitre/cti/master/enterprise-attack/enterprise-attack.json` |
-| Wire format | STIX 2.1 bundle |
-| Trust class | Class A |
-| Collection interval in minutes | `1440` (one day) |
-| Authentication | No authentication |
+## Add the free sources
 
-The bundle is about 47 MiB, within the 128 MiB fetch limit. It populates attack patterns, intrusion sets, malware, tools and their relationships. It carries knowledge objects, not indicators. Set **Default marking** to **TLP:CLEAR**: the knowledge base is public.
-{% endtab %}
+<figure><picture><source srcset="../.gitbook/assets/forecast-quickstart-templates-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-quickstart-templates.webp" alt="The connection templates of Add source, searched for MITRE, with the MITRE ATT&CK and MITRE ATLAS templates"></picture><figcaption><p>Connection templates</p></figcaption></figure>
 
-{% tab title="MITRE ATT&CK ICS" %}
-| Field | Value the template sets |
-| --- | --- |
-| Endpoint | `https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/ics-attack/ics-attack.json` |
-| Wire format | STIX 2.1 bundle |
-| Trust class | Class A |
-| Collection interval in minutes | `1440` (one day) |
-| Authentication | No authentication |
+Open **Collection**, then **Sources**, select **Add source**, and open **Connection template**.
 
-A bundle of a few MB with industrial control system techniques, groups, malware and their relationships. Knowledge objects, not indicators. Add `ics` to the `forecast.taxonomies` `attack_domains` policy to measure ICS coverage. See [Browse the threat landscape](../intelligence/landscape.md).
-{% endtab %}
+1. **Search connection templates** finds a template by its name or its kind.
+2. **MITRE ATT&CK Enterprise** is one of the free templates. Pick it.
+3. **MITRE ATLAS** is another. Add each free source in turn.
 
-{% tab title="MITRE ATT&CK Mobile" %}
-| Field | Value the template sets |
-| --- | --- |
-| Endpoint | `https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/mobile-attack/mobile-attack.json` |
-| Wire format | STIX 2.1 bundle |
-| Trust class | Class A |
-| Collection interval in minutes | `1440` (one day) |
-| Authentication | No authentication |
+The template fills the name, the purpose, the connector, the format, the trust class, the interval and the authentication. Choose yourself as **Owner**, set **Default marking** to **TLP:CLEAR** because these feeds are public, and select **Create source draft**.
 
-A bundle of a few MB with Android and iOS techniques, groups, malware and their relationships. Knowledge objects, not indicators. Add `mobile` to `attack_domains` to measure Mobile coverage.
-{% endtab %}
+| Free template | What it brings | Runs every |
+| --- | --- | --- |
+| **MITRE ATT&CK Enterprise** | The techniques, groups, malware and tools seen against enterprise networks, and how they relate. No indicators. | Day |
+| **MITRE ATT&CK ICS** | The same for industrial control systems. | Day |
+| **MITRE ATT&CK Mobile** | The same for Android and iOS. | Day |
+| **MITRE ATLAS** | The techniques used against AI systems. | Day |
+| The botnet command server list (its name starts with **Feodo Tracker**) | Addresses of botnet command servers. Each becomes an address indicator that names its malware family. It is the only free template that brings indicators. | Hour |
 
-{% tab title="Feodo Tracker (abuse.ch)" %}
-| Field | Value the template sets |
-| --- | --- |
-| Endpoint | `https://feodotracker.abuse.ch/downloads/ipblocklist.json` |
-| Wire format | Mapped JSON |
-| Field map | `{"value_field":"ip_address","type_default":"ip","description_field":"malware"}` |
-| Trust class | Class B |
-| Collection interval in minutes | `60` |
-| Authentication | No authentication |
-
-Each record becomes an `ip` indicator whose description names the malware family (for example Emotet, Dridex or QakBot). This is the only free catalog source that delivers indicators. Set **Default marking** to **TLP:CLEAR**: the list is public.
-{% endtab %}
-{% endtabs %}
-
-The other catalog templates (Federated PolarStrike Forecast, MISP instance, TAXII 2.1 collection, Recorded Future, Mandiant Advantage Threat Intelligence, CISA Automated Indicator Sharing (AIS)) need a peer, an instance or a credential. See [Add a source](../collect/add-a-source.md).
+The other templates connect to another Forecast deployment, a MISP instance, a TAXII 2.1 collection or a commercial provider, and need an account there. See [Add a source](../collect/add-a-source.md) and [Federate with another Forecast deployment](../other-products/federation.md).
 
 ## Validate and activate each source
 
-Creating a draft opens the source workspace. For each source:
+<figure><picture><source srcset="../.gitbook/assets/forecast-source-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-source.webp" alt="A source workspace with its controls, its sections and its definition"></picture><figcaption><p>A source</p></figcaption></figure>
 
-1. In **Sample preview**, select **Fetch sample**. The preview shows **Accepted**, **Flagged**, **Quarantined**, **Rejected or unmapped** and duplicate counts. Nothing is ingested.
-2. Select **Validate**. The latest validation must be `passed` or `warning`.
-3. Select **Mark ready**, enter a decision reason, and confirm.
-4. Select **Request activation**, then **Activate**. The default `forecast.collection` policy requires connector approval, so activation takes two steps.
+Creating the draft opens its workspace.
 
-{% hint style="success" %}
-The source header shows `active`, and **Configuration impact** shows the next run time.
-{% endhint %}
+1. **Source controls** holds **Validate**, **Save draft** and the next step of the source's life.
+2. The menu on the left jumps to **Sample preview** and the other parts of the source.
+3. **Identity** shows what the template filled in.
 
-<figure><picture><source srcset="../.gitbook/assets/forecast-sources-inventory-dark.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-sources-inventory.png" alt="The Sources inventory listing the four free catalog sources as active, including MITRE ATT&CK Enterprise and Feodo Tracker botnet C2s (abuse.ch)"></picture><figcaption><p>The Sources inventory after the four free sources are active.</p></figcaption></figure>
+For each source, in this order:
+
+1. In **Sample preview**, select **Fetch sample**. It shows what a run would accept, hold or reject. Nothing is kept.
+2. Select **Validate**.
+3. Select **Mark ready** and give a reason.
+4. Select **Request activation** and give a reason. Someone with the permission to activate sources then selects **Activate**. When an administrator turned off the approval of connectors, the request activates the source at once.
+
+The source now reads **Active** and runs on its interval. See [Add a source](../collect/add-a-source.md#preview-validate-and-activate).
 
 ## Run the first collection
 
-In the workspace of an active source, select **Run now** (needs `forecast:source.run`). Open the run from **Run history** to see each stage, the counts of received, accepted, quarantined, rejected, duplicate and conflicting records, and the cursor. See [Operate sources and runs](../collect/operate-sources.md).
+<figure><picture><source srcset="../.gitbook/assets/forecast-source-run-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-source-run.webp" alt="A source run with its counts, Download receipt, Held for review, Replay and the execution of each stage"></picture><figcaption><p>A source run</p></figcaption></figure>
 
-## Decide what was held and publish
+Select **Run now** in the workspace of an active source rather than wait for its interval. **Run history** at the bottom of the workspace lists the run; select it.
 
-1. Open **Sources** and choose **Held for review**. Records the collection policy held back stand here. Select **Release** or **Reject**, give a rationale of 8 to 2,000 characters, and confirm.
-2. Open **Indicators**. Collected indicators arrive **Staged**.
-3. Select the Feodo Tracker indicators, select **Bulk action**, choose **Publish (approve staged indicators)**, select **Preview changes**, then **Run on N records**.
+1. **received** and **accepted** count the records the run received and kept. The counts beside them say how many were held, rejected, duplicates or in conflict.
+2. **Download receipt** saves the record of the run.
+3. **Held for review** opens the records the source's rules held back.
+4. **Replay** processes the records again, if you need to.
+5. **Stage execution** shows each stage and any error.
 
-Published indicators are matchable, appear in the TAXII 2.1 collections within their marking, and reach Atlas through the `forecast_indicators` lookup. See [Use Forecast intelligence in Atlas](../other-products/atlas.md).
+The MITRE sources fill **Threats**, **Arsenal** and **Techniques**. See [Operate sources and runs](../collect/operate-sources.md).
+
+## Publish the first indicators
+
+<figure><picture><source srcset="../.gitbook/assets/forecast-bulk-action-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-bulk-action.webp" alt="The Bulk action sheet with the action to run and Preview changes"></picture><figcaption><p>Bulk action</p></figcaption></figure>
+
+Collected indicators arrive **Staged**: kept, but not yet matched or shared. First decide any records held for review in **Sources**, **Held for review**. See [Decide held records](../collect/operate-sources.md#decide-held-records). Then open **Threat landscape**, then **Indicators**, set **Review status** to **Staged**, tick the indicators to publish, and select **Bulk action**.
+
+1. **Action.** Choose **Publish (approve staged indicators)**.
+2. **Preview changes** shows how many indicators will change. Then select **Run on** to publish them.
+
+Published indicators are matched by your Nodes and by Atlas, and can be shared within their marking. To publish indicators as they arrive instead, create an automation rule. See [Automate indicator curation](../settings/automation-rules.md).
+
+## If something goes wrong
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| **Set a clearance** refuses your own clearance | A clearance already exists in the realm. | Ask a clearance administrator to set yours. |
+| **Fetch sample** fails | The Control Plane cannot reach the feed. | Allow outbound HTTPS from the Control Plane to the feed's **Endpoint**. See [Before you begin](before-you-begin.md#network-access-for-sources). |
+| The source waits after **Request activation** | Activation needs someone with the permission to activate sources. | Ask a Security Administrator, or see [Permissions](../reference/permissions.md). |
+| The indicators list is empty after a run | Only the botnet command server list brings indicators; the MITRE sources bring threats and techniques. | Add that source, or open **Threats** to see what the MITRE sources brought. |
+| **Publish (approve staged indicators)** reads **(not permitted)** | Your role cannot publish. | Ask for `forecast:publish`. |
 
 ## Next steps
 
-* [Define an intelligence requirement](../collect/requirements.md)
-* [Search intelligence in Discover](../intelligence/search.md)
-* [Use Forecast intelligence in Atlas](../other-products/atlas.md)
-* [Automate indicator curation](../settings/automation-rules.md)
+- [Define an intelligence requirement](../collect/requirements.md)
+- [Search intelligence in Discover](../intelligence/search.md)
+- [Use Forecast intelligence in Atlas](../other-products/atlas.md)

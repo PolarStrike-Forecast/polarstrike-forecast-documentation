@@ -1,36 +1,48 @@
 ---
-description: "Learn how a Forecast Indexer serves search projections, what happens without one, and how to read freshness on a page."
+description: "How a Forecast Indexer makes searches faster, what a page shows when its results lag behind, and what happens without an Indexer."
 tags: [Forecast, Concepts, Indexer, Search]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-01"
+updatedAt: "2026-12-07"
 ---
 
-# Search freshness and the read plane
+# Search freshness
 
-A Forecast Indexer keeps searchable copies of intelligence, sightings and queue tasks. Forecast checks each result against the current record and your clearance before displaying it.
+Forecast can keep a searchable copy of its intelligence, sightings and decisions on a Forecast Indexer. Searches then answer faster. Before showing a result, Forecast still checks it against the current record and your clearance.
 
-## The Forecast indexes
-
-| Index | Holds |
+| You want to know | Read |
 | --- | --- |
-| `forecast-intelligence` | Indicators, intelligence objects and relationships, plus the semantic search vectors |
-| `forecast-observations` | Indicator sightings |
-| `forecast-queue` | Decisions that wait, recomputed on every projection tick because task priority depends on the clock |
+| What the Indexer holds | [What the Indexer holds](#what-the-indexer-holds) |
+| What a note about missing changes means | [Read a freshness note](#read-a-freshness-note) |
 
-Forecast refreshes these indexes in batches. If an index falls more than 120 seconds behind, supported views read the current records directly.
+## What the Indexer holds
 
-## Check result freshness
+| Copy | Holds |
+| --- | --- |
+| Intelligence | Indicators, intelligence records and their connections. |
+| Sightings | Where indicators were observed. |
+| Decisions | What waits for a person, recalculated often because how urgent a decision is depends on the time. |
 
-If the underlying records have changed, a result list can show how many records Forecast omitted during its final check or how many recent changes are missing from the indexed results. Refresh the list after the changes have been projected. With no Forecast Indexer, supported lists still show the current records your clearance allows.
+Forecast brings the copies up to date in batches. When a copy falls more than two minutes behind, the pages that can read the records directly do so. Without a Forecast Indexer, every list still shows the current records your clearance allows. Adding an Indexer is described in the [platform documentation](/docs/platform/README.md).
 
-For an operational investigation, use the authenticated Forecast API in the affected realm. `GET /api/v1/forecast/read-plane/status` reports the state of each view. `GET /api/v1/forecast/projections/status` reports projection and backfill progress. Indexer enrollment is described in the [platform documentation](/docs/platform/README.md).
+## Read a freshness note
 
-## Semantic search
+A list or a search can show a note above its results:
 
-**Search by meaning** in Discover ranks by meaning when the semantic search service is available. If Forecast uses keyword matching instead, the page explains why and labels the score **Keyword relevance**. An administrator can assign an embedding model in **Smart LLM Pools** → **Assignments**. Use **Query** to search by field or **Catalog** to browse by type.
+| The note says | Means | What to do |
+| --- | --- | --- |
+| Some recent changes are not in the results yet | The copy is still catching up with changes made in the last moments. | Run the search again in a moment. |
+| Some records were left out at the final check | Records changed or were restricted after the copy was made, so Forecast left them out. | Run the search again. The list then matches the records. |
+| Results come from the records directly | The copy is too far behind, or there is no Indexer. The list is complete and current. | Nothing to do. |
 
-## Related
+## If something goes wrong
 
-* [Search intelligence in Discover](../intelligence/search.md)
-* [Read the Home view](../overview/home.md)
-* [Troubleshoot Forecast](../troubleshooting.md)
+| You see | Why | What to do |
+| --- | --- | --- |
+| The results say some recent changes are not in them yet | The search copy is still catching up. | Run the search again in a moment. |
+| Searches are slow on large lists | There is no Indexer, so lists are read directly. | Ask an administrator to enroll an Indexer. See [Enroll an Indexer](/docs/platform/infrastructure/enroll-an-indexer.md). |
+
+## Next steps
+
+- [Search intelligence in Discover](../intelligence/search.md)
+- [Read the Home view](../overview/home.md)
+- [Troubleshoot Forecast](../troubleshooting.md)

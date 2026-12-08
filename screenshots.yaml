@@ -1,51 +1,1308 @@
-# Screenshots the documentation pass captures from the seeded local stack (4 free Forecast sources).
-# Each entry also captures the dark variant (<file>-dark.png).
-- file: forecast-sources-inventory.png
-  route: /console/forecast/sources
-  wait_for: "table[aria-label='Intelligence source operations'] tr:has-text('Feodo Tracker botnet C2s (abuse.ch)'):has(:text-is('Active'))"
-  steps:
-    - {wait_for: "table[aria-label='Intelligence source operations'] tr:has-text('MITRE ATT&CK Enterprise'):has(:text-is('Active'))"}
-    - {wait_for: "table[aria-label='Intelligence source operations'] tr:has-text('MITRE ATT&CK ICS'):has(:text-is('Active'))"}
-    - {wait_for: "table[aria-label='Intelligence source operations'] tr:has-text('MITRE ATT&CK Mobile'):has(:text-is('Active'))"}
-  alt: "The Sources inventory listing the four free catalog sources as active, including MITRE ATT&CK Enterprise and Feodo Tracker botnet C2s (abuse.ch)"
-  caption: "The Sources inventory after the four free sources are active."
-- file: forecast-home-overview.png
+# Screenshots of the Forecast documentation space, captured by scripts/docs/capture_docs_screenshots.py
+# from the local stack. Each entry also writes its dark twin (<file stem>-dark.webp).
+
+# Read the Home view (overview/home.md)
+- file: forecast-home.webp
   route: /console/forecast
-  wait_for: "role=region[name='Needs you']"
-  steps: []
-  alt: "Forecast Home with the library, what needs you and the sources"
-  caption: "Home starts with the library and what needs a person."
-- file: forecast-source-workspace.png
-  route: /console/forecast/sources
-  wait_for: "table[aria-label='Intelligence source operations'] tr:has-text('Feodo Tracker botnet C2s (abuse.ch)'):has(:text-is('Active'))"
+  wait_for: "role=heading[name='Needs you']"
+  mocks:
+    - match: "**/api/v1/forecast/overview"
+      file: .capture/home-overview.json
+    - match: "**/api/v1/forecast/search/catalog"
+      file: .capture/home-library.json
+  callouts:
+    - {target: "role=tab[name='Program']", side: right}
+    - {target: "role=button[name='Customize']", side: bottom}
+    - {target: "role=button[name='Export'] >> nth=0", side: left}
+    - {target: "role=link[name='Open Threats'] >> xpath=ancestor::*[count(*)>=6][1]", side: bottom}
+    - {target: "role=link[name='Newest records']", side: bottom}
+    - {target: "role=heading[name='Needs you']", side: bottom}
+  alt: "Forecast Home on the Overview tab with the six counts, the Records added per day chart and the Needs you list"
+  caption: "Home"
+- file: forecast-home-lower.webp
+  route: /console/forecast
+  wait_for: "role=heading[name='Needs you']"
+  mocks:
+    - match: "**/api/v1/forecast/overview"
+      file: .capture/home-overview.json
+    - match: "**/api/v1/forecast/search/catalog"
+      file: .capture/home-library.json
   steps:
-    - {click: "table[aria-label='Intelligence source operations'] tr:has-text('Feodo Tracker botnet C2s (abuse.ch)'):has(:text-is('Active'))"}
-    - {wait_for: "role=heading[name='Feodo Tracker botnet C2s (abuse.ch)']"}
-    - {wait_for: "text=Source controls"}
-  alt: "The source workspace of Feodo Tracker botnet C2s (abuse.ch) with source controls and the configuration sections"
-  caption: "The source workspace with Validate, lifecycle and Run now controls."
-- file: forecast-indicator-catalog.png
-  route: /console/forecast/iocs
-  wait_for: "table[aria-label='Indicators'] tbody tr:has(:text-is('ip'))"
-  steps: []
-  alt: "An IP indicator with its type, value and review status"
-  caption: "The indicators."
-- file: forecast-attack-coverage.png
-  route: /console/forecast/ttps
-  wait_for: "text=Coverage by tactic"
+    - scroll: "role=heading[name='Records added per day (count)']"
+  callouts:
+    - {target: "role=heading[name='Rising this week'] >> xpath=ancestor::section[1]", side: top}
+    - {target: "role=heading[name='Sources']", side: top}
+    - {target: "role=heading[name='Your work']", side: top}
+  alt: "The lower part of Home with Rising this week, Sources and Your work"
+  caption: "Rising, sources and your work"
+- file: forecast-home-customize.webp
+  route: /console/forecast
+  wait_for: "role=heading[name='Needs you']"
   steps:
-    - {wait_for: "table a[href*='/forecast/discover']"}
-  alt: "Forecast ATT&CK coverage by tactic and the visible technique references"
-  caption: "Select a tactic to inspect its techniques and supporting intelligence."
-- file: forecast-sharing-destinations.png
-  route: /console/forecast/sharing
-  wait_for: "table[aria-label='Destinations']"
-  steps: []
-  alt: "The Sharing page with the Destinations view and the sharing tabs"
-  caption: "Sharing opens on the Destinations view."
-- file: forecast-settings-clearances.png
-  route: /console/forecast/settings?tab=clearances
-  wait_for: "table[aria-label='Clearances'] tbody td:has-text('TLP:')"
-  steps: []
-  alt: "The Clearances tab listing users with their role tier and TLP ceiling"
-  caption: "Clearances in Forecast Settings."
+    - click: "role=button[name='Customize']"
+    - wait_for: "role=dialog"
+  callouts:
+    - {target: "role=dialog >> :text-is('Charts')", side: left}
+    - {target: "role=dialog >> :text-is('Place')", side: left}
+    - {target: "role=dialog >> role=button[name='Save']", side: top}
+  alt: "The Customize Home sheet with the list of charts, the Place choice and Save"
+  caption: "Customize Home"
+- file: forecast-home-analytics.webp
+  route: /console/forecast?tab=analytics
+  wait_for: "role=heading[name='Indicator types (count)']"
+  mocks:
+    - match: "**/api/v1/forecast/analytics"
+      file: .capture/home-analytics.json
+  steps:
+    - wait_ms: 1500
+  callouts:
+    - {target: "a:text-is('Browse indicators')", side: left}
+    - {target: "role=button[name='More actions for Vulnerabilities by exploitation (count)']", side: bottom}
+  alt: "The Analytics tab of Home with its charts, among them the indicators added per day, vulnerabilities by exploitation and indicator types"
+  caption: "Analytics"
+- file: forecast-home-program.webp
+  route: /console/forecast?tab=program
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/roi/scorecards*"
+      file: .capture/program-scorecards.json
+  callouts:
+    - {target: "role=button[name='Quality debt']", side: right}
+    - {target: ":text-is('Last 30 days') >> xpath=..", side: bottom}
+    - {target: "[aria-label='Search measures']", side: bottom}
+    - {target: "table tbody tr >> nth=8 >> td >> nth=0", side: bottom}
+  alt: "The Program tab of Home with the period comparison table of measures grouped by role"
+  caption: "Program"
+
+# Search intelligence in Discover (intelligence/search.md)
+- file: forecast-discover.webp
+  route: /console/forecast/discover?q=type%3Aintrusion-set&sort=relationships
+  wait_for: "role=button[name=/^Open document from/]"
+  callouts:
+    - {target: "role=button[name=/^Records/] >> nth=0", side: bottom}
+    - {target: "role=button[name='Search'] >> xpath=..", side: bottom}
+    - {target: "role=button[name=/^Time range/]", side: bottom}
+    - {target: "role=button[name='Search actions']", side: left}
+    - {target: ":text-is('Available fields')", side: bottom}
+    - {target: "role=tab[name=/^Records \\(/]", side: top}
+    - {target: "[aria-label='Sort the records']", side: top}
+  alt: "Discover searching for threat groups, with the record kinds, the search box, the time range, the fields, the chart and the records found"
+  caption: "Discover"
+- file: forecast-discover-record.webp
+  route: /console/forecast/discover?q=type%3Aintrusion-set&sort=relationships
+  wait_for: "role=button[name=/^Open document from/]"
+  steps:
+    - click: "role=button[name=/^Open document from/] >> nth=0"
+    - wait_for: "role=dialog"
+  callouts:
+    - {target: "role=dialog >> :text-is('Type') >> xpath=../..", side: right}
+    - {target: "role=dialog >> role=link[name='Open the record']", side: top}
+    - {target: "role=dialog >> table", side: left}
+    - {target: "role=dialog >> role=button[name='Add to']", side: top}
+  alt: "A record opened beside the Discover results, with its type, marking and update time, its description, its fields and Open the record"
+  caption: "A record"
+- file: forecast-discover-actions.webp
+  route: /console/forecast/discover?q=type%3Aintrusion-set
+  wait_for: "role=button[name=/^Open document from/]"
+  steps:
+    - click: "role=button[name='Search actions']"
+    - wait_for: "text=Copy the link"
+  callouts:
+    - {target: ":text-is('Add to investigation')", side: left}
+    - {target: ":text-is('Save as new saved search')", side: left}
+    - {target: ":text-is('Explain search')", side: left}
+    - {target: ":text-is('Copy the link')", side: left}
+  alt: "The Search actions menu open with the actions on the records found, Save as new saved search, Search these values in events, Explain search, Inspect search and Copy the link"
+  caption: "Search actions"
+
+# Read ATT&CK and ATLAS coverage (intelligence/techniques.md)
+- file: forecast-techniques-attack.webp
+  route: /console/forecast/ttps?tab=matrix
+  wait_for: "role=heading[name='Techniques by tactic']"
+  replace: [["Siemens Project File Format", "Vendor Project File Format"]]
+  callouts:
+    - {target: "role=button[name='Use a layer as scope']", side: top}
+    - {target: "role=button[name='Navigator layer']", side: top}
+    - {target: ":text-is('Techniques covered')", side: left}
+    - {target: "[aria-label='Search ATT&CK tactics or techniques']", side: top}
+    - {target: "[aria-label='Colour by']", side: top}
+    - {target: "role=group[name='Coverage legend']", side: right}
+  alt: "The MITRE ATT&CK matrix with the coverage summary, the search, the coverage legend and the techniques under each tactic"
+  caption: "MITRE ATT&CK"
+- file: forecast-techniques-atlas.webp
+  route: /console/forecast/ttps?tab=atlas
+  wait_for: "role=heading[name='Techniques by tactic']"
+  mocks:
+    - match: "**/api/v1/forecast/atlas/coverage"
+      file: .capture/atlas-coverage.json
+  callouts:
+    - {target: "role=tab[name='MITRE ATLAS']", side: top}
+    - {target: ":text-is('Techniques covered')", side: left}
+    - {target: "[aria-label='Search ATT&CK tactics or techniques']", side: top}
+  alt: "The MITRE ATLAS matrix with techniques against AI systems under each tactic"
+  caption: "MITRE ATLAS"
+- file: forecast-techniques-list.webp
+  route: /console/forecast/ttps?tab=techniques
+  wait_for: "table tbody tr"
+  replace: [["Siemens Project File Format", "Vendor Project File Format"]]
+  callouts:
+    - {target: "role=button[name=/^Tactic:/]", side: top}
+    - {target: "role=button[name='Export'] >> nth=1", side: top}
+    - {target: "table >> :text-is('Connections')", side: left}
+  alt: "The Techniques list with the technique number, tactics, platforms and connections of each technique"
+  caption: "Techniques"
+
+# Browse the threat landscape (intelligence/landscape.md)
+- file: forecast-threats.webp
+  route: /console/forecast/threats?tab=groups
+  wait_for: "table tbody tr"
+  callouts:
+    - {target: "role=button[name='Source: all selected']", side: top}
+    - {target: "[aria-label='Search groups']", side: top}
+    - {target: "role=button[name='Export'] >> nth=1", side: top}
+    - {target: "table tbody tr >> nth=0 >> role=link", side: right}
+    - {target: "role=button[name='Connections']", side: left}
+  alt: "The Threats page on the Groups tab with the filters, the search, Export and the list of groups with their aliases"
+  caption: "Threats"
+- file: forecast-threat-add.webp
+  route: /console/forecast/threats?tab=groups
+  wait_for: "table tbody tr"
+  steps:
+    - click: "role=button[name='Add group']"
+    - wait_for: "role=dialog"
+  callouts:
+    - {target: "role=dialog >> role=textbox[name=/^Name/]", side: left}
+    - {target: "role=dialog >> :text-is('Aliases')", side: left}
+    - {target: "role=dialog >> :text-is('Description')", side: left}
+    - {target: "role=dialog >> :text-is('ATT&CK references')", side: left}
+    - {target: "role=dialog >> :text-is('Workspace visibility')", side: left}
+    - {target: "role=dialog >> role=button[name='Add']", side: top}
+  alt: "The Add group sheet with the name, aliases, description, ATT&CK references and workspace visibility"
+  caption: "Add group"
+- file: forecast-arsenal.webp
+  route: /console/forecast/arsenal?tab=malware
+  wait_for: "table tbody tr"
+  callouts:
+    - {target: "role=button[name='Platform: all selected']", side: top}
+    - {target: "table tbody tr >> nth=0 >> td >> nth=2", side: right}
+  alt: "The Arsenal page on the Malware tab with the platform filter and the platforms each malware runs on"
+  caption: "Arsenal"
+- file: forecast-targets.webp
+  route: /console/forecast/victims?tab=organizations
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/search/catalog"
+      file: .capture/targets-organizations.json
+  callouts:
+    - {target: "role=button[name=/^Class:/]", side: top}
+    - {target: "table tbody tr >> nth=0 >> role=link", side: bottom}
+  alt: "The Targets page on the Organizations and sectors tab with the class filter and the targeted sectors and organizations"
+  caption: "Targets"
+- file: forecast-targets-map.webp
+  route: /console/forecast/victims?tab=map
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/search/catalog"
+      file: .capture/targets-locations.json
+  callouts:
+    - {target: ":text-is('Where the intelligence points')", side: right}
+    - {target: "table thead", side: top}
+  alt: "The Map tab with a world map shaded by the connections of each country and the list of locations below it"
+  caption: "Map"
+- file: forecast-graph.webp
+  route: /console/forecast/relationships
+  wait_for: "role=heading[name='Relationship canvas']"
+  callouts:
+    - {target: "[aria-label='Search graph entities']", side: top}
+    - {target: "role=button[name=/^Relationship types/]", side: top}
+    - {target: "[aria-label^='Intelligence relationship graph']", side: top}
+    - {target: "role=heading[name='Entities by visible connections']", side: right}
+  alt: "The Graph page with the search, the relationship types filter, the relationship canvas and the entities ranked by visible connections"
+  caption: "Graph"
+
+# Work with indicators (intelligence/catalog.md)
+- file: forecast-indicators.webp
+  route: /console/forecast/iocs?tab=indicators
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/indicators*"
+      file: .capture/indicators-curated.json
+  callouts:
+    - {target: "role=tab[name='Infrastructure']", side: right}
+    - {target: "role=button[name='Type: all selected']", side: left}
+    - {target: "[aria-label='Alert me on new indicators at or above this severity']", side: top}
+    - {target: "role=button[name='Bulk action']", side: top}
+    - {target: "role=button[name='Import']", side: top}
+    - {target: "role=button[name='Add indicator']", side: top}
+    - {target: "table tbody tr >> nth=0 >> td >> nth=5 >> span >> nth=0", side: right}
+  alt: "The Indicators page with the filters, the alert choice, Bulk action, Import, Add indicator and the list of indicators with their priority and status"
+  caption: "Indicators"
+- file: forecast-indicator-sheet.webp
+  route: /console/forecast/iocs?tab=indicators
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/indicators*"
+      file: .capture/indicators-curated.json
+    - match: "**/api/v1/forecast/indicators/*/sightings*"
+      file: .capture/indicator-sightings.json
+    - match: "**/api/v1/forecast/indicators/*/attribution*"
+      file: .capture/indicator-attribution.json
+    - match: "**/api/v1/forecast/enrichers/history/*"
+      file: .capture/indicator-provider-history.json
+    - match: "**/api/v1/forecast/context-references/resolve"
+      file: .capture/indicator-resolve.json
+  steps:
+    - click: "table tbody tr >> nth=0 >> td >> nth=2"
+    - wait_for: "role=dialog >> text=Wizard Spider"
+  callouts:
+    - {target: "role=dialog >> role=link[name='Open intelligence profile']", side: right}
+    - {target: "role=dialog >> :text-is('Suggested attribution')", side: left}
+    - {target: "role=dialog >> :text-is('Sightings')", side: left}
+    - {target: "role=dialog >> role=button[name='Publish']", side: top}
+  alt: "The Indicator provenance sheet with the value, its source, the suggested attribution, the sightings and Publish"
+  caption: "Indicator provenance"
+- file: forecast-indicator-add.webp
+  route: /console/forecast/iocs?tab=indicators
+  wait_for: "table tbody tr"
+  steps:
+    - click: "role=button[name='Add indicator']"
+    - wait_for: "role=dialog"
+    - fill: ["role=dialog >> role=textbox[name=/^Value/]", "203.0.113.45"]
+  callouts:
+    - {target: "role=dialog >> :text-is('Type')", side: left}
+    - {target: "role=dialog >> :text-is('Value')", side: left}
+    - {target: "role=dialog >> :text-is('Severity')", side: left}
+    - {target: "role=dialog >> :text-is('Verdict')", side: left}
+    - {target: "role=dialog >> :text-is('TLP')", side: left}
+    - {target: "role=dialog >> role=button[name='Add indicator']", side: top}
+  alt: "The Add indicator sheet with the type, the value, the severity, the verdict and the TLP"
+  caption: "Add indicator"
+- file: forecast-indicator-watch.webp
+  route: /console/forecast/iocs?tab=indicators
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/indicators*"
+      file: .capture/indicators-curated.json
+  steps:
+    - click: "table tbody tr >> nth=1 >> role=checkbox"
+    - click: "table tbody tr >> nth=2 >> role=checkbox"
+    - click: "role=button[name='Watch in SIEM']"
+    - wait_for: "role=dialog"
+  callouts:
+    - {target: "role=dialog >> :text-is('Rule name (optional)')", side: left}
+    - {target: "role=dialog >> :text-is('Severity')", side: left}
+    - {target: "role=dialog >> :text-is('Run every')", side: left}
+    - {target: "role=dialog >> role=button[name='Create detection rule']", side: top}
+  alt: "The Watch in SIEM sheet with the rule name, the severity and how often the rule runs"
+  caption: "Watch in SIEM"
+
+# Run bulk actions and exports (overview/jobs.md)
+- file: forecast-bulk-action.webp
+  route: /console/forecast/iocs?tab=indicators
+  wait_for: "table tbody tr"
+  steps:
+    - click: "role=button[name='Bulk action']"
+    - wait_for: "role=dialog"
+  callouts:
+    - {target: "role=dialog >> role=combobox[name=/^Action/]", side: right}
+    - {target: "role=dialog >> role=button[name='Preview changes']", side: top}
+  alt: "The Bulk action sheet with the action to run and Preview changes"
+  caption: "Bulk action"
+- file: forecast-export.webp
+  route: /console/forecast/iocs?tab=indicators
+  wait_for: "table tbody tr"
+  steps:
+    - click: "role=button[name='Export'] >> nth=1"
+    - wait_for: "role=dialog"
+  callouts:
+    - {target: "role=dialog >> role=combobox[name=/^Format/]", side: right}
+    - {target: "role=dialog >> role=button[name='Preview export']", side: top}
+  alt: "The Export sheet with the file format and Preview export"
+  caption: "Export"
+- file: forecast-jobs.webp
+  route: /console/forecast/jobs
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/jobs*"
+      file: .capture/jobs-list.json
+  callouts:
+    - {target: "role=button[name=/^Job kind/]", side: bottom}
+    - {target: "table tbody tr >> nth=0 >> role=link", side: top}
+    - {target: "table tbody tr >> nth=5 >> td >> nth=2", side: bottom}
+    - {target: "table tbody tr >> nth=1 >> td >> nth=3 >> span", side: right}
+  alt: "The Jobs page with the filters and the list of jobs with their state, progress, outcome and requester"
+  caption: "Jobs"
+- file: forecast-job.webp
+  route: /console/forecast/jobs/9a3c5e71-2f4b-4c86-a0d3-7e9f1b3d5f03
+  wait_for: "role=button[name='Download file']"
+  mocks:
+    - match: "**/api/v1/forecast/jobs/9a3c5e71-2f4b-4c86-a0d3-7e9f1b3d5f03"
+      file: .capture/job-detail.json
+    - match: "**/api/v1/forecast/jobs/9a3c5e71-2f4b-4c86-a0d3-7e9f1b3d5f03/items*"
+      file: .capture/job-items.json
+  callouts:
+    - {target: "role=button[name='Download file']", side: left}
+    - {target: "role=heading[name='Progress']", side: right}
+    - {target: ":text-is('File') >> xpath=../..", side: right}
+  alt: "A finished export job with Download file, its progress and its file"
+  caption: "A job"
+
+# Define an intelligence requirement (collect/requirements.md)
+- file: forecast-requirements.webp
+  route: /console/forecast/requirements?tab=portfolio
+  replace: [["pir", "PIR"], ["sir", "SIR"], ["rfi", "RFI"], ["ir", "IR"], ["research", "Research"]]
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/requirements/portfolio*"
+      file: .capture/requirements-portfolio.json
+  callouts:
+    - {target: "role=tab[name='Warning board']", side: right}
+    - {target: "role=button[name=/^State:/]", side: top}
+    - {target: "role=button[name='New requirement']", side: top}
+    - {target: ":text-is('Requirement')", side: right}
+    - {target: "table tbody tr >> nth=6 >> :text-is('1 of 2')", side: bottom}
+  alt: "The Requirements tab with the filters, New requirement and the list of requirements with their priority, owner, state and progress"
+  caption: "Requirements"
+- file: forecast-requirement-new.webp
+  route: /console/forecast/requirements?tab=portfolio
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/requirements/portfolio*"
+      file: .capture/requirements-portfolio.json
+  steps:
+    - click: "role=button[name='New requirement']"
+    - wait_for: "role=dialog"
+    - fill: ["#requirement-title", "Which ransomware groups target payment processors?"]
+    - fill: ["#requirement-statement", "Name the ransomware groups that attacked payment processors in the last 90 days, and how they got in."]
+    - fill: ["#requirement-decision-context", "Decides which controls the payments team hardens first this quarter."]
+    - click: "role=dialog >> role=button[name='Add consumer'] >> nth=0"
+    - fill: ["role=dialog >> [aria-label='Consumer name']", "Payments security team"]
+    - fill: ["role=dialog >> [aria-label='Expected use']", "Decide which controls to harden first"]
+  callouts:
+    - {target: "role=dialog >> :text-is('Title')", side: left}
+    - {target: "role=dialog >> :text-is('Kind')", side: left}
+    - {target: "role=dialog >> :text-is('Requirement statement')", side: left}
+    - {target: "role=dialog >> :text-is('Decision context')", side: left}
+    - {target: "role=dialog >> :text-is('Cadence')", side: left}
+    - {target: "role=dialog >> :text-is('Handling')", side: left}
+    - {target: "role=dialog >> :text-is('Due')", side: left}
+    - {target: "role=dialog >> role=button[name='Create draft']", side: top}
+  alt: "The New requirement draft sheet with the title, kind, priority, statement, decision context, cadence, handling and due date"
+  caption: "New requirement draft"
+- file: forecast-requirement-elements.webp
+  route: /console/forecast/requirements?tab=portfolio
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/requirements/portfolio*"
+      file: .capture/requirements-portfolio.json
+  steps:
+    - click: "role=button[name='New requirement']"
+    - wait_for: "role=dialog"
+    - click: "role=dialog >> role=button[name='Add consumer'] >> nth=0"
+    - fill: ["role=dialog >> [aria-label='Consumer name']", "Payments security team"]
+    - fill: ["role=dialog >> [aria-label='Expected use']", "Decide which controls to harden first"]
+    - click: "role=dialog >> role=button[name='Add EEI'] >> nth=0"
+    - fill: ["role=dialog >> [aria-label='Essential element question']", "Which groups attacked payment processors since September?"]
+    - fill: ["role=dialog >> [aria-label='Answer condition']", "A dated list of groups, each with one cited incident"]
+    - scroll: "role=dialog >> :text-is('Consumers')"
+  callouts:
+    - {target: "role=dialog >> :text-is('Consumers')", side: right}
+    - {target: "role=dialog >> :text-is('Essential elements')", side: right}
+    - {target: "role=dialog >> :text-is('Matching scope')", side: right}
+  alt: "The lower part of the sheet with a consumer, an essential element and the matching scope"
+  caption: "Consumers, elements and scope"
+
+# Task collection from the collection plan (collect/collection-plan.md)
+- file: forecast-collection-plan.webp
+  route: /console/forecast/requirements?tab=collection
+  replace: [["pir", "PIR"], ["sir", "SIR"], ["rfi", "RFI"], ["ir", "IR"], ["research", "Research"]]
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/requirements/portfolio*"
+      file: .capture/requirements-plan.json
+  callouts:
+    - {target: "role=button[name=/^Lifecycle/]", side: top}
+    - {target: "role=link[name='Manage requirements']", side: top}
+    - {target: ":text-is('Requirement')", side: right}
+    - {target: "table tbody tr >> nth=1 >> td >> nth=2 >> :text-is('2')", side: right}
+    - {target: "table tbody tr >> nth=0 >> :text-is('Blocked')", side: right}
+  alt: "The Collection plan tab with the filters and each requirement with its open tasks, sources and collection posture"
+  caption: "Collection plan"
+
+# Import intelligence (collect/import.md)
+- file: forecast-import.webp
+  route: /console/forecast/sources?tab=inventory
+  wait_for: "table tbody tr"
+  replace: [["Feodo Tracker botnet C2s (abuse.ch)", "Botnet command servers"]]
+  mocks:
+    - match: "**/api/v1/forecast/extract"
+      file: .capture/import-extract.json
+  steps:
+    - click: "role=button[name='Import']"
+    - wait_for: "role=dialog"
+    - fill: ["role=dialog >> textarea", "Advisory: the loader calls home to 203.0.113.45 and 198.51.100.23, downloads from update-check[.]example[.]net and phishes through hxxps://login-portal[.]example[.]com/secure/verify. Dropper MD5 44d88612fea8a8f36de82e1278abb02f."]
+    - wait_for: "role=dialog >> text=update-check.example.net"
+  callouts:
+    - {target: "role=dialog >> text=Choose a file, or drop it here", side: right}
+    - {target: "role=dialog >> textarea", side: left}
+    - {target: "role=dialog >> role=combobox[name='Read as']", side: right}
+    - {target: "role=dialog >> :text-is('What it holds')", side: left}
+    - {target: "role=dialog >> role=button[name='Import']", side: top}
+  alt: "The Import sheet with an advisory pasted in, how it is read and the values found in it"
+  caption: "Import"
+
+# Use Forecast intelligence in Atlas (other-products/atlas.md)
+- file: forecast-handoffs.webp
+  route: /console/forecast/sharing?view=handoffs
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/operational-handoffs*"
+      file: .capture/handoffs.json
+  callouts:
+    - {target: "role=button[name=/^Handoff status/]", side: top}
+    - {target: ":text-is('Handoff')", side: right}
+    - {target: ":text-is('Outcome')", side: right}
+    - {target: ":text-is('Timing')", side: right}
+  alt: "Product handoffs in Sharing with each Detection Rule handed to Atlas, its outcome in Atlas and when it was requested and last synchronized"
+  caption: "Product handoffs"
+- file: forecast-product-requests.webp
+  route: /console/forecast/sharing?view=requests
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/exchange/requests*"
+      file: .capture/exchange-requests.json
+  replace: [["ip", "IP address"], ["domain", "Domain"], ["sha256", "SHA-256"], ["url", "URL"]]
+  callouts:
+    - {target: "role=button[name=/^Request state/]", side: top}
+    - {target: "table tbody tr >> nth=0 >> :text-is('203.0.113.45')", side: bottom}
+    - {target: "table tbody tr >> nth=5 >> td >> nth=1", side: bottom}
+    - {target: "table tbody tr >> nth=5 >> td >> nth=3 >> :text-is('Awaiting answer')", side: bottom}
+  alt: "Product requests in Sharing with the values Atlas analysts asked about, the product that asked, the state and the answer"
+  caption: "Product requests"
+
+# Run an investigation (intelligence/investigations.md)
+- file: forecast-investigations.webp
+  route: /console/forecast/investigations
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/investigations/portfolio*"
+      file: .capture/investigations-portfolio.json
+  callouts:
+    - {target: "role=button[name=/^Whose/]", side: top}
+    - {target: "role=button[name='New investigation']", side: top}
+    - {target: "table >> :text-is('Investigation')", side: right}
+  alt: "The Investigations page with the filters, New investigation and each investigation with its priority, lead, state, evidence, findings and open tasks"
+  caption: "Investigations"
+- file: forecast-investigation-new.webp
+  route: /console/forecast/investigations
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/investigations/portfolio*"
+      file: .capture/investigations-portfolio.json
+    - match: "**/api/v1/forecast/requirements/portfolio*"
+      file: .capture/requirements-portfolio.json
+  replace: [["RESEARCH", "Research"]]
+  steps:
+    - click: "role=button[name='New investigation']"
+    - wait_for: "role=dialog >> #investigation-title"
+    - fill: ["#investigation-title", "Loader servers behind the December phishing wave"]
+    - fill: ["textarea[name='investigation-objective']", "Find which servers deliver the loader used in the December phishing wave, and whether they serve other campaigns. Stop at attribution."]
+  callouts:
+    - {target: "role=dialog >> :text-is('Title')", side: left}
+    - {target: "role=dialog >> :text-is('Analytic objective')", side: left}
+    - {target: "role=dialog >> :text-is('Working summary')", side: left}
+    - {target: "role=dialog >> :text-is('Handling')", side: left}
+    - {target: "role=dialog >> :text-is('Primary requirement')", side: left}
+  alt: "The New investigation sheet with the title, the analytic objective, the working summary, the handling, the priority, the due time and the primary requirement"
+  caption: "New investigation"
+
+# Set up a delivery destination (produce/destinations.md)
+- file: forecast-destinations.webp
+  route: /console/forecast/sharing?view=destinations
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/destinations"
+      file: .capture/destinations.json
+  callouts:
+    - {target: "role=button[name=/^Lifecycle/]", side: top}
+    - {target: "table >> :text-is('Destination')", side: right}
+    - {target: "table tbody tr >> nth=-1 >> td >> nth=5", side: bottom}
+  alt: "The Destinations section of Sharing with the filters and each destination with its audience, endpoint, policy, health and deliveries"
+  caption: "Destinations"
+
+- file: forecast-destination-new.webp
+  route: /console/forecast/sharing?view=destinations
+  wait_for: "table tbody tr"
+  steps:
+    - click: "role=button[name='New destination']"
+    - wait_for: "role=dialog >> #destination-name"
+    - fill: ["#destination-name", "Partner SOC TAXII feed"]
+  callouts:
+    - {target: "role=dialog >> :text-is('Destination name')", side: left}
+    - {target: "role=dialog >> :text-is('Transport')", side: left}
+    - {target: "role=dialog >> :text-is('Audience')", side: left}
+    - {target: "role=dialog >> :text-is('Subscriber API key')", side: left}
+    - {target: "role=dialog >> :text-is('Collection ceiling')", side: left}
+  alt: "The New delivery destination sheet with the destination name, the transport, the audience, the subscriber API key and the collection ceiling"
+  caption: "New delivery destination"
+- file: forecast-destination.webp
+  route: /console/forecast/sharing?view=destinations
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/destinations"
+      file: .capture/destinations.json
+    - match: "**/api/v1/forecast/destinations/fb5c3f99-cb5c-4e20-aab7-4587d157eed8"
+      file: .capture/destination-detail.json
+  steps:
+    - click: "table tbody tr >> td >> nth=5"
+    - wait_for: "role=dialog >> :text-is('Readiness')"
+  callouts:
+    - {target: "role=dialog >> :text-is('Readiness')", side: left}
+    - {target: "role=dialog >> :text-is('Latest test checks')", side: left}
+    - {target: "role=dialog >> :text-is('Routing')", side: left}
+    - {target: "role=dialog >> [data-slot='sheet-footer-more'] >> role=button", side: right}
+    - {target: "role=dialog >> [data-slot='sheet-footer'] >> role=button >> nth=-1", side: top}
+  alt: "A destination opened, with its readiness, the checks of its latest test and its routing"
+  caption: "A destination"
+
+# Define audiences and handling policy (produce/audiences.md)
+- file: forecast-audiences.webp
+  route: /console/forecast/sharing?view=policy
+  wait_for: "table tbody tr"
+  callouts:
+    - {target: "role=button[name=/^Status/]", side: top}
+    - {target: "role=button[name='New audience']", side: top}
+    - {target: "table >> :text-is('Audience')", side: right}
+    - {target: "table >> :text-is('TLP ceiling')", side: right}
+    - {target: "table >> :text-is('Policy')", side: right}
+    - {target: "table >> :text-is('Protection')", side: right}
+  alt: "Audience policy in Sharing with the filters, New audience and each audience with its TLP ceiling, policy and protection"
+  caption: "Audience policy"
+- file: forecast-audience-new.webp
+  route: /console/forecast/sharing?view=policy
+  wait_for: "table tbody tr"
+  steps:
+    - click: "role=button[name='New audience']"
+    - wait_for: "role=dialog >> #aud-name"
+    - fill: ["#aud-name", "Executive leadership"]
+    - fill: ["textarea[name='aud-desc']", "The security leadership team, for decisions on risk and investment."]
+  callouts:
+    - {target: "role=dialog >> :text-is('Audience name')", side: left}
+    - {target: "role=dialog >> :text-is('TLP ceiling')", side: left}
+    - {target: "role=dialog >> :text-is('Description')", side: left}
+    - {target: "role=dialog >> :text-is('Allowed purposes')", side: left}
+    - {target: "role=dialog >> :text-is('Attribution')", side: left}
+    - {target: "role=dialog >> :text-is('Redistribution')", side: left}
+  alt: "The New audience sheet with the audience name, the TLP ceiling, the description, the allowed purposes, attribution and redistribution"
+  caption: "New audience"
+- file: forecast-audience.webp
+  route: /console/forecast/sharing?view=policy
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> td >> nth=1"
+    - wait_for: "role=dialog >> :text-is('Audience boundary')"
+  callouts:
+    - {target: "role=dialog >> :text-is('Audience boundary')", side: left}
+    - {target: "role=dialog >> :text-is('Handling policy')", side: left}
+    - {target: "role=dialog >> :text-is('Recipient registry')", side: left}
+    - {target: "role=dialog >> role=button[name='Add recipient']", side: top}
+    - {target: "role=dialog >> [data-slot='sheet-footer-more'] >> role=button", side: right}
+  alt: "An audience opened, with its boundary, its handling policy and its recipient registry"
+  caption: "An audience"
+
+# Build and seal a package (produce/packages.md)
+- file: forecast-package-builder.webp
+  route: /console/forecast/sharing?view=builder
+  wait_for: "table tbody tr"
+  callouts:
+    - {target: "role=button[name=/^Package lifecycle/]", side: top}
+    - {target: "role=button[name='New package']", side: top}
+    - {target: "table >> :text-is('Package')", side: right}
+    - {target: "table >> :text-is('Contents')", side: right}
+    - {target: "table >> :text-is('Deliverable')", side: right}
+  alt: "The Package builder in Sharing with the lifecycle filter, New package and each package with its lifecycle, ceiling, contents and whether it can be delivered"
+  caption: "Package builder"
+- file: forecast-package-new.webp
+  route: /console/forecast/sharing?view=builder
+  wait_for: "table tbody tr"
+  steps:
+    - click: "role=button[name='New package']"
+    - wait_for: "role=dialog >> #package-name"
+    - fill: ["#package-name", "Loader servers for partner SOCs"]
+    - fill: ["#package-purpose", "Block and hunt the servers that deliver the loader."]
+  callouts:
+    - {target: "role=dialog >> :text-is('Package kind')", side: left}
+    - {target: "role=dialog >> :text-is('Name')", side: left}
+    - {target: "role=dialog >> :text-is('Purpose')", side: left}
+    - {target: "role=dialog >> :text-is('Audience') >> nth=0", side: left}
+    - {target: "role=dialog >> :text-is('Marking ceiling')", side: left}
+    - {target: "role=dialog >> :text-is('Format') >> nth=0", side: left}
+  alt: "The New dissemination package sheet with the package kind, the name, the purpose, the audience, the marking ceiling and the format"
+  caption: "New dissemination package"
+- file: forecast-package.webp
+  route: /console/forecast/sharing?view=builder
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> td >> nth=4"
+    - wait_for: "role=dialog >> :text-is('Definition')"
+  callouts:
+    - {target: "role=dialog >> :text-is('Definition')", side: left}
+    - {target: "role=dialog >> :text-matches('^Contents [(]')", side: left}
+    - {target: "role=dialog >> [data-slot='sheet-footer-more'] >> role=button", side: right}
+  alt: "A package opened, with its definition, what it holds and More actions"
+  caption: "A package"
+
+- file: forecast-package-review.webp
+  route: /console/forecast/sharing?view=builder
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> td >> nth=4"
+    - wait_for: "role=dialog >> :text-is('Definition')"
+    - scroll: "role=dialog >> :text-is('What each destination receives')"
+    - wait_ms: 600
+  callouts:
+    - {target: "role=dialog >> :text-is('What each destination receives')", side: left}
+    - {target: "role=dialog >> :text-is('Revisions')", side: left}
+  alt: "A package scrolled to what each destination receives and its revisions"
+  caption: "What each destination receives, and the revisions"
+
+# Track deliveries and withdraw packages (produce/deliveries.md)
+- file: forecast-delivery-ledger.webp
+  route: /console/forecast/sharing?view=deliveries
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/deliveries*"
+      file: .capture/delivery-ledger.json
+  callouts:
+    - {target: "role=button[name=/^Delivery state/]", side: top}
+    - {target: "table >> :text-is('Subject')", side: right}
+    - {target: "table >> :text-is('Destination')", side: right}
+  alt: "The Delivery ledger in Sharing with the filters and each delivery with its subject, destination, state, attempts, acknowledgements and integrity"
+  caption: "Delivery ledger"
+- file: forecast-sealed-packages.webp
+  route: /console/forecast/sharing?view=packages
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/publication-packages*"
+      file: .capture/sealed-packages.json
+  callouts:
+    - {target: "role=button[name=/^Package lifecycle/]", side: top}
+    - {target: "table >> :text-is('Subject')", side: left}
+    - {target: "table >> :text-is('Validity')", side: right}
+  alt: "Sealed packages in Sharing with each package as it was released, who could read it, its destinations, the outcome of its deliveries, its integrity and how long it stays valid"
+  caption: "Sealed packages"
+
+# Manage trusted circles and subscriptions (produce/circles-and-subscriptions.md)
+- file: forecast-circle-new.webp
+  route: /console/forecast/sharing?view=circles
+  wait_for: "role=button[name='New circle'] >> nth=0"
+  steps:
+    - click: "role=button[name='New circle'] >> nth=0"
+    - wait_for: "role=dialog >> #trusted-circle-name"
+    - fill: ["#trusted-circle-name", "Regional energy sector exchange"]
+    - fill: ["textarea[name='trusted-circle-description']", "Partner SOCs of the regional energy operators. Indicators only, no attribution."]
+  callouts:
+    - {target: "role=dialog >> :text-is('Circle name')", side: left}
+    - {target: "role=dialog >> :text-is('Operating note')", side: left}
+    - {target: "role=dialog >> :text-is('Release ceiling')", side: left}
+  alt: "The New Trusted Circle sheet with the circle name, the operating note and the release ceiling"
+  caption: "New Trusted Circle"
+- file: forecast-subscription-new.webp
+  route: /console/forecast/sharing?view=subscriptions
+  wait_for: "role=button[name='New subscription'] >> nth=0"
+  steps:
+    - click: "role=button[name='New subscription'] >> nth=0"
+    - wait_for: "role=dialog >> #subscription-name"
+    - fill: ["#subscription-name", "Daily loader indicators"]
+  callouts:
+    - {target: "role=dialog >> :text-is('Name')", side: left}
+    - {target: "role=dialog >> :text-is('Audience') >> nth=0", side: left}
+    - {target: "role=dialog >> :text-is('Destination') >> nth=0", side: left}
+    - {target: "role=dialog >> :text-is('Output format')", side: left}
+    - {target: "role=dialog >> :text-is('Cadence')", side: left}
+    - {target: "role=dialog >> :text-is('Match scope')", side: left}
+  alt: "The New dissemination subscription sheet with the name, the purpose, the audience, the destination, the output format, the cadence and the match scope"
+  caption: "New dissemination subscription"
+
+# Write and release a report (produce/finished-intelligence.md)
+- file: forecast-reports.webp
+  route: /console/forecast/reports
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/reports/portfolio*"
+      file: .capture/reports-portfolio.json
+  callouts:
+    - {target: "role=button[name=/^State/]", side: top}
+    - {target: "role=button[name='New report']", side: top}
+    - {target: "table >> :text-is('Report')", side: right}
+    - {target: "table >> :text-is('State')", side: right}
+    - {target: "table >> :text-is('Contents')", side: right}
+  alt: "The Reports page with the filters, New report and each report with its type, owner, state, contents, open reviews and audience"
+  caption: "Reports"
+- file: forecast-report-new.webp
+  route: /console/forecast/reports
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/reports/portfolio*"
+      file: .capture/reports-portfolio.json
+    - match: "**/api/v1/forecast/requirements/portfolio*"
+      file: .capture/requirements-portfolio.json
+    - match: "**/api/v1/forecast/investigations/portfolio*"
+      file: .capture/investigations-portfolio.json
+  replace: [["RESEARCH", "Research"]]
+  steps:
+    - click: "role=button[name='New report']"
+    - wait_for: "role=dialog >> #report-title"
+    - fill: ["#report-title", "Loader servers behind the December phishing wave"]
+    - fill: ["textarea[name='report-purpose']", "Decide which servers the partner SOCs block this week."]
+  callouts:
+    - {target: "role=dialog >> :text-is('Title')", side: left}
+    - {target: "role=dialog >> :text-is('Decision purpose')", side: left}
+    - {target: "role=dialog >> :text-is('Product type')", side: left}
+    - {target: "role=dialog >> :text-is('Marking')", side: left}
+    - {target: "role=dialog >> :text-is('Release audience')", side: left}
+    - {target: "role=dialog >> :text-is('Due time')", side: left}
+  alt: "The New report sheet with the title, the decision purpose, the product type, the marking, the release audience and the due time"
+  caption: "New report"
+
+# Add a source (collect/add-a-source.md)
+- file: forecast-sources.webp
+  route: /console/forecast/sources?tab=inventory
+  wait_for: "table tbody tr"
+  replace: [["Feodo Tracker botnet C2s (abuse.ch)", "Botnet command servers"], ["abuse.ch", "Example feed provider"]]
+  callouts:
+    - {target: "role=button[name=/^State/]", side: top}
+    - {target: "role=button[name='Add source']", side: top}
+    - {target: "table >> :text-is('Source')", side: right}
+    - {target: "table >> :text-is('Health')", side: right}
+  alt: "The Sources page with its tabs, the filters, Import, Add source and each source with its kind, state, health and records"
+  caption: "Sources"
+- file: forecast-source-new.webp
+  route: /console/forecast/sources?tab=inventory
+  wait_for: "table tbody tr"
+  replace: [["Feodo Tracker botnet C2s (abuse.ch)", "Botnet command servers"], ["abuse.ch", "Example feed provider"]]
+  steps:
+    - click: "role=button[name='Add source']"
+    - wait_for: "role=dialog >> #source-name"
+    - fill: ["#source-name", "Partner TAXII feed"]
+    - fill: ["#source-organization", "Partner SOC exchange"]
+    - fill: ["textarea[name='source-purpose']", "Indicators for the ransomware requirement, shared by the partner SOCs."]
+  callouts:
+    - {target: "role=dialog >> :text-is('Connection template')", side: left}
+    - {target: "role=dialog >> :text-is('Source name')", side: left}
+    - {target: "role=dialog >> :text-is('Collection purpose')", side: left}
+    - {target: "role=dialog >> :text-is('Owner')", side: left}
+    - {target: "role=dialog >> :text-is('Connector')", side: left}
+    - {target: "role=dialog >> :text-is('Trust class')", side: left}
+  alt: "The Add source sheet with the connection template, the source name, the organization, the collection purpose, the owner, the connector, the trust class and the default marking"
+  caption: "Add source"
+- file: forecast-source.webp
+  route: /console/forecast/sources?tab=inventory
+  wait_for: "table tbody tr"
+  replace: [["Feodo Tracker botnet C2s (abuse.ch)", "Botnet command servers"], ["abuse.ch", "Example feed provider"]]
+  steps:
+    - click: "table tbody tr >> :text-is('MITRE ATT&CK Enterprise')"
+    - wait_for: "role=button[name='Validate']"
+  callouts:
+    - {target: "role=button[name='Validate']", side: bottom}
+    - {target: "role=navigation[name='Source sections']", side: bottom}
+    - {target: ":text-is('Source definition')", side: left}
+  alt: "A source workspace with its controls, its sections and its definition"
+  caption: "A source"
+
+# Operate sources and runs (collect/operate-sources.md)
+- file: forecast-source-run.webp
+  route: /console/forecast/sources?tab=inventory
+  wait_for: "table tbody tr"
+  replace: [["Feodo Tracker botnet C2s (abuse.ch)", "Botnet command servers"], ["abuse.ch", "Example feed provider"]]
+  steps:
+    - click: "table tbody tr >> :text-is('Phishing web addresses')"
+    - wait_for: ":text-is('Run history')"
+    - scroll: ":text-is('Run history')"
+    - click: "table:below(:text-is('Run history')) tbody tr >> nth=0"
+    - wait_for: ":text-is('Stage execution')"
+  callouts:
+    - {target: "main p:has-text('received |') >> xpath=..", side: bottom}
+    - {target: "role=button[name='Download receipt']", side: bottom}
+    - {target: "role=link[name='Held for review']", side: bottom}
+    - {target: "role=button[name=/^Replay/]", side: bottom}
+    - {target: "role=heading[name='Stage execution']", side: right}
+  alt: "A source run with its counts, Download receipt, Held for review, Replay and the execution of each stage"
+  caption: "A source run"
+- file: forecast-held.webp
+  route: /console/forecast/sources?tab=held
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/queue*"
+      file: .capture/held-queue.json
+  callouts:
+    - {target: "[aria-label='Search held for review']", side: top}
+    - {target: "table tbody tr >> nth=0 >> :text-is('203.0.113.77 marked TLP:RED by a Class C source')", side: right}
+    - {target: "table tbody tr >> nth=0 >> :text-is('High')", side: right}
+  alt: "Held for review in Sources with each record that waits for a person, what it needs, its priority, who has it and since when"
+  caption: "Held for review"
+- file: forecast-held-record.webp
+  route: /console/forecast/sources?tab=held
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/queue*"
+      file: .capture/held-queue.json
+  steps:
+    - click: "table tbody tr >> nth=0 >> td >> nth=1"
+    - wait_for: "role=dialog >> :text-is('Work item')"
+  callouts:
+    - {target: "role=dialog >> :text-is('Work item')", side: left}
+    - {target: "role=dialog >> :text-is('Why this priority')", side: left}
+    - {target: "role=dialog >> role=button[name='Release']", side: top}
+  alt: "A held record opened, with its priority, state, source, marking and detail, why it has its priority, and Release"
+  caption: "A held record"
+
+# Measure source contribution (collect/contribution.md)
+- file: forecast-contribution.webp
+  route: /console/forecast/sources?tab=contribution
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/feed-value/poisoning*"
+      file: .capture/feed-poisoning.json
+    - match: "**/api/v1/forecast/feed-value"
+      file: .capture/feed-value.json
+  replace: [["Feodo Tracker botnet C2s (abuse.ch)", "Botnet command servers"], ["abuse.ch", "Example feed provider"]]
+  callouts:
+    - {target: "role=button[name=/^Status/]", side: top}
+    - {target: "table >> :text-is('Source') >> nth=0", side: top}
+    - {target: "table >> :text-is('Recommendation')", side: right}
+  alt: "What each brings in Sources with the filters and each source with its indicators, published share, warning-list rate, last activity and recommendation"
+  caption: "What each brings"
+
+# Filter noise with known good values (collect/warninglists.md)
+- file: forecast-warninglists.webp
+  route: /console/forecast/sources?tab=data-quality
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/warninglists"
+      file: .capture/warninglists.json
+  replace: [["cidr", "Cidr"], ["hostname_suffix", "Hostname suffix"], ["exact", "Exact"], ["substring", "Substring"]]
+  callouts:
+    - {target: "role=button[name=/^Status/]", side: top}
+    - {target: "role=button[name='Test value']", side: top}
+    - {target: "role=button[name='New warninglist']", side: top}
+    - {target: "table >> :text-is('Warninglist')", side: right}
+    - {target: "table >> :text-is('Hits')", side: right}
+  alt: "Known good values in Sources with the filters, Test value, New warninglist and each list with its match type, entries, hits and status"
+  caption: "Known good values"
+- file: forecast-warninglist-new.webp
+  route: /console/forecast/sources?tab=data-quality
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/warninglists"
+      file: .capture/warninglists.json
+  replace: [["exact", "Exact"], ["cidr", "Cidr"], ["hostname_suffix", "Hostname suffix"], ["substring", "Substring"]]
+  steps:
+    - click: "role=button[name='New warninglist'] >> nth=0"
+    - wait_for: "role=dialog >> #wl-name"
+    - fill: ["#wl-name", "Our public address ranges"]
+    - fill: ["textarea[name='wl-entries']", "192.0.2.0/24\n198.51.100.0/24"]
+  callouts:
+    - {target: "role=dialog >> :text-is('Name')", side: left}
+    - {target: "role=dialog >> :text-is('Match type')", side: left}
+    - {target: "role=dialog >> :text-is('Entries (one per line)')", side: left}
+  alt: "The New warninglist sheet with the name, the match type and the entries"
+  caption: "New warninglist"
+
+# Configure enrichment providers (collect/enrichment-providers.md)
+- file: forecast-enrichers.webp
+  route: /console/forecast/sources?tab=enrichment
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/enrichers"
+      file: .capture/enrichers.json
+  replace: [["ip", "IP address"], ["domain", "Domain"], ["md5", "MD5"], ["sha1", "SHA-1"], ["sha256", "SHA-256"], ["None", "All types"]]
+  callouts:
+    - {target: "role=button[name=/^Status/]", side: top}
+    - {target: "role=button[name='New enricher']", side: top}
+    - {target: "table >> :text-is('Provider')", side: right}
+    - {target: "table tbody tr >> nth=4 >> td >> nth=2", side: bottom}
+  alt: "Enrichment in Sources with the filters, New enricher and each provider with its request, the indicator types it applies to and its status"
+  caption: "Enrichment"
+- file: forecast-enricher-new.webp
+  route: /console/forecast/sources?tab=enrichment
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/enrichers"
+      file: .capture/enrichers.json
+  replace: [["ip", "IP address"], ["domain", "Domain"], ["md5", "MD5"], ["sha1", "SHA-1"], ["sha256", "SHA-256"]]
+  steps:
+    - click: "role=button[name='New enricher'] >> nth=0"
+    - wait_for: "role=dialog >> #en-name"
+    - fill: ["#en-name", "Reputation service | Domain"]
+    - fill: ["#en-url", "https://reputation.example.com/api/v3/lookup/{value}"]
+  callouts:
+    - {target: "role=dialog >> :text-is('Start from a preset')", side: left}
+    - {target: "role=dialog >> :text-is('Name')", side: left}
+    - {target: "role=dialog >> text=/^Request URL/", side: left}
+    - {target: "role=dialog >> :text-is('Observable scope')", side: top}
+  alt: "The New enricher sheet with the preset, the name, the request URL and the observable scope"
+  caption: "New enricher"
+
+- file: forecast-watches.webp
+  route: /console/forecast/intelligence/watches
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/entity-watches*"
+      file: .capture/watches.json
+  callouts:
+    - {target: "role=tab[name='Searches and workflow']", side: right}
+    - {target: "role=link[name='Credential phishing campaign']", side: right}
+    - {target: "table tbody tr >> nth=4 >> td >> nth=1", side: bottom}
+    - {target: "table tbody tr >> nth=4 >> td >> nth=2", side: bottom}
+    - {target: "table tbody tr >> nth=0 >> td >> nth=4", side: left}
+  alt: "Intelligence watches with each watched identity, what it watches for, the severity it notifies at, its state and its matches"
+  caption: "Intelligence watches"
+- file: forecast-watch-matches.webp
+  route: /console/forecast/intelligence/watches
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/entity-watches*"
+      file: .capture/watches.json
+    - match: "**/api/v1/forecast/entity-watches/*/matches*"
+      file: .capture/watch-matches.json
+  steps:
+    - click: "table tbody tr >> nth=0 >> td >> nth=2"
+    - wait_for: "role=dialog >> table tbody tr"
+  callouts:
+    - {target: "role=dialog >> table >> :text-is('Change')", side: top}
+    - {target: "role=dialog >> table >> :text-is('Trigger')", side: top}
+    - {target: "role=dialog >> table >> :text-is('Notification')", side: top}
+    - {target: "role=dialog >> role=link[name='Open profile']", side: top}
+  alt: "The matches of one watch, with each change, what triggered it, its severity, whether you were notified and when it happened"
+  caption: "Watch matches"
+- file: forecast-watch-new.webp
+  route: /console/forecast/threats?tab=groups
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> nth=0 >> a >> nth=0"
+    - wait_for: "role=button[name='Watch']"
+    - wait_ms: 1500
+    - click: "role=button[name='Watch']"
+    - wait_for: "role=dialog >> #watch-severity"
+  callouts:
+    - {target: "role=dialog >> :text-is('Notify me about')", side: left}
+    - {target: "role=dialog >> label[for='watch-severity']", side: left}
+    - {target: "role=dialog >> :text-is('Expires (optional)')", side: left}
+  alt: "The Watch intelligence sheet with what to be told about, the severity to be notified at and when the watch expires"
+  caption: "Watch intelligence"
+
+- file: forecast-profile.webp
+  route: /console/forecast/threats?tab=groups
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> nth=0 >> a >> nth=0"
+    - wait_for: "role=button[name='Watch']"
+    - wait_ms: 2000
+  replace: [["Korea Hydro & Nuclear Power Co.", "power utility"]]
+  callouts:
+    - {target: "role=button[name='Add to']", side: bottom}
+    - {target: "role=button[name='Watch']", side: bottom}
+    - {target: "role=button[name='Edit']", side: bottom}
+    - {target: "role=button[name='More actions'] >> nth=0", side: bottom}
+    - {target: "role=button[name='Publish']", side: bottom}
+    - {target: ":text-is('Field decisions') >> nth=0", side: right}
+  alt: "An intelligence profile with Add to, Watch, Edit, More actions and Publish, and the sections of the record"
+  caption: "An intelligence profile"
+- file: forecast-profile-signal.webp
+  route: /console/forecast/threats?tab=groups
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> nth=0 >> a >> nth=0"
+    - wait_for: "role=button[name='Watch']"
+    - wait_ms: 1500
+    - scroll: "table[aria-label='Signals']"
+    - click: "table[aria-label='Signals'] >> tbody tr >> nth=0 >> td >> nth=1"
+    - wait_for: "role=dialog >> role=button[name='Override']"
+  callouts:
+    - {target: "role=dialog >> :text-is('Factors') >> nth=0", side: left}
+    - {target: "role=dialog >> :text-is('Measurement') >> nth=0", side: right}
+    - {target: "role=dialog >> [data-slot='sheet-footer-more']", side: top}
+    - {target: "role=dialog >> role=button[name='Override']", side: top}
+  alt: "A signal opened, with the factors behind its value, its measurement, More actions and Override"
+  caption: "A signal and its factors"
+- file: forecast-profile-evidence.webp
+  route: /console/forecast/threats?tab=groups
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> nth=0 >> a >> nth=0"
+    - wait_for: "role=button[name='Watch']"
+    - wait_ms: 1500
+    - click: "role=button[name='More actions'] >> nth=0"
+    - click: "role=menuitem[name='Add evidence']"
+    - wait_for: "role=dialog >> #evidence-reference"
+    - fill: ["#evidence-value", "Targets finance staff with credential phishing."]
+    - fill: ["#evidence-reference", "Partner report 2026-118"]
+    - fill: ["#evidence-rationale", "Stated in a partner advisory of 28 November 2026."]
+  callouts:
+    - {target: "role=dialog >> label[for='evidence-field']", side: left}
+    - {target: "role=dialog >> label[for='evidence-value']", side: left}
+    - {target: "role=dialog >> :text-is('Valid from (optional)')", side: left}
+    - {target: "role=dialog >> label[for='evidence-reference']", side: left}
+    - {target: "role=dialog >> label[for='evidence-rationale']", side: left}
+  alt: "The Add evidence sheet with the field, the value, the valid period, the source reference and the rationale"
+  caption: "Add evidence"
+- file: forecast-profile-publish.webp
+  route: /console/forecast/threats?tab=groups
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> nth=0 >> a >> nth=0"
+    - wait_for: "role=button[name='Watch']"
+    - wait_ms: 1500
+    - click: "role=button[name='Publish']"
+    - wait_for: "role=dialog >> #publication-priority"
+  callouts:
+    - {target: "role=dialog >> label[for='publication-purpose']", side: left}
+    - {target: "role=dialog >> #publication-audience", side: bottom}
+    - {target: "role=dialog >> label[for='publication-context']", side: left}
+    - {target: "role=dialog >> label[for='delivery-workspace']", side: left}
+    - {target: "role=dialog >> label[for='publication-priority']", side: left}
+    - {target: "role=dialog >> role=button[name='Evaluate release']", side: top}
+  alt: "The Publish intelligence version sheet with the purpose, the audience, the publication context, the delivery and its priority, and Evaluate release"
+  caption: "Publish intelligence version"
+
+- file: forecast-merge.webp
+  route: /console/forecast/threats?tab=groups
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> nth=0 >> a >> nth=0"
+    - wait_for: "role=button[name='Watch']"
+    - wait_ms: 1500
+    - click: "role=button[name='More actions'] >> nth=0"
+    - click: "role=menuitem[name='Merge']"
+    - wait_for: "role=dialog >> #merge-candidate-search"
+    - wait_ms: 1500
+  callouts:
+    - {target: "role=dialog >> :text-is('Identity to merge with')", side: left}
+    - {target: "role=dialog >> :text-is('Surviving identity')", side: left}
+    - {target: "role=dialog >> :text-is('What moves')", side: left}
+    - {target: "role=dialog >> role=button[name='Preview merge']", side: top}
+  alt: "The Merge identities sheet with the identity to merge with, the surviving identity, what moves and Preview merge"
+  caption: "Merge identities"
+- file: forecast-split.webp
+  route: /console/forecast/threats?tab=groups
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> nth=0 >> a >> nth=0"
+    - wait_for: "role=button[name='Watch']"
+    - wait_ms: 2500
+    - click: "role=button[name='More actions'] >> nth=0"
+    - click: "role=menuitem[name='Split']"
+    - wait_for: "role=dialog >> #split-display-name"
+    - fill: ["#split-display-name", "Separate phishing cluster"]
+    - fill: ["#split-evidence-search", "aliases"]
+    - wait_ms: 1000
+  callouts:
+    - {target: "role=dialog >> label[for='split-display-name']", side: left}
+    - {target: "role=dialog >> label[for='split-evidence-search']", side: left}
+    - {target: "role=dialog >> role=button[name='Preview split']", side: top}
+  alt: "The Split identity sheet with the new identity name, the assertions to move and Preview split"
+  caption: "Split identity"
+
+- file: forecast-policy.webp
+  route: /console/forecast/settings?domain=forecast.intelligence
+  wait_for: "role=button[name='Start a draft']"
+  callouts:
+    - {target: "role=link[name='Intelligence'] >> nth=0", side: right}
+    - {target: "role=button[name='Discard changes']", side: bottom}
+    - {target: "role=button[name='Review changes']", side: bottom}
+    - {target: "role=button[name='Start a draft'] >> nth=0", side: bottom}
+    - {target: "role=tab[name='Drift']", side: right}
+    - {target: "label:has-text('Default indicator marking') >> nth=0", side: left}
+  alt: "The Intelligence policy in Forecast Settings with the list of sections, Discard changes, Review changes, Start a draft, the tabs of the section and its settings"
+  caption: "A Forecast policy section"
+- file: forecast-policy-draft.webp
+  route: /console/forecast/settings?domain=forecast.intelligence
+  wait_for: "role=button[name='Start a draft']"
+  steps:
+    - click: "role=button[name='Start a draft'] >> nth=0"
+    - wait_for: "role=dialog"
+    - wait_ms: 800
+  callouts:
+    - {target: "role=dialog >> label >> nth=0", side: left}
+    - {target: "role=dialog >> role=button[name='Start draft']", side: top}
+  alt: "The Start draft dialog with the reason for the change"
+  caption: "Start a draft"
+- file: forecast-retention.webp
+  route: /console/forecast/settings?domain=forecast.retention
+  wait_for: "role=button[name='Start a draft']"
+  callouts:
+    - {target: "label:has-text('Source records') >> nth=0", side: left}
+    - {target: "label:has-text('Assertions') >> nth=0", side: right}
+    - {target: "label:has-text('Reports') >> nth=0", side: left}
+    - {target: "label:has-text('Governance events') >> nth=0", side: right}
+    - {target: "label:has-text('Legal holds block deletion') >> nth=0", side: right}
+    - {target: "label:has-text('Archive before delete') >> nth=0", side: right}
+  alt: "Retention periods in Forecast Settings with the days each kind of record stays, and whether legal holds block deletion and records are archived first"
+  caption: "Retention periods"
+- file: forecast-legal-hold-new.webp
+  route: /console/forecast/settings?domain=retention
+  wait_for: "role=button[name='Create legal hold']"
+  steps:
+    - click: "role=button[name='Create legal hold'] >> nth=0"
+    - wait_for: "role=dialog >> :text-is('Hold name')"
+    - fill: ["role=dialog >> role=textbox[name='Hold name']", "Investigation preservation order 2026-14"]
+  callouts:
+    - {target: "role=dialog >> :text-is('Hold name')", side: left}
+    - {target: "role=dialog >> :text-is('Scope')", side: left}
+    - {target: "role=dialog >> :text-is('Preservation reason')", side: left}
+    - {target: "role=dialog >> role=button[name='Create legal hold']", side: top}
+  alt: "The Create legal hold sheet with the hold name, the scope, the preservation reason and Create legal hold"
+  caption: "Create legal hold"
+- file: forecast-runtime.webp
+  route: /console/forecast/settings?domain=runtime
+  wait_for: "table tbody tr"
+  replace: [["forecast.analytic_standards", ""], ["forecast.automation", ""], ["forecast.collection", ""], ["forecast.dissemination", ""], ["forecast.general", ""], ["forecast.integrations", ""], ["forecast.intelligence", ""], ["forecast.notifications", ""], ["forecast.retention", ""], ["forecast.scoring", ""], ["forecast.taxonomies", ""], ["forecast.ai", ""]]
+  callouts:
+    - {target: "main >> :text-is('Running')", side: right}
+    - {target: "role=button[name='Export signed evidence']", side: left}
+    - {target: "role=button[name='Emergency stop']", side: right}
+    - {target: "table >> :text-is('In force')", side: top}
+    - {target: "table >> :text-is('Open version')", side: top}
+  alt: "Runtime controls with the running state, Export signed evidence, Emergency stop and the sections in force with their version"
+  caption: "Runtime controls"
+- file: forecast-org-context.webp
+  route: /console/forecast/settings?domain=context
+  wait_for: "role=button[name='Save context']"
+  mocks:
+    - match: "**/api/v1/forecast/org-profile"
+      file: .capture/org-profile.json
+  steps:
+    - wait_ms: 1000
+  callouts:
+    - {target: "main >> :text-is('Sectors')", side: left}
+    - {target: "main >> :text-is('Threat concerns')", side: left}
+    - {target: "main >> :text-is('Crown-jewel assets')", side: right}
+    - {target: "main >> :text-is('Technology stack')", side: right}
+    - {target: "main >> :text-is('Geographies')", side: right}
+    - {target: "role=button[name='Save context']", side: bottom}
+  alt: "Organizational context with your sectors, threat concerns, crown-jewel assets, technology stack and geographies, and Save context"
+  caption: "Organizational context"
+- file: forecast-automation-rules.webp
+  route: /console/forecast/settings?domain=automation
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/automation-rules"
+      file: .capture/automation-rules.json
+  callouts:
+    - {target: "role=button[name='Event policy'] >> visible=true >> xpath=..", side: top}
+    - {target: "role=button[name=/^Status/]", side: top}
+    - {target: "role=button[name='Simulate']", side: top}
+    - {target: "role=button[name='New rule']", side: top}
+    - {target: "table >> :text-is('When')", side: top}
+    - {target: "table >> :text-is('Then')", side: top}
+  alt: "Automation rules with the tabs, the filters, Simulate, New rule and each rule with its status, priority, conditions, actions and matches"
+  caption: "Automation rules"
+- file: forecast-automation-rule-new.webp
+  route: /console/forecast/settings?domain=automation
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/automation-rules"
+      file: .capture/automation-rules.json
+  steps:
+    - click: "role=button[name='New rule'] >> nth=0"
+    - wait_for: "role=dialog >> #ar-name"
+    - fill: ["#ar-name", "Tag loader infrastructure"]
+  callouts:
+    - {target: "role=dialog >> label[for='ar-name']", side: left}
+    - {target: "role=dialog >> label[for='ar-priority']", side: left}
+    - {target: "role=dialog >> :text-is('When an indicator…')", side: left}
+    - {target: "role=dialog >> label[for='ar-addtags']", side: left}
+    - {target: "role=dialog >> :text-is('Auto-publish')", side: left}
+  alt: "The New rule sheet with the rule name, the priority, the conditions on an indicator, the tags to add and Auto-publish"
+  caption: "New rule"
+- file: forecast-clearances.webp
+  route: /console/forecast/settings?domain=clearances
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/clearances"
+      file: .capture/clearances.json
+  callouts:
+    - {target: "role=button[name=/^Role/]", side: top}
+    - {target: "role=button[name=/^TLP ceiling/]", side: top}
+    - {target: "role=button[name='Set a clearance']", side: top}
+    - {target: "table >> :text-is('Role')", side: top}
+    - {target: "table >> :text-is('TLP ceiling')", side: top}
+  alt: "Clearances with the filters, Set a clearance and each user with their role tier and TLP ceiling"
+  caption: "Clearances"
+- file: forecast-clearance-set.webp
+  route: /console/forecast/settings?domain=clearances
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/clearances"
+      file: .capture/clearances.json
+  steps:
+    - click: "role=button[name='Set a clearance'] >> nth=0"
+    - wait_for: "role=dialog"
+    - wait_ms: 1000
+  callouts:
+    - {target: "role=dialog >> label[for='clr-user']", side: left}
+    - {target: "role=dialog >> :text-is('Role tier')", side: left}
+    - {target: "role=dialog >> :text-is('TLP ceiling')", side: left}
+    - {target: "role=dialog >> role=button[name='Save clearance']", side: top}
+  alt: "The Set a clearance sheet with the user, the role tier, the TLP ceiling and Save clearance"
+  caption: "Set a clearance"
+- file: forecast-organizations.webp
+  route: /console/forecast/settings?domain=organizations
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/orgs"
+      file: .capture/orgs.json
+  callouts:
+    - {target: "role=button[name='New organization']", side: top}
+    - {target: "table >> :text-is('Organization')", side: right}
+    - {target: "table >> :text-is('Description')", side: top}
+  alt: "Organizations with New organization and each partner organization with its description and creation date"
+  caption: "Organizations"
+- file: forecast-organization-new.webp
+  route: /console/forecast/settings?domain=organizations
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/forecast/orgs"
+      file: .capture/orgs.json
+  steps:
+    - click: "role=button[name='New organization'] >> nth=0"
+    - wait_for: "role=dialog >> #org-slug"
+    - fill: ["#org-slug", "regional-partners"]
+    - fill: ["#org-name", "Regional partners"]
+    - fill: ["#org-desc", "Partner teams that receive weekly indicator packages."]
+  callouts:
+    - {target: "role=dialog >> label[for='org-slug']", side: left}
+    - {target: "role=dialog >> label[for='org-name']", side: left}
+    - {target: "role=dialog >> label[for='org-desc']", side: left}
+    - {target: "role=dialog >> role=button[name='Add organization']", side: top}
+  alt: "The New organization sheet with the slug, the name, the description and Add organization"
+  caption: "New organization"
+- file: forecast-reference-data.webp
+  route: /console/forecast/settings?domain=reference
+  wait_for: "role=button[name='Load into this realm']"
+  replace: [["forecast-reference-scenario.v1", "1"]]
+  callouts:
+    - {target: "main >> :text-is('Not Loaded')", side: bottom}
+    - {target: "role=button[name='Load into this realm']", side: bottom}
+  alt: "Reference data with the reference scenario, its state and Load into this realm"
+  caption: "Reference data"
+
+# Quickstart (get-started/quickstart.md)
+- file: forecast-quickstart-templates.webp
+  route: /console/forecast/sources?tab=inventory
+  wait_for: "table tbody tr"
+  replace: [["Feodo Tracker botnet C2s (abuse.ch)", "Botnet command servers"], ["abuse.ch", "Example feed provider"]]
+  steps:
+    - click: "role=button[name='Add source']"
+    - wait_for: "role=dialog >> #source-name"
+    - click: "role=combobox[name='Connection template']"
+    - wait_for: "role=listbox"
+    - fill: ["input[aria-label='Search connection templates']", "MITRE"]
+    - wait_ms: 800
+  callouts:
+    - {target: "input[aria-label='Search connection templates']", side: left}
+    - {target: "role=option >> :text-is('MITRE ATT&CK Enterprise')", side: left}
+    - {target: "role=option >> :text-is('MITRE ATLAS')", side: left}
+  alt: "The connection templates of Add source, searched for MITRE, with the MITRE ATT&CK and MITRE ATLAS templates"
+  caption: "Connection templates"

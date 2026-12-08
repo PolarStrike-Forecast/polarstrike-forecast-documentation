@@ -1,98 +1,97 @@
 ---
-description: "Understand indicators, objects, evidence, markings, clearances, reliability and the five signals Forecast measures."
+description: "The words every Forecast page uses: evidence, indicators, records, review states, markings, clearances, source reliability and the signals Forecast measures."
 tags: [Forecast, Concepts, TLP, Clearances]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Intelligence, markings and clearances
 
-Forecast keeps intelligence in two layers. The evidence layer holds what sources said. The intelligence layer holds what analysts accept as true. This page defines the terms every other page uses.
+Forecast keeps intelligence in two layers: the evidence, which is what sources said, and the intelligence, which is what analysts accept. Markings and clearances decide who sees which part. This page explains the words the other pages use.
 
-## What Forecast stores
-
-| Term | Meaning |
+| You want to know | Read |
 | --- | --- |
-| Source record | One immutable record a source run received, stored with its SHA-256 digest. It is never edited. |
-| Assertion | A claim derived from a source record, such as "this IP resolves to this domain". |
-| Indicator | An observable: `ip`, `cidr`, `domain`, `url`, `email`, `md5`, `sha1` or `sha256`. The value is immutable after creation. |
-| Intelligence object | A STIX domain object: `threat-actor`, `intrusion-set`, `campaign`, `malware`, `tool`, `attack-pattern`, `vulnerability`, `identity` or `location`. |
-| Relationship | A typed, directed edge between two identities, with a valid period and the claims behind it. |
-| Sighting | A record that something observed an indicator, with first seen, last seen and provenance. |
-| Canonical identity | The resolved entity an intelligence profile shows. Merge, split and revert decisions change it. |
+| What Forecast keeps | [What Forecast keeps](#what-forecast-keeps) |
+| What Staged, Published, Revoked and Expired mean | [Review states and validity](#review-states-and-validity) |
+| Who sees what | [Markings and clearances](#markings-and-clearances) |
+| How sources and records are judged | [Reliability and signals](#reliability-and-signals) |
 
-## Review status and validity
+## What Forecast keeps
 
-An indicator or object moves through these states:
-
-| Badge | Meaning |
+| Word | Means |
 | --- | --- |
-| **Staged** | Collected or created, waiting for review. Not matchable, not shared. |
-| **Published** | Approved. Matchable, shareable over TAXII and MISP, and offered to Atlas. |
-| **Revoked** | Withdrawn from matching and sharing. The record is kept for provenance and can be reinstated. |
-| **Expired** | Its validity ended. New indicators get a time to live from `forecast.intelligence` `default_ttl_seconds` (default 90 days). |
+| **Source record** | One record exactly as a source delivered it. It is never edited, so you can always show where something came from. |
+| **Claim** | Something a source record says, such as "this address belongs to this botnet". |
+| **Indicator** | A value to look for: an address, a network range, a domain, a link, an email address, a file hash or a Windows account. Its value never changes once it exists. |
+| **Intelligence record** | A threat group, threat actor, campaign, incident, malware, tool, technique, mitigation, vulnerability, target or place. |
+| **Connection** | A link with a direction between two records, such as a group that uses a malware, with the time it held and the claims behind it. |
+| **Sighting** | A note that something observed an indicator, with when it was first and last seen. |
+| **Intelligence profile** | The page of one record: what is accepted about it, and every source record and decision behind it. See [Review an intelligence profile](../intelligence/intelligence-profile.md). |
 
-Confidence decays while `decay_enabled` is on: by `decay_per_day` points per day (default 2) down to `decay_floor` (default 10).
+When two sources describe the same thing, Forecast links them to one profile. When it is not sure, it asks a person. See [Resolve identities and conflicts](../intelligence/identity-and-conflicts.md).
 
-## Markings
+## Review states and validity
 
-Every record carries a Traffic Light Protocol marking. Forecast ranks them from most open to most restricted:
-
-| Marking | Rank |
+| State | Means |
 | --- | --- |
-| TLP:CLEAR | 0 |
-| TLP:GREEN | 1 |
-| TLP:AMBER | 2 (the default for new indicators and sources) |
-| TLP:AMBER+STRICT | 3 |
-| TLP:RED | 4 |
+| **Staged** | Collected or added, waiting for review. Not matched and not shared. |
+| **Published** | Approved. Matched by Nodes and Atlas, and shareable with partners. |
+| **Revoked** | Withdrawn from matching and sharing. Its history stays, and it can be reinstated. |
+| **Expired** | Its validity ended. |
 
-A refreshed staged indicator can become more restricted, never less. The TAXII 2.1 server never exposes TLP:AMBER+STRICT or TLP:RED.
+A new indicator is valid for the **Default indicator lifetime** of Forecast Settings, 90 days unless an administrator changed it. Its confidence can also fall over time: by the **Decay per day**, down to the **Decay floor**. See [Change Forecast policy](../settings/policy.md).
 
-## Clearances
+## Markings and clearances
 
-A clearance is a role tier and a TLP ceiling per user. Reads return only records at or below your ceiling, narrowed further by organization and trusted circle scope. A user without a clearance reads nothing marked.
+Every record carries a Traffic Light Protocol marking, from the most open to the most restricted:
 
-| Role tier | Default ceiling |
+| Marking | May be shared with |
 | --- | --- |
-| `consumer` | TLP:GREEN |
-| `analyst` | TLP:AMBER |
-| `reviewer` | TLP:RED |
-| `admin` | TLP:RED |
+| **TLP:CLEAR** | Anyone. |
+| **TLP:GREEN** | Your community, not the public. |
+| **TLP:AMBER** | Your organization and the people it works with who need it. New indicators and sources take it unless told otherwise. |
+| **TLP:AMBER+STRICT** | Your organization only. |
+| **TLP:RED** | The people named, nobody else. |
 
-The clearance also bounds what you can write: you cannot create a source, rule or indicator marked above your own ceiling (`SOURCE_MARKING_EXCEEDS_CLEARANCE`, `AUTOMATION_TLP_EXCEEDS_CLEARANCE`).
+A record refreshed by its source can become more restricted, never less. Partners who pull from Forecast never receive TLP:AMBER+STRICT or TLP:RED.
 
-## Source reliability
+A clearance gives each person a highest marking they may read. Forecast shows only the records at or below it, narrowed further by organization and trusted circle. Someone without a clearance reads nothing marked. A clearance also limits what you write: you cannot mark a source, a rule or an indicator above your own clearance. See [Assign clearances](../settings/clearances.md).
 
-Sources carry an Admiralty reliability class, shown as the **Trust class**:
+## Reliability and signals
 
-| Class | Meaning |
+Each source has a **Trust class**, the Admiralty grade of how reliable it is:
+
+| Class | Means |
 | --- | --- |
-| A | Reliable |
-| B | Usually reliable |
-| C | Fairly reliable |
-| D | Not usually reliable |
-| E | Unreliable |
-| F | Reliability cannot be judged |
+| **A** | Reliable |
+| **B** | Usually reliable |
+| **C** | Fairly reliable |
+| **D** | Not usually reliable |
+| **E** | Unreliable |
+| **F** | Reliability cannot be judged |
 
-The `forecast.collection` policy lists the classes the realm accepts (all six by default). A source with another class is refused with `SOURCE_CLASS_NOT_ALLOWED`.
+An intelligence profile measures five signals and never folds them into one score:
 
-## The five signals
-
-An intelligence profile measures five separate signals and never collapses them into one score:
-
-| Signal | What it measures |
+| Signal | Measures |
 | --- | --- |
-| Source reliability | How trustworthy the sources behind the identity are |
-| Assertion confidence | How strongly the evidence supports the claims |
-| Technical verdict | `malicious`, `suspicious`, `unknown`, `benign` or `false_positive` |
-| Organizational relevance | How closely it matches your [organizational context](../settings/organizational-context.md) and requirements |
-| Operational priority | How urgent it is now. It expires after 24 hours and is measured again |
+| **Source reliability** | How trustworthy the sources behind the record are. |
+| **Assertion confidence** | How strongly the evidence supports what is said. |
+| **Technical verdict** | Whether the value is malicious, suspicious, unknown, benign or a false positive. |
+| **Organizational relevance** | How closely it matches your organization and your requirements. See [Set the organizational context](../settings/organizational-context.md). |
+| **Operational priority** | How urgent it is now. It is measured again every day. |
 
-Each measurement keeps its factors, limitations and calculation version. An analyst with `forecast:intelligence.resolve` can record an override with a reason and an optional expiry; the measured value stays on record. The `forecast.scoring` policy sets the priority weights (relevance 35, impact 25, freshness 20, activity 20) and the band thresholds (critical 80, high 60, medium 35).
+Each measurement keeps what it was based on. An analyst can override a signal with a reason and an end date; the measured value stays on record. The indicator **Priority** you see in lists combines confidence, severity, source reliability, freshness and sightings into a score from 0 to 100.
 
-## Related
+## If something goes wrong
 
-* [From collection to sharing](collection-flow.md)
-* [Assign clearances](../settings/clearances.md)
-* [Review an intelligence profile](../intelligence/intelligence-profile.md)
-* [Permissions](../reference/permissions.md)
+| You see | Why | What to do |
+| --- | --- | --- |
+| A colleague sees a record you cannot | It is marked above your TLP ceiling, or it belongs to an organization you are not in. | Ask a clearance administrator. See [Assign clearances](../settings/clearances.md). |
+| A record cannot be shared with an audience | Its marking is above what the audience may receive. | See [Define audiences and handling policy](../produce/audiences.md). |
+| A revoked indicator is still listed | Revoking keeps its history. It is no longer matched or shared. | Nothing to do, or reinstate it. |
+
+## Next steps
+
+- [From collection to sharing](collection-flow.md)
+- [Assign clearances](../settings/clearances.md)
+- [Review an intelligence profile](../intelligence/intelligence-profile.md)

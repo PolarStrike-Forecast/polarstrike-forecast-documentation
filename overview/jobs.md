@@ -1,94 +1,117 @@
 ---
-description: "Preview and run bulk actions over indicators and queue items, export intelligence, and follow each job to its receipt."
+description: "Preview and run a bulk action on many records, export intelligence to a file, and follow each job to its result."
 tags: [Forecast, Jobs, Export, Bulk actions]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-01"
+updatedAt: "2026-12-05"
 ---
 
 # Run bulk actions and exports
 
-Bulk actions and exports run as durable jobs. Each job previews exactly which records it will touch, runs every record through the same checks as the single action, and keeps a receipt. Follow jobs in **Overview** > **Jobs**, or select **Open job monitor** in the Forecast header.
+A bulk action or an export runs as a job in the background. Before it runs you see exactly which records it touches; each record then goes through the same checks as the single action, and the job keeps a result for every record.
 
-## Before you begin
+| You want to | Read |
+| --- | --- |
+| Publish, revoke, tag or decide many records at once | [Run a bulk action](#run-a-bulk-action) |
+| Save intelligence to a file | [Export intelligence](#export-intelligence) |
+| See what is running and what finished | [Follow your jobs](#follow-your-jobs) |
+| Read a job's result, download its file, retry or cancel it | [Open a job](#open-a-job) |
 
-* A role with `forecast:read` to open **Jobs**. Seeing other analysts' jobs needs `forecast:jobs.read`. See [Permissions](../reference/permissions.md).
-* The permission of the single action a bulk command repeats, listed in [Bulk verbs](#bulk-verbs).
-* `forecast:share` for exports and for downloading an export file.
-* A Forecast clearance. Records above your ceiling are never included. See [Assign clearances](../settings/clearances.md).
+## Run a bulk action
 
-## Run a bulk action on indicators
+<figure><picture><source srcset="../.gitbook/assets/forecast-bulk-action-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-bulk-action.webp" alt="The Bulk action sheet with the action to run and Preview changes"></picture><figcaption><p>Bulk action</p></figcaption></figure>
 
-1. Open **Indicators**.
-2. Select indicators, or filter the list and use select all matching.
-3. Select **Bulk action** and choose the **Action**.
-4. Fill the parameters: **Tags to add** (separate tags with commas; existing tags are kept), or the **Investigation** and relevance for **Add to investigation**.
-5. Select **Preview changes**. Nothing changes until you run the job.
-6. Review **Selected**, **Refused** and **Preview expires**. Expand **Show refused records** to see why each was refused.
-7. Select **Run on N records**.
+On **Indicators**, filter the list or tick the records, then select **Bulk action**. The decisions waiting on **Sources**, **Held for review** and the conflicts in your decisions offer the same sheet.
 
-A preview stays valid for 15 minutes. If the records changed since the preview, running is refused with `JOB_PREVIEW_STALE`; preview again.
+1. **Action.** What to do to every record. An action your role does not allow reads **(not permitted)**.
+2. **Preview changes** shows how many records will change, how many are refused and why, and the first records that will change. Nothing changes yet.
 
-### Bulk verbs
+After the preview the button reads **Run on** and the number of records. Select it to start the job; Forecast opens it so you can follow it.
 
-| Action | Applies to | Permission |
+| Action | Works on | Needs |
 | --- | --- | --- |
 | **Publish (approve staged indicators)** | Staged indicators | `forecast:publish` |
 | **Revoke** | Published indicators | `forecast:intelligence.revoke` |
-| **Expire now** | Unexpired indicators | `forecast:manage` |
-| **Add tags** | Indicators (1 to 20 tags of 1 to 64 characters) | `forecast:manage` |
-| **Add to investigation** | Indicators, cited as evidence | `forecast:manage` |
-| **Release quarantined source records** | Queue items | `forecast:source.quarantine` |
-| **Reject quarantined source records** | Queue items | `forecast:source.quarantine` |
-| **Accept conflicts as ambiguity** | Queue items | `forecast:intelligence.resolve` |
-| **Dismiss conflicts** | Queue items | `forecast:intelligence.resolve` |
+| **Expire now** | Indicators still valid | `forecast:manage` |
+| **Add tags** | Indicators. Existing tags are kept. | `forecast:manage` |
+| **Add to investigation** | Indicators, added as evidence with a relevance | `forecast:manage` |
+| **Release quarantined source records** | Records a source's rules held back | `forecast:source.quarantine` |
+| **Reject quarantined source records** | Records a source's rules held back | `forecast:source.quarantine` |
+| **Accept conflicts as ambiguity** | Conflicts between sources | `forecast:intelligence.resolve` |
+| **Dismiss conflicts** | Conflicts between sources | `forecast:intelligence.resolve` |
 
-Queue verbs need a reason of 8 to 2,000 characters. An action you cannot run shows "(not permitted)".
+Decisions on held records and conflicts need a **Reason**. A preview stays valid for 15 minutes; if the records changed in the meantime, preview again.
 
 ## Export intelligence
 
-1. From the indicators, a page of the threat landscape or the list of decisions, select **Export** or **Export selection**.
-2. Choose the **Format**: **CSV**, **JSON** or **STIX 2.1 bundle**. STIX 2.1 is offered for indicators and intelligence objects only.
-3. Select **Preview export**. The preview shows how many records your clearance includes, the fields, the markings, and how long the file is kept.
-4. Select **Export N records**.
+<figure><picture><source srcset="../.gitbook/assets/forecast-export-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-export.webp" alt="The Export sheet with the file format and Preview export"></picture><figcaption><p>Export</p></figcaption></figure>
 
-One export contains at most 10,000 records. The file stays downloadable for 168 hours (7 days) and only to the person who requested it, at a clearance that still covers it.
+Select **Export** on **Indicators** or on a page of the threat landscape, or **Export selection** after ticking rows.
 
-## Follow a job
+1. **Format.** **CSV**, **JSON** or **STIX 2.1 bundle**. STIX 2.1 is offered for indicators and intelligence records, not for decisions.
+2. **Preview export** shows how many records your clearance includes, the fields, the markings and how long the file is kept.
 
-The job list shows **Job kind** (**Indicator bulk action**, **Queue bulk decision**, **Export**), **Job state** and **Requester**. Without `forecast:jobs.read` the list shows "Showing your jobs".
+After the preview the button reads **Export** and the number of records. Records above your clearance are never included. One export holds up to 10,000 records, and its file can be downloaded for seven days, only by the person who asked for it.
 
-| State | Meaning |
+## Follow your jobs
+
+<figure><picture><source srcset="../.gitbook/assets/forecast-jobs-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-jobs.webp" alt="The Jobs page with the filters and the list of jobs with their state, progress, outcome and requester"></picture><figcaption><p>Jobs</p></figcaption></figure>
+
+Open **Settings**, then **Jobs**.
+
+1. **Job kind**, **Job state** and **Requester** keep some jobs: indicator bulk actions, decisions, exports or enrichment, in one state, yours or other analysts'.
+2. **Tag indicators** is one of the jobs, with its kind below it: here an indicator bulk action. Select a job to open it.
+3. **Progress** shows the records done, as a bar of succeeded, skipped and failed records.
+4. **Outcome.** How many records succeeded, failed or were skipped, or for an export how many records the file holds.
+
+| State | Means |
 | --- | --- |
-| **Queued** | Waiting for the dispatcher |
-| **Running** | Processing items, 50 per claim |
-| **Retrying** | A transient failure is being retried |
-| **Cancelling** | Cancellation requested; the item in progress finishes first |
-| **Succeeded** | Every item succeeded |
-| **Partially succeeded** | Some items failed or were skipped |
-| **Failed** | The job failed |
-| **Cancelled** | Items not yet started were cancelled |
+| **Queued** | Waiting to start. |
+| **Running** | Working through the records. |
+| **Retrying** | A passing failure is being tried again. |
+| **Cancelling** | You asked to stop. The record in progress finishes first. |
+| **Succeeded** | Every record succeeded. |
+| **Partially succeeded** | Some records failed or were skipped. |
+| **Failed** | The job stopped. |
+| **Cancelled** | The records not started yet were left alone. |
 
-Open a job to see per-item outcomes (succeeded, failed, skipped with the detail). From the job page:
+Without `forecast:jobs.read` the list shows only your own jobs.
 
-* **Download file** for an export (needs `forecast:share`).
-* **Download receipt** for the job receipt.
-* **Retry failed items**, available to the requester when something failed.
-* **Cancel job**, available to the requester or a user with `forecast:manage`. Changes already made are not undone.
+## Open a job
 
-## Troubleshooting
+<figure><picture><source srcset="../.gitbook/assets/forecast-job-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-job.webp" alt="A finished export job with Download file, its progress and its file"></picture><figcaption><p>A job</p></figcaption></figure>
 
-| Code | Cause and fix |
+1. **Download file** saves the file of an export.
+2. **Progress.** What the job has done and what is left.
+3. **File** shows the file of an export: its name, how many records it holds, its size and when it expires.
+
+A bulk action job has **Download receipt** instead, which saves the job's record: what was asked, by whom, and the result of every record. It lists its records under **Items**, each with its outcome and, when it did not change, why. **Item outcome** keeps the records of one outcome.
+
+When some records failed, **Retry failed items** runs those that can be retried again, as a new job; only the person who started the job can retry. **Cancel job** stops a job that is still running. Changes already made stay made.
+
+## Who can do what
+
+An administrator grants these in roles. The names are the ones listed under **Identity & Access**, **Permissions**. See [Permissions](../reference/permissions.md).
+
+| To | You need |
 | --- | --- |
-| `BULK_SELECTION_TOO_LARGE` | More than 1,000 records. Narrow the filter. |
-| `BULK_NOTHING_ELIGIBLE` | No selected record can take the action, for example publishing indicators that are not staged. |
-| `JOB_PREVIEW_STALE`, `JOB_PREVIEW_NOT_FOUND` | The preview expired or the records changed. Preview again. |
-| `EXPORT_TOO_LARGE` | More than 10,000 records. Narrow the export. |
-| `JOB_ARTIFACT_EXPIRED` | The 7-day download window ended. Run the export again. |
-| `JOB_ARTIFACT_REQUESTER_ONLY`, `JOB_ARTIFACT_CLEARANCE_INSUFFICIENT` | Only the requester, at a sufficient clearance, can download the file. |
-| `JOB_RETRY_REQUESTER_ONLY`, `JOB_CANCEL_NOT_PERMITTED` | Only the requester can retry; cancel needs the requester or `forecast:manage`. |
+| Open **Jobs** and your own jobs | `forecast:read` |
+| See other analysts' jobs | `forecast:jobs.read` |
+| Run a bulk action | The permission of the action, in the table above |
+| Export and download an export file | `forecast:share` |
+| Cancel someone else's job | `forecast:manage` |
 
-## Related
+## If something goes wrong
 
-* [Curate indicators and objects](../intelligence/catalog.md)
-* [Read the Home view](home.md)
-* [Limits](../reference/limits.md)
+| You see | Why | What to do |
+| --- | --- | --- |
+| **Nothing to run** after the preview | None of the records can take the action, for example publishing indicators that are already published. | Change the selection or the action. |
+| Running says the preview is out of date | The preview is older than 15 minutes, or the records changed. | Select **Preview changes** again. |
+| **Some records did not change** | Some records failed or were skipped. | Read the reason on each row of **Items**, then **Retry failed items**. |
+| **Download file** is unavailable | The file expired after seven days, you did not ask for it, or your clearance no longer covers it. | Point at the button to read why. Run the export again. |
+| The selection is refused as too large | A bulk action takes up to 1,000 records, an export up to 10,000. | Narrow the filters and run it in parts. |
+
+## Next steps
+
+- [Work with indicators](../intelligence/catalog.md)
+- [Operate sources and runs](../collect/operate-sources.md)
+- [Limits](../reference/limits.md)

@@ -1,106 +1,155 @@
 ---
-description: "Read an intelligence profile, add evidence, set a verdict, override a signal, revoke and publish an intelligence version."
+description: "Read an intelligence profile, weigh its signals, add evidence, publish a version, and revoke or reinstate the identity."
 tags: [Forecast, Intelligence profile, Evidence]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-01"
+updatedAt: "2026-12-05"
 ---
 
 # Review an intelligence profile
 
-An intelligence profile is the analyst-governed view of one canonical identity: an actor, campaign, malware, vulnerability, attack pattern, targeted identity or indicator. You reach profiles from Discover, the threat landscape and search.
+An intelligence profile is everything Forecast holds about one identity: an actor, a campaign, a piece of malware, a vulnerability, a technique, a target or an indicator. It shows the current assessment, the evidence behind each field, and every version and decision. You reach a profile from Discover, the threat landscape and the catalog.
 
-## Before you begin
+| You want to | Read |
+| --- | --- |
+| Read what is known and where it comes from | [Read a profile](#read-a-profile) |
+| Understand or correct a score | [Read and override a signal](#read-and-override-a-signal) |
+| Record what a source says | [Add evidence](#add-evidence) |
+| Release the current assessment | [Publish a version](#publish-a-version) |
+| Weigh competing explanations | [Weigh attribution](#weigh-attribution) |
+| Stop the identity from being used | [Revoke or reinstate](#revoke-or-reinstate) |
 
-* A role with `forecast:intelligence.read`. See [Permissions](../reference/permissions.md).
-* A Forecast clearance at or above the identity's marking. See [Assign clearances](../settings/clearances.md).
-* For the actions on this page: `forecast:intelligence.assert`, `forecast:intelligence.resolve`, `forecast:intelligence.revoke`, `forecast:intelligence.publish` or `forecast:share`, as listed in [Permissions for profile actions](#permissions-for-profile-actions).
-* An active audience to publish to. See [Define audiences and handling policy](../produce/audiences.md).
+## Read a profile
 
-## Read the profile
+<figure><picture><source srcset="../.gitbook/assets/forecast-profile-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-profile.webp" alt="An intelligence profile with Add to, Watch, Edit, More actions and Publish, and the sections of the record"></picture><figcaption><p>An intelligence profile</p></figcaption></figure>
 
-The header shows the identity, its lifecycle and version, and the trust strip with markings, source reliability and confidence. The metrics show **Sources**, **Assertions**, **Active evidence** and **Open conflicts**.
+1. **Add to** puts the identity in an investigation, a report or a requirement, or opens a new investigation from it.
+2. **Watch** tells you when others change it. See [Watch intelligence for changes](watches.md).
+3. **Edit** changes the name, the aliases, the summary, the confidence and the marking. **Record edit** keeps the change with your rationale. The value of an indicator cannot be edited.
+4. **More actions** holds the actions in the table below.
+5. **Publish** releases the current version. See [Publish a version](#publish-a-version).
+6. **Field decisions** and the other entries of the side list jump to each section of the record.
+
+Under the name, **Marking** is the strictest marking on the identity, with its **Confidence** and source **Reliability** beside it.
 
 | Section | What it holds |
 | --- | --- |
-| **Intelligence record** | The current resolved view |
-| **Signals** | Source reliability, assertion confidence, technical verdict, organizational relevance and operational priority, each with its factors |
-| **Sightings** | Where and when it was seen |
-| **Relationships** | Typed, directed edges to other identities, with their valid period and claims |
-| **Field decisions** | The evidence and method behind every resolved field |
-| **Evidence** | Immutable source records and the assertions derived from them. **Download exact source payload** fetches the original bytes (needs `forecast:provenance.read`) |
-| **Conflicts** | Contradictions that need an explicit decision |
-| **Versions** | Every immutable version, what it changed, and a comparison of any two |
-| **Activity** | Versions, evidence, decisions, sightings and publications, newest first |
-| **Identity** | The identifiers that resolve here, and every merge, split and revert |
+| The assessment | What is known: type, status, verdict, summary, aliases and every resolved field. Its title follows the type, such as **Actor assessment** or **Observable assessment**. |
+| **Where it was used** | The packages and deliveries that carried it, and what their recipients did. |
+| **Signals** | Source reliability, confidence, verdict, relevance and priority. See [Read and override a signal](#read-and-override-a-signal). |
+| **Sightings** | Where and when it was seen. **Record sighting** adds one. |
+| **Relationships** | Links to other identities, with their direction and valid period. **Add relationship** adds one. |
+| **Field decisions** | How each field was decided, and the evidence behind it. |
+| **Evidence** | Every source record and the claims taken from it. **Download exact source payload** saves the original record. |
+| **Conflicts** | Claims that contradict each other and wait for a decision. See [Resolve identities and conflicts](identity-and-conflicts.md). |
+| **Versions** | Every version, what it changed, and **Compare** for any two. |
+| **Activity** | Every recorded change and decision, newest first. |
+| **Identity** | The identifiers that lead here, and every merge and split. |
 
-## Assess and compare attribution
+| In More actions | What it does |
+| --- | --- |
+| **Add evidence** | Records a claim with its source. See [Add evidence](#add-evidence). |
+| **Set verdict** | Records your verdict on an indicator for a period. **Record verdict** keeps it. |
+| **Propose a detection**, **Hand to a hunt** | Opens the package builder with this version, for an indicator. See [Build and seal a package](../produce/packages.md). |
+| **Export as STIX** | Downloads the identity as a STIX 2.1 bundle. |
+| **Who may see it** | Opens the access of the record in the catalog. |
+| **Merge**, **Split** | Joins two identities that are the same, or separates one that holds two. See [Resolve identities and conflicts](identity-and-conflicts.md). |
+| **Revoke**, **Reinstate** | See [Revoke or reinstate](#revoke-or-reinstate). |
 
-On a threat-knowledge profile, open **Attribution judgments** and select **Create attribution judgment**. Enter the hypothesis, at least one distinct alternative, confidence, confidence rationale and minimum marking. Select at least one supporting assertion. Select **Challenges** for evidence that weakens the hypothesis. The recorded marking covers the subject and all cited evidence.
+A banner at the top shows any handling rules on the identity, such as whether outside lookups and blocking are allowed.
 
-Select **Record judgment**. Each judgment retains its author, profile version, date and citations. Choose another entry under **Compare attribution** to inspect competing explanations and their evidence side by side. Reading requires intelligence and provenance access. Creating requires assertion permission. The list rechecks which citations you can see.
+## Read and override a signal
 
-From an indicator's provenance sheet, **Suggested attribution** shows visible graph candidates with their reason and confidence. **Inspect graph evidence** identifies the relationships and intermediate record behind the suggestion. **Review relationship proposal** opens a draft between the canonical records. Check the direction, confidence and validity period, enter an independent source reference, and select **Record relationship** to make an analyst claim.
+<figure><picture><source srcset="../.gitbook/assets/forecast-profile-signal-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-profile-signal.webp" alt="A signal opened, with the factors behind its value, its measurement, More actions and Override"></picture><figcaption><p>A signal and its factors</p></figcaption></figure>
 
-## Add a claim
+In **Signals**, select a row.
 
-* **Add evidence** records a source-backed assertion with optional **Valid from** and **Valid until**. Select **Record evidence**.
-* **Set verdict** records a technical verdict with **Valid from** and **Expires**. Select **Record verdict**.
-* In **Sightings**, **Record sighting** records first seen and last seen.
-* In **Relationships**, **Add relationship** searches identities and records a typed edge. Select **Record relationship**.
+1. **Factors** lists what made the value: each factor, why, what was measured and how many points it gave.
+2. **Measurement** shows the version of the measurement and its newest input, and **Limits of this measurement** what it could not take into account.
+3. **More actions** holds **History**, every measurement and override, and **Clear override** when one is set.
+4. **Override** sets the value yourself, with an optional score from 0 to 100, an optional expiry and your reason. **Record override** keeps it. The measured value stays on record next to yours.
 
-These need `forecast:intelligence.assert` and an active identity.
+An override ends after 90 days unless you set an earlier expiry, or an administrator changed the period in the **Scoring** policy. See [Change Forecast policy](../settings/policy.md).
 
-## Edit or override
+## Add evidence
 
-* **Edit** changes the resolved fields. Select **Record edit**. An observable's value cannot be edited.
-* In **Signals**, select the override control on a signal, enter the **Value**, an optional **Score** (0 to 100), an optional **Expires** and a **Reason**, then **Record override**. **Clear override** ends it. The measured value stays on record, and the history keeps every override.
+<figure><picture><source srcset="../.gitbook/assets/forecast-profile-evidence-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-profile-evidence.webp" alt="The Add evidence sheet with the field, the value, the valid period, the source reference and the rationale"></picture><figcaption><p>Add evidence</p></figcaption></figure>
 
-Overrides expire after the `forecast.scoring` `override_expiry_days` (90 days) unless you set an earlier expiry.
+Select **More actions**, then **Add evidence**.
+
+1. **Field.** What the claim is about, such as the description, the aliases or the name, or **Another field**.
+2. **Value.** What the source states. Fields that hold a list, such as aliases, take one value per line.
+3. **Valid from (optional)** and **Valid until (optional).** The period the claim holds for.
+4. **Source reference.** Where it comes from: a report title, an address, a case number or the digest of a file.
+5. **Rationale.** Why you record it.
+
+Choose the confidence and the marking, then select **Record evidence**. A claim that contradicts other evidence for the same period opens a conflict instead of changing the profile.
+
+## Publish a version
+
+<figure><picture><source srcset="../.gitbook/assets/forecast-profile-publish-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-profile-publish.webp" alt="The Publish intelligence version sheet with the purpose, the audience, the publication context, the delivery and its priority, and Evaluate release"></picture><figcaption><p>Publish intelligence version</p></figcaption></figure>
+
+Select **Publish**. The current version and the exact evidence behind it are sealed into a package.
+
+1. **Purpose.** Why you release it. The audience must allow the purpose.
+2. **Audience.** Who receives it. See [Define audiences and handling policy](../produce/audiences.md).
+3. **Publication context.** What the recipients need to know about this release.
+4. **Workspace** publishes it inside this realm. **Configured destination** delivers it through a destination of the audience. See [Set up a delivery destination](../produce/destinations.md).
+5. **Delivery priority.** **Low**, **Normal**, **High** or **Critical**.
+6. **Evaluate release** checks the release against the policy. The button then becomes **Request approval** when an independent approval is needed, or publishes when nothing blocks it. **Release blocked** lists what stops it.
+
+**Publish** cannot be selected while the identity has open conflicts, no source-backed evidence, or a marking Forecast does not recognize. Its tooltip says which.
+
+## Weigh attribution
+
+On an actor, a campaign or another threat profile, **Attribution judgments** keeps who is believed to be behind it, and why. Select **Create attribution judgment**, write the hypothesis and at least one alternative, give a confidence and its reasoning, and pick the claims that support or challenge it. **Record judgment** keeps it with its author, version and citations. **Compare attribution** puts two judgments side by side.
 
 ## Revoke or reinstate
 
-**Revoke** withdraws the identity from matching and sharing; **Reinstate** returns it. Before you revoke, the dialog lists **Published packages carry this identity**. Revoking does not withdraw those packages: withdraw each one from Sharing to correct what recipients received. See [Track deliveries and withdraw packages](../produce/deliveries.md).
+Under **More actions**, **Revoke** stops the identity from being used for matching and sharing. The dialog shows what it touches: **Active publication packages**, **Deliveries of those packages**, **Indicators revoked with it**, **Objects revoked with it**, **Requirement evidence citing it** and **Analysts watching it**. Write the **Reason** and confirm. Its evidence and versions stay on record.
 
-## Publish an intelligence version
+{% hint style="info" %}
+Revoking does not withdraw packages already published. Withdraw each one to correct what recipients received. See [Track deliveries and withdraw packages](../produce/deliveries.md).
+{% endhint %}
 
-1. Select **Publish**. The dialog shows the pinned **Version**, the **Evidence** count and open **Conflicts**.
-2. Choose a **Purpose** and an **Audience**, and describe the **Publication context**.
-3. Choose the delivery: **Workspace** (seal and publish inside this realm) or **Governed destination** (deliver through a bound pull, push, export or product lane). Pick the destination and the **Delivery priority** (**Low**, **Normal**, **High**, **Critical**).
-4. Confirm when the policy check says "The current version and release scope satisfy the published policy."
+**Reinstate** makes it usable again, with the indicators and objects revoked with it.
 
-The policy check refuses the release with a reason, for example "This intelligence exceeds the audience TLP ceiling." or "This audience has no active governed delivery destination." When the `forecast.dissemination` policy requires approval (the default), the release waits for an approval under **Needs you** on Home.
+## Enrich and hand off an indicator
 
-## Export and watch
+On an indicator profile, **Enrich observables** previews which values would be sent to which provider. **Confirm enrichment job** starts the lookups and opens the job. Each answer becomes a source record and a proposed claim. **Analyst enrichment history** lists earlier answers. See [Configure enrichment providers](../collect/enrichment-providers.md).
 
-* **Export STIX** downloads the identity as a STIX 2.1 bundle (needs `forecast:share`).
-* **Watch** starts a watch on the identity. See [Watch intelligence for changes](watches.md).
+On a vulnerability profile, **Remediation proposals** records the action you ask for, the affected scope, the proposed owner, the deadline and the evidence. A second analyst can review it.
 
-## Enrichment and operational handoffs
+## Who can do what
 
-On a technical profile, select **Enrich observables**, choose a provider and preview the exact values and destination. Forecast's local classifier works within the deployment. A configured provider must still permit the lookup when the job runs. Select **Confirm enrichment job** to open the job monitor. Each successful item links to a source record and a proposed assertion. The **Analyst enrichment history** section includes earlier provider observations linked through the evidence ledger. In the Queue, an explicit selection of up to 25 canonical observables uses the same preview and job.
+An administrator grants these in roles. The names are the ones listed under **Identity & Access**, **Permissions**. See [Permissions](../reference/permissions.md).
 
-**Prepare detection proposal** and **Prepare hunt handoff** open the package builder with the reviewed entity version pinned. Choose the audience, destination and format, validate the candidate, then follow the package review and release workflow. The destination records its own acceptance.
-
-On a vulnerability profile, **Signals** shows operational-priority factors and the reason for any analyst override. **Remediation proposals** records the requested action, reported affected scope, proposed owner, deadline, evidence and any cited governance exception. A second analyst can record an internal review. Pitfall currently exposes findings with a free-text asset field. Its asset registry, control coverage and receipt-bearing remediation intake need product-owned contracts before Forecast can display those outcomes.
-
-## Permissions for profile actions
-
-| Action | Permission |
+| To | You need |
 | --- | --- |
-| Read the profile, watch | `forecast:intelligence.read` |
-| Download source payloads, split | `forecast:provenance.read` (plus `forecast:intelligence.resolve` to split) |
-| Add evidence, set verdict, record sighting or relationship | `forecast:intelligence.assert` |
-| Edit, override a signal, merge, split, revert | `forecast:intelligence.resolve` |
+| Read the profile and watch it | `forecast:intelligence.read` |
+| Read the evidence and download source records | `forecast:provenance.read` |
+| Add evidence, set a verdict, record a sighting, a relationship or a judgment | `forecast:intelligence.assert` |
+| Edit, override a signal, merge, split | `forecast:intelligence.resolve` |
 | Revoke | `forecast:intelligence.revoke` |
-| Reinstate, publish a version, decide a publication approval | `forecast:intelligence.publish` |
-| Preview or start canonical enrichment | `forecast:manage`, `forecast:intelligence.read` and `forecast:read` |
-| Read analyst enrichment history | `forecast:provenance.read`, `forecast:intelligence.read` and `forecast:read` |
-| Create operational drafts from the profile | `forecast:package.create`, `forecast:package.edit` and `forecast:intelligence.read` |
-| Propose or independently review remediation | `forecast:intelligence.assert` or `forecast:intelligence.review`, with current intelligence and provenance access |
-| Export STIX, preview publication policy | `forecast:share` |
+| Reinstate, publish a version | `forecast:intelligence.publish` |
+| Evaluate a release and export STIX | `forecast:share` |
+| Hand an indicator to a detection or a hunt | `forecast:package.create` and `forecast:package.edit` |
+| Enrich observables | `forecast:manage` |
 
-## Related
+You also need a clearance at or above the marking of the identity. See [Assign clearances](../settings/clearances.md).
 
-* [Resolve identities and conflicts](identity-and-conflicts.md)
-* [Intelligence, markings and clearances](../concepts/intelligence-model.md)
-* [Build and seal a package](../produce/packages.md)
+## If something goes wrong
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| **You followed a link to a merged identity** | The identity was merged into another one. | Read the surviving profile you were taken to. |
+| **Publish** cannot be selected | The identity has open conflicts, no source-backed evidence, or an unknown marking. | Decide the conflicts, add evidence, or correct the marking. |
+| **Release blocked** | The marking is above what the audience may receive, or the audience has no destination. | Choose another audience, or set up a destination. |
+| **Awaiting independent approval** | You asked for the approval; another analyst must give it. | Wait for the approval, or ask a colleague. |
+| **Handling markings could not be loaded** | Forecast could not read the handling rules this time. | Reload the page before you share or block anything. |
+| Your edit is refused because the profile changed | Someone recorded a new version after you opened it. | Reload the profile and make your change again. |
+
+## Next steps
+
+- [Resolve identities and conflicts](identity-and-conflicts.md)
+- [Intelligence, markings and clearances](../concepts/intelligence-model.md)
+- [Build and seal a package](../produce/packages.md)

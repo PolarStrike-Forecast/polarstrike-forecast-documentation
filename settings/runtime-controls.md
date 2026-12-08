@@ -1,52 +1,80 @@
 ---
-description: "Stop Forecast automated work with the emergency stop, recover the runtime, export signed settings evidence and read the settings audit."
+description: "See which version of each Forecast policy section is in force, stop Forecast's automated work in an emergency, recover it, export signed evidence of the settings, and read the settings audit."
 tags: [Forecast, Settings, Emergency stop, Audit]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Use the runtime controls
 
-The runtime controls stop and recover Forecast's automated work, export signed evidence of the settings in force, and show the settings audit. Open **Administration** > **Settings** and select **Runtime controls** or **Audit**.
+The runtime controls show which version of each policy section Forecast runs, stop its automated and outside work at once when something goes wrong, and bring it back. **Audit** keeps every settings decision.
 
-## Before you begin
+| You want to | Read |
+| --- | --- |
+| See what is in force, and stop or recover | [Read the runtime controls](#read-the-runtime-controls) |
+| Stop Forecast's automated work now | [Stop Forecast automation](#stop-forecast-automation) |
+| Prove which settings were in force | [Export signed settings evidence](#export-signed-settings-evidence) |
+| Read who changed settings | [Read the settings audit](#read-the-settings-audit) |
 
-* `forecast:settings.emergency` to stop or recover the runtime. Both need recent proof of identity. See [Permissions](../reference/permissions.md).
-* `forecast:settings.export` to export signed evidence (granted to `auditor` too).
-* `forecast:read` to read the sections in force and the audit.
+Open **Settings** in the Forecast navigation, then **Settings**, then **Runtime controls**.
 
-## Read the sections in force
+## Read the runtime controls
 
-**Sections in force** lists each settings domain and the version Forecast runs. A section with no published version runs on its defaults. See [Change Forecast policy](policy.md).
+<figure><picture><source srcset="../.gitbook/assets/forecast-runtime-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-runtime.webp" alt="Runtime controls with the running state, Export signed evidence, Emergency stop and the sections in force with their version"></picture><figcaption><p>Runtime controls</p></figcaption></figure>
+
+1. **Running**, or **Emergency stop active** when the stop is on.
+2. **Export signed evidence** saves a signed record of the settings in force. See [Export signed settings evidence](#export-signed-settings-evidence).
+3. **Emergency stop** stops automated and outside work. See [Stop Forecast automation](#stop-forecast-automation).
+4. **In force** shows the version each section runs, or **Defaults** when none was published. **Published** says when.
+5. **Open version** names a version that waits for a decision. Select a section to open it. See [Change Forecast policy](policy.md).
 
 ## Stop Forecast automation
 
-1. Select **Emergency stop**.
-2. Read the effect: new automated collection, rule execution, scheduled release, dissemination, MISP delivery, Node push-back and settings rollouts stop. Analysis and evidence stay available.
-3. Re-authenticate if asked, enter a decision reason, and select **Activate emergency stop**.
+Select **Emergency stop**. The stop halts at once:
 
-The page shows **Emergency stop is active**, by whom and when.
+- new automated collection from sources;
+- automation rules;
+- scheduled releases and deliveries, including to MISP;
+- pushing indicators to Nodes;
+- settings rollouts.
+
+Analysis and evidence stay available. Give the **Emergency reason**, confirm who you are, type the confirmation phrase the dialog shows, and select **Activate emergency stop**. The page then shows **Emergency stop is active**, with the reason, who stopped it and when.
 
 {% hint style="warning" %}
-While the stop is active, sources do not collect, scheduled releases do not run, and settings rollouts halt. Recover as soon as the cause is contained.
+While the stop is on, sources do not collect and nothing is released. Recover as soon as the cause is contained.
 {% endhint %}
 
-## Recover the runtime
-
-1. Select **Recover runtime**.
-2. Re-authenticate if asked, enter a reason, and select **Recover runtime**.
-
-Recovery restores the runtime projection from the active `forecast.intelligence` and `forecast.integrations` versions, then resumes automated and external work.
+To recover, select **Recover runtime**, give the **Recovery reason**, confirm who you are and type the phrase, then select **Recover runtime**. Forecast restores what its running components use from the active **Intelligence** and **Integrations** versions, then resumes.
 
 ## Export signed settings evidence
 
-Select **Export signed evidence**. The export contains every section in force with the version that supplies it. Secret references are redacted, and the file is signed and verified before download.
+Select **Export signed evidence**, give the reason, and confirm. The file holds every section in force with the version that supplies it. References to stored secrets are left out, and the file is signed and checked before it downloads.
 
-## Read the audit
+## Read the settings audit
 
-The **Audit** tab is append-only and read-only. It lists the 200 most recent settings decisions and emergency commands, newest first. With no decisions yet it shows **No settings decisions yet**.
+Select **Audit**. **Settings audit** lists the 200 most recent settings decisions and emergency commands, newest first: each **Decision**, its **Section**, who made it (**By**), the **Reason** and when it was **Recorded**. Filter by any of them, or search. Nothing on it can be changed or removed.
 
-## Related
+## Who can do what
 
-* [Change Forecast policy](policy.md)
-* [Manage retention and legal holds](retention.md)
+An administrator grants these in roles. The names are the ones listed under **Identity & Access**, **Permissions**. See [Permissions](../reference/permissions.md).
+
+| To | You need |
+| --- | --- |
+| Read the sections in force and the audit | `forecast:read` |
+| Stop and recover the runtime | `forecast:settings.emergency`, and a recent sign-in proof |
+| Export signed evidence | `forecast:settings.export` |
+
+## If something goes wrong
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| **Emergency stop** cannot be selected | Your role cannot use the emergency controls, or another settings command is running. | Ask for `forecast:settings.emergency`, or wait for the command to finish. |
+| The stop or the recovery is refused | Your proof of identity is missing or too old, or the phrase does not match. | Sign in again when asked, and type the phrase exactly. |
+| **Export signed evidence** cannot be selected | Your role cannot export settings. | Ask for `forecast:settings.export`. |
+| **No settings decisions yet** | No section was drafted, reviewed or published, and the stop was never used. | Nothing to do. |
+
+## Next steps
+
+- [Change Forecast policy](policy.md)
+- [Manage retention and legal holds](retention.md)
+- [Troubleshoot Forecast](../troubleshooting.md)

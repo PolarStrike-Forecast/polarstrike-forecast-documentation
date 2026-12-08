@@ -1,43 +1,54 @@
 ---
-description: "Define your sectors, technology, threat concerns, geographies and crown-jewel assets so Forecast ranks intelligence by relevance."
-tags: [Forecast, Relevance, Settings]
+description: "Tell Forecast who you are, what you run and what you fear, so that relevant intelligence ranks higher."
+tags: [Forecast, Settings, Relevance]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Set the organizational context
 
-The relevance profile describes your organization. Forecast uses it to rank intelligence, collection work and analyst attention, and to measure the organizational relevance signal on every intelligence profile. Open **Administration** > **Settings** and select **Organizational context**.
+The organizational context is what Forecast knows about you: your sectors, the technology you run, the threats you worry about, where you operate and what matters most. Forecast uses it to rank intelligence that concerns you above intelligence that does not.
 
-## Before you begin
+## Describe your organization
 
-* A role with `forecast:manage` to edit the profile. `forecast:read` shows it. See [Permissions](../reference/permissions.md).
-* The sector and region vocabularies come from the `forecast.taxonomies` policy. See [Change Forecast policy](policy.md).
+<figure><picture><source srcset="../.gitbook/assets/forecast-org-context-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-org-context.webp" alt="Organizational context with your sectors, threat concerns, crown-jewel assets, technology stack and geographies, and Save context"></picture><figcaption><p>Organizational context</p></figcaption></figure>
 
-## Edit the relevance profile
+Open **Settings** in the Forecast navigation, then **Settings**, then **Organizational context**. Type a value in a field and press Enter to add it; select a value to remove it.
 
-1. Select edit on **Relevance profile** to open **Edit relevance profile**.
-2. Add values to each dimension:
+1. **Sectors.** The industries you belong to.
+2. **Threat concerns.** The threats you care most about, such as ransomware or credential phishing.
+3. **Crown-jewel assets.** The systems whose compromise would hurt most.
+4. **Technology stack.** The kinds of products and platforms you run.
+5. **Geographies.** Where you operate.
+6. **Save context** keeps your changes. **Discard changes** drops them.
 
-   | Dimension | Example values |
-   | --- | --- |
-   | **Sectors** | `manufacturing`, `energy` (from the default taxonomy: energy, finance, government, healthcare, manufacturing, technology, telecommunications, transportation) |
-   | **Technology stack** | The products and platforms you run |
-   | **Threat concerns** | For example ransomware or supplier access |
-   | **Geographies** | Regions from the taxonomy: africa, asia_pacific, europe, latin_america, middle_east, north_america |
-   | **Crown-jewel assets** | The systems whose compromise matters most |
+Each field holds up to 100 values of up to 256 characters.
 
-3. Select **Save profile**.
+## Where the context counts
 
-Until at least one dimension is defined, the profile shows **Relevance scoring is not configured**.
+- The **Organizational relevance** signal of each intelligence profile. See [Review an intelligence profile](../intelligence/intelligence-profile.md#read-and-override-a-signal).
+- The priority of indicators, where relevance weighs most unless the **Scoring** policy says otherwise. See [Change Forecast policy](policy.md).
+- The order of the work that needs you on Home. See [Read the Home view](../overview/home.md).
 
-## Where relevance appears
+## Who can do what
 
-* The **Organizational relevance** signal on intelligence profiles. See [Review an intelligence profile](../intelligence/intelligence-profile.md).
-* The relevance weight (35%) in operational priority, from `forecast.scoring`.
-* Requirement matching. See [Define an intelligence requirement](../collect/requirements.md).
+An administrator grants these in roles. The names are the ones listed under **Identity & Access**, **Permissions**. See [Permissions](../reference/permissions.md).
 
-## Related
+| To | You need |
+| --- | --- |
+| Read the context | `forecast:read` |
+| Change it | `forecast:manage` |
 
-* [Intelligence, markings and clearances](../concepts/intelligence-model.md)
-* [Define an intelligence requirement](../collect/requirements.md)
+## If something goes wrong
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| The fields cannot be changed | Your role cannot manage Forecast. | Ask for `forecast:manage`. |
+| **Organizational context changed while you were editing** | Someone saved it after you started. | Discard your draft to load the latest values, then make your change again. |
+| A value is refused | It is longer than 256 characters, or the field already holds 100 values. | Shorten it, or remove values you no longer need. |
+
+## Next steps
+
+- [Change Forecast policy](policy.md)
+- [Define an intelligence requirement](../collect/requirements.md)
+- [Intelligence, markings and clearances](../concepts/intelligence-model.md)

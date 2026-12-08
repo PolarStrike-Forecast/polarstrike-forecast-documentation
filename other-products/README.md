@@ -2,40 +2,55 @@
 description: "Every way Forecast exchanges intelligence with Atlas, Frontier, Polaris and other Forecast deployments, and what each needs."
 tags: [Forecast, Cross-product, Atlas, Federation]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-28"
+updatedAt: "2026-12-05"
 ---
 
 # Working with other products
 
-Forecast is the threat intelligence store of the platform. Products composed in the same Control Plane reach it through in-process bridges and the product exchange registry; they never import each other. A peer Forecast deployment reaches it over TAXII 2.1. This page lists every cross-product feature that exists today.
+Forecast is the threat intelligence store of the platform. Products on the same Control Plane use it directly: Atlas turns its indicators into detection and sends back what it saw, Frontier adds indicators to it, and Polaris reads it. Another Forecast deployment collects from it over TAXII 2.1.
 
-<figure><picture><source srcset="../.gitbook/assets/forecast-cross-product-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-cross-product.svg" alt="Forecast in the center exchanging rules, lookups and packages with Atlas, receiving verdicts, sightings and requests from Atlas, serving TAXII collections to a peer Forecast, receiving promoted indicators from Frontier, and supplying the indicator store Polaris reads."></picture><figcaption><p>What flows between Forecast and the other products.</p></figcaption></figure>
+| You want to | Read |
+| --- | --- |
+| Turn indicators into detection, and read what Atlas sends back | [Use Forecast intelligence in Atlas](atlas.md) |
+| Share with, or collect from, another Forecast deployment | [Federate with another Forecast deployment](federation.md) |
+| Receive indicators from Frontier, or feed Polaris | [Receive indicators from Frontier and Polaris](frontier-and-polaris.md) |
+| See the features that span every product | [Cross-product features](/docs/platform/cross-product-features.md) |
 
-## Feature map
+## What goes where
 
-| Feature | Direction | Where in the Console | Needs |
+| What | Between | Where you work | Read |
 | --- | --- | --- | --- |
-| Detection Rules from indicators (**Watch in SIEM**) | Forecast to Atlas | Forecast indicator catalog; Atlas Detection Rules | Atlas composed and licensed; `forecast:manage` |
-| Rule revision when indicators change | Forecast to Atlas | Forecast **Sharing** > **Product handoffs** | An accepted detection handoff |
-| `forecast_indicators` lookup on Atlas telemetry | Forecast to Atlas | Atlas search results (fields `intel_*`) | Forecast data reads licensed; published indicators |
-| Packages to **Received Intelligence**, hunts and detection review | Forecast to Atlas | Forecast **Sharing**; Atlas **Received Intelligence**, Hunts, Detection Rules | A **PolarStrike product** destination |
-| Alert matches and **Promote to indicators** | Both ways | Atlas alert page, **Threat intelligence** section and action bar | `forecast:read`; `forecast:manage` to promote |
-| Verdicts and sightings | Atlas to Forecast | Atlas alerts and cases; Forecast handoff lanes and indicator sightings | A Forecast-authored Atlas rule |
-| Intelligence requests | Atlas to Forecast | Atlas alerts, cases and Discover records; Forecast **Sharing** > **Product requests** | `discover:read` in Atlas; a Forecast clearance |
-| Federation over TAXII 2.1 | Forecast to Forecast | Source template **Federated PolarStrike Forecast** | An API key with the `taxii:read` scope on the peer |
-| Promote an AI security event | Frontier to Forecast | Frontier **Inspection** > **AI Indicators of Compromise** | `forecast:manage` |
-| Forecast-managed indicator store | Forecast to Polaris | Polaris **Threat intelligence** settings and intel view | Polaris mode **Auto** or **Forecast-managed** |
+| Detection Rules from published indicators, with **Watch in SIEM** | Forecast to Atlas | **Indicators** in Forecast, **Detection Rules** in Atlas | [Create a Detection Rule from indicators](atlas.md#create-a-detection-rule-from-indicators) |
+| Rule updates when the indicators change | Forecast to Atlas | **Sharing**, **Product handoffs** | [Follow the rule in Atlas](atlas.md#follow-the-rule-in-atlas) |
+| What Forecast knows about the values in Atlas events | Forecast to Atlas | Atlas search results | [Enrich Atlas telemetry](atlas.md#enrich-atlas-telemetry) |
+| Packages for review, hunts and detection | Forecast to Atlas | **Sharing** in Forecast, received intelligence in Atlas | [Deliver packages to Atlas](atlas.md#deliver-packages-to-atlas) |
+| Matches on an alert, and values promoted from it | Both ways | The Atlas alert page | [Forecast on an Atlas alert](atlas.md#forecast-on-an-atlas-alert) |
+| Questions about a value | Atlas to Forecast | **Sharing**, **Product requests** | [Answer questions from Atlas](atlas.md#answer-questions-from-atlas) |
+| Published indicators over TAXII 2.1 | Forecast to Forecast | **Sharing**, **Trusted circles**, and the **Federated PolarStrike Forecast** template | [Federate with another Forecast deployment](federation.md) |
+| File hashes from AI security events | Frontier to Forecast | **Inspection** in Frontier, **Indicators** in Forecast | [Promote a Frontier event into Forecast](frontier-and-polaris.md#promote-a-frontier-event-into-forecast) |
+| The indicator store Polaris checks investigations against | Forecast to Polaris | Polaris settings, **Indicator store** | [Let Polaris read the Forecast indicator store](frontier-and-polaris.md#let-polaris-read-the-forecast-indicator-store) |
 
-## Pages
+## Who can do what
 
-* [Use Forecast intelligence in Atlas](atlas.md): detection handoffs, the lookup, packages, verdicts, sightings and intelligence requests.
-* [Federate with another Forecast deployment](federation.md): publish TAXII 2.1 collections and subscribe from a peer.
-* [Receive indicators from Frontier and Polaris](frontier-and-polaris.md): Frontier promotion and the Polaris intelligence mode.
+An administrator grants these in roles. The names are the ones listed under **Identity & Access**, **Permissions**. See [Permissions](../reference/permissions.md).
 
-For the platform-wide view of features that span products, see [cross-product features](/docs/platform/cross-product-features.md).
+| To | You need |
+| --- | --- |
+| Send a Detection Rule to Atlas, or promote from Frontier | `forecast:manage` |
+| Manage trusted circles, deliver packages and answer questions from Atlas | `forecast:share` |
+
+Every exchange also respects markings: nobody receives intelligence above their clearance or their audience's limit. See [Intelligence, markings and clearances](../concepts/intelligence-model.md).
+
+## If something goes wrong
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| **Watch in SIEM** is not offered on **Indicators** | None of the ticked indicators is published, or Atlas is not part of this deployment. | Publish the indicators first, or ask an administrator about Atlas. |
+| A product shows nothing from Forecast | Its indicators are still **Staged**, or above the reader's clearance. | Publish them, and check the clearance. |
+| A peer receives nothing | Its key is not in a trusted circle, or nothing published fits the circle's ceiling. | See [Federate with another Forecast deployment](federation.md). |
 
 ## Next steps
 
-* [Use Forecast intelligence in Atlas](atlas.md)
-* [Federate with another Forecast deployment](federation.md)
-* [Receive indicators from Frontier and Polaris](frontier-and-polaris.md)
+- [Use Forecast intelligence in Atlas](atlas.md)
+- [Federate with another Forecast deployment](federation.md)
+- [Receive indicators from Frontier and Polaris](frontier-and-polaris.md)

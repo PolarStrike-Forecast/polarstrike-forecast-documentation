@@ -1,84 +1,114 @@
 ---
-description: "Create an investigation, define its scope, test hypotheses against evidence, get findings independently reviewed and conclude."
+description: "Open an investigation, set its direction, test hypotheses against evidence, have findings reviewed by someone else and conclude it."
 tags: [Forecast, Investigations, Analysis]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-01"
+updatedAt: "2026-12-05"
 ---
 
 # Run an investigation
 
-An investigation directs analytical work from a bounded question to evidence-backed findings. It holds a versioned direction, collaborators, notebook sections, hypotheses, immutable evidence, findings, tasks, comments, a timeline, graph snapshots and an append-only decision ledger. Open **Analysis** > **Investigations**.
+An investigation takes one question from its direction to findings backed by evidence. It holds the question, the people working on it, their notes, hypotheses, evidence, findings, tasks and comments, and a record of every decision. Use it when a question needs more than a search: several analysts, several sources and a reviewed answer.
 
-## Before you begin
-
-* A role with `forecast:read` to read and `forecast:manage` to create and change investigations. See [Permissions](../reference/permissions.md).
-* `forecast:review` to review attachments; `forecast:share` to export a snapshot.
-* A Forecast clearance at or above the investigation marking. See [Assign clearances](../settings/clearances.md).
-* A second analyst to review your findings. Authors cannot accept their own findings.
-* Optional: an active requirement to answer. See [Define an intelligence requirement](../collect/requirements.md).
-
-## Lifecycle
-
-| State | Meaning |
+| You want to | Read |
 | --- | --- |
-| **Draft** | Being defined |
-| **Active** | Analysis in progress |
-| **Paused** | Work on hold |
-| **Concluded** | Accepted findings recorded. Can be reopened |
-| **Archived** | Closed after conclusion |
+| See the investigations and their progress | [Read the investigations](#read-the-investigations) |
+| Start a new one | [Create an investigation](#create-an-investigation) |
+| Work the analysis | [Work the analysis](#work-the-analysis) |
+| Have findings reviewed and conclude | [Review findings and conclude](#review-findings-and-conclude) |
 
-The **Lifecycle readiness** panel lists the server-enforced controls for the next transition. Activation needs an owner and a non-empty scope section. Conclusion also needs at least one independently accepted finding, no unresolved findings, and no open hypotheses, tasks or review comments.
+Open **Analysis**, then **Investigations**.
 
-## Create and activate
+## Read the investigations
 
-1. Select **New investigation**.
-2. Enter the **Title**, **Analytic objective**, **Working summary**, **Handling** (marking), **Priority** (**Critical**, **High**, **Medium**, **Low**), **Due time**, an optional **Primary requirement** and the **Lead analyst**.
-3. In **Analyst notebook**, add a section of kind `scope` and describe what the investigation covers. Other section kinds are `timeline`, `analysis`, `assessment`, `gaps`, `next_steps` and `custom`.
-4. Select **Activate**.
+<figure><picture><source srcset="../.gitbook/assets/forecast-investigations-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-investigations.webp" alt="The Investigations page with the filters, New investigation and each investigation with its priority, lead, state, evidence, findings and open tasks"></picture><figcaption><p>Investigations</p></figcaption></figure>
 
-A requirement can also create an investigation: in the requirement workspace select **Create investigation**. The lineage to the requirement is kept.
+1. **Whose**, **State** and **Priority** keep some investigations: yours, those with **Findings for review**, those in one state or of one priority. **Search investigations** finds one by its title.
+2. **New investigation** starts one. See [Create an investigation](#create-an-investigation).
+3. **Investigation** shows each one's marking, its title and objective, and the requirement it answers. **Directed** marks an investigation that serves a requirement. Select one to open its workspace.
+
+In each row, **Findings** counts the accepted findings and how many wait for review, and **Open tasks** counts the analysis tasks still open and the blocked ones.
+
+| State | Means |
+| --- | --- |
+| **Draft** | Being defined. |
+| **Active** | Analysis in progress. |
+| **Paused** | Work on hold. |
+| **Concluded** | Its accepted findings are recorded. It can be reopened. |
+| **Archived** | Closed after it was concluded. |
+
+## Create an investigation
+
+<figure><picture><source srcset="../.gitbook/assets/forecast-investigation-new-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-investigation-new.webp" alt="The New investigation sheet with the title, the analytic objective, the working summary, the handling, the priority, the due time and the primary requirement"></picture><figcaption><p>New investigation</p></figcaption></figure>
+
+Select **New investigation**.
+
+1. **Title.** The question in a few words.
+2. **Analytic objective.** What the investigation must find out, and where it stops.
+3. **Working summary.** Optional. What is known so far.
+4. **Handling** is its marking: only people cleared for it see the investigation. Beside it, **Priority** is **Critical**, **High**, **Medium** or **Low**, and **Due time** says when the answer is needed.
+5. **Primary requirement.** Optional. The requirement the investigation answers, so its findings count for that requirement. Search the list and select one.
+
+Below them, **Lead analyst** says who owns the investigation.
+
+**Create draft** keeps it as a draft. A requirement can also start an investigation from its own workspace, and the link between them is kept.
 
 ## Work the analysis
 
-| Section | Action |
+Open the investigation. Its workspace has these sections, listed at its side: **Direction**, **Analyst notebook**, **Research canvas**, **Hypotheses**, **Evidence**, **Attachments**, **Structured analysis**, **Findings**, **Analysis tasks**, **Review comments** and **Activity and lineage**.
+
+| Section | What you do there |
 | --- | --- |
-| **Collaborators** | **Add collaborator** with role `lead`, `analyst`, `reviewer` or `observer`. The owner is always the active lead |
-| **Hypotheses** | **Add hypothesis** with a statement, rationale and confidence. States: `open`, `supported`, `refuted`, `inconclusive`, `retired` |
-| **Evidence** | **Add evidence** citing a source record, assertion, entity version, report version, requirement answer version, or an external reference. Each item has a contribution: `supports`, `contradicts`, `context` or `gap` |
-| **Attachments** | **Attach file**, then **Upload to quarantine**. A reviewer releases or rejects it. Up to 100 files of at most 25 MB each, of types such as PDF, CSV, JSON, STIX, PCAP and Office documents |
-| **Structured analysis** | **Add assumption** (key assumptions) and **Add gap** (collection gaps) |
-| **Research canvas** | **Add event** to the chronology and **Preserve graph** to save an immutable graph snapshot |
-| **Analysis tasks** | **Add task**. Task states: `in_progress`, `blocked`, `completed`, `cancelled` |
-| **Review comments** | **Add comment** on the investigation or any part of it |
+| **Direction** | Read the objective, the handling, the priority, the owner and the **Collaborators**. **Add collaborator** brings someone in as lead, analyst, reviewer or observer. **Activate** starts the work once it has an owner and its scope is written. |
+| **Analyst notebook** | Write the scope, the timeline, the analysis, the assessment, the gaps and the next steps. **Add section** adds one. |
+| **Research canvas** | **Add event** builds the chronology. **Expand one hop** grows the graph around a record, and **Save canvas snapshot** keeps the graph as it is now. |
+| **Hypotheses** | State what might explain the facts, with its rationale and how sure you are. Mark each one supported, refuted, inconclusive or retired. |
+| **Evidence** | **Add evidence** cites a source record, a claim, a version of a record, a report, a requirement answer or an outside reference, and says whether it supports, contradicts, gives context or shows a gap. |
+| **Attachments** | **Attach file** adds a file. It waits in quarantine until a reviewer releases it. |
+| **Structured analysis** | **Add assumption** lists a key assumption, **Add gap** a collection gap. |
+| **Analysis tasks** | Hand out work, and mark it blocked, completed or cancelled. |
+| **Review comments** | **Add comment** on the investigation or any part of it. |
 
-In **Direction**, select **Find evidence**. Search, select the records to cite, then choose **Cite selected evidence**. The sheet opens with this investigation selected. You can also add indicators in bulk from the catalog with **Add to investigation**. See [Run bulk actions and exports](../overview/jobs.md).
+You can also send records to an investigation from elsewhere: **Add to investigation** in Discover and in a bulk action on **Indicators**. See [Search intelligence in Discover](search.md) and [Run bulk actions and exports](../overview/jobs.md).
 
-## Draft and review findings
+## Review findings and conclude
 
-1. In **Findings**, draft an analytical finding: **Finding title**, **Related hypothesis**, **Analytical judgment**, **Confidence** (0 to 100), **Caveats**, **Implications**, and the evidence with its contribution and rationale. A finding needs at least one evidence item.
+1. In **Findings**, select **Draft finding**: a title, the hypothesis it answers, your judgment, how sure you are, its caveats and implications, and the evidence behind it. A finding needs at least one piece of evidence.
 2. Select **Submit for review**.
-3. Another analyst selects **Review finding** and chooses **Accept** or **Reject** with a reason. A rejected finding returns for revision.
+3. Someone else selects **Review finding** and accepts it, or rejects it with a reason. The author of a finding cannot accept it.
+4. When the open tasks, hypotheses and comments are closed and at least one finding is accepted, select **Conclude**. The workspace lists what is still missing.
+5. Write a report from the accepted findings: the report takes their sections and citations. See [Write and release a report](../produce/finished-intelligence.md).
 
-## Conclude and report
+**Pause** and **Resume** hold and restart the work. **Reopen** brings a concluded investigation back to active, and **Archive** closes it for good. Every change adds to the record of decisions.
 
-1. Close open tasks, hypotheses and comments until **Lifecycle readiness** shows "All required controls are satisfied."
-2. Select **Conclude**.
-3. Select **Create report**, choose the accepted findings, and select **Create report draft**. The report gets structured sections and citations from the findings. See [Write and release a report](../produce/finished-intelligence.md).
+## Who can do what
 
-**Export snapshot** downloads the investigation (needs `forecast:share`). **Reopen** returns a concluded investigation to active without discarding its decision ledger. **Archive** closes it.
+An administrator grants these in roles. The names are the ones listed under **Identity & Access**, **Permissions**. See [Permissions](../reference/permissions.md).
 
-## Troubleshooting
-
-| Code | Cause and fix |
+| To | You need |
 | --- | --- |
-| `INVESTIGATION_READINESS_BLOCKED` | A readiness control is unmet. The panel names it, for example **Define a non-empty scope section** or **Accept at least one independently reviewed finding**. |
-| `INVESTIGATION_INDEPENDENT_REVIEW_REQUIRED` | You tried to accept your own finding. Ask another analyst. |
-| `INVESTIGATION_FINDING_EVIDENCE_INVALID` | Add at least one evidence item to the finding. |
-| `INVESTIGATION_WORKFLOW_STATE_INVALID` | The action does not apply to the current state, for example pausing a paused investigation. |
-| `VERSION_CONFLICT` | Someone changed the investigation. Reload and repeat. |
+| Read investigations | `forecast:read` |
+| Create an investigation | `forecast:investigation.create` |
+| Change its direction, notebook, evidence and tasks | `forecast:investigation.edit` |
+| Activate, pause and resume | `forecast:investigation.manage` |
+| Write hypotheses, findings and structured analysis | `forecast:investigation.analyze` |
+| Review findings and attachments | `forecast:investigation.review` |
+| Conclude and archive | `forecast:investigation.close` |
+| Reopen | `forecast:investigation.reopen` |
 
-## Related
+You also need a clearance at or above the investigation's marking. See [Assign clearances](../settings/clearances.md).
 
-* [Define an intelligence requirement](../collect/requirements.md)
-* [Write and release a report](../produce/finished-intelligence.md)
-* [Review an intelligence profile](intelligence-profile.md)
+## If something goes wrong
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| **Activate** or **Conclude** cannot be selected | Something the step needs is missing. | Point at the button, or read the list the workspace shows, and complete what it names. |
+| You cannot accept a finding | You wrote it. | Ask another analyst to review it. |
+| A finding cannot be submitted | It cites no evidence. | Add at least one piece of evidence. |
+| An attachment does not open | It waits in quarantine. | Ask a reviewer to release it. |
+| Your change is refused because the investigation changed | Someone changed it after you opened it. | Reload the page and make your change again. |
+
+## Next steps
+
+- [Write and release a report](../produce/finished-intelligence.md)
+- [Define an intelligence requirement](../collect/requirements.md)
+- [Review an intelligence profile](intelligence-profile.md)
