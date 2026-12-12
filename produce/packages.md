@@ -2,7 +2,7 @@
 description: "Build a dissemination package for one audience, choose what it holds, have its revision approved, and deliver it to its destinations."
 tags: [Forecast, Sharing, Packages]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-12"
 ---
 
 # Build and seal a package
@@ -46,7 +46,7 @@ Further down, add **Handling caveats**, choose when it **Expires**, and tick the
 
 | Package kind | What it carries | Where it goes |
 | --- | --- | --- |
-| **Intelligence package** | The intelligence you add to it. | Any destination of the audience. |
+| **Intelligence package** | The intelligence you add to it. | Any destination of the audience except a PolarStrike product. |
 | **Hunt package** | A **Hypothesis**, a **Scope** and at least one **Query** in **StrikeQL**, **Sigma** or **STIX pattern**, with the intelligence behind them. | A PolarStrike product, such as Atlas, where it becomes a planned hunt. |
 | **Detection proposal** | **Logic** in one of the same formats, tests with an **Expected** result of **Match** or **No match**, and the intelligence behind it. | A PolarStrike product, where it becomes a disabled draft rule that waits for review. |
 

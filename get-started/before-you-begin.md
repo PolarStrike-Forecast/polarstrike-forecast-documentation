@@ -2,7 +2,7 @@
 description: "Check the License, roles, clearance, network access and optional components Forecast needs before you connect a source."
 tags: [Forecast, Prerequisites, Access]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-12"
 ---
 
 # Before you begin
@@ -22,15 +22,17 @@ Forecast runs inside the Control Plane. It needs no Node to collect intelligence
 
 Forecast needs an active License that includes it. Without one, Forecast is not offered in the navigation and its pages cannot be read. See [Import a License](/docs/platform/administration/import-a-license.md).
 
+The License limits two things. **Indicators** counts active indicators only, once each however many feeds bring them; an indicator stops counting when its validity ends or its confidence decays. **Feeds** counts external sources that are collecting; a draft, paused or retired source and a file or text import do not count. The built-in trial allows 5,000 indicators and 3 feeds. At the feed limit a source cannot be activated, and at the indicator limit new indicators are not stored until others stop counting. See [Licensing states](/docs/platform/concepts/licensing-states.md).
+
 ## Roles and permissions
 
 Every Forecast page and action checks a permission, and an administrator grants permissions in roles under **Identity & Access**. The built-in roles cover the usual jobs:
 
 | Role | In Forecast |
 | --- | --- |
-| **Realm Owner**, **Security Administrator** | Everything, including clearances, policy approval and publication, the emergency stop, legal holds and the reference scenario. |
-| **Security Analyst** | Collects, curates, publishes and shares. Cannot approve others' work, revoke, release held records or administer clearances. |
-| **Auditor** | Reads, and exports signed settings evidence. |
+| **Platform administrator**, **Realm administrator** | Everything, including clearances, policy approval and publication, the emergency stop, legal holds and the reference scenario. Only these two read and record source cost bands. |
+| **Security engineer** | Runs Forecast: feeds and sources, curation, publication, sharing, clearances and Forecast settings. |
+| **Security analyst** | Reads indicators and intelligence, and works investigations. Changes no configuration and publishes nothing. |
 
 The complete list is in [Permissions](../reference/permissions.md). To give someone a role, see [Assign a role](/docs/platform/identity/assign-a-role.md).
 
@@ -59,7 +61,7 @@ Nobody types a credential into a source. Store it for the platform first, then c
 | Component | What it adds | Without it |
 | --- | --- | --- |
 | An Indexer for Forecast | Fast search over indicators, threat records, relationships, sightings and decisions. | Lists show the current records your clearance allows, read directly. See [Search freshness](../concepts/read-plane.md) and [Enroll an Indexer](/docs/platform/infrastructure/enroll-an-indexer.md). |
-| Atlas on the same Control Plane | Detection Rules from indicators, indicator matches on your Telemetry, packages Atlas receives, and questions from Atlas analysts. | Forecast still collects, curates and shares. See [Use Forecast intelligence in Atlas](../other-products/atlas.md). |
+| Atlas on the same Control Plane | Detection Rules from indicators, indicator matches on your Telemetry, hunt and detection packages Atlas receives, and questions from Atlas analysts. | Forecast still collects, curates and shares. See [Use Forecast intelligence in Atlas](../other-products/atlas.md). |
 | Enrichment providers | Context from outside services for the indicators you choose. | Indicators carry only what sources and analysts gave them. See [Configure enrichment providers](../collect/enrichment-providers.md). |
 
 ## If something goes wrong

@@ -2,7 +2,7 @@
 description: "Search every intelligence record in Discover with StrikeQL, narrow it by field and time, open a record and keep a search."
 tags: [Forecast, Discover, Search]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-07"
+updatedAt: "2026-12-08"
 ---
 
 # Search intelligence in Discover
@@ -26,7 +26,7 @@ Open **Overview**, then **Discover**. The search box in the top bar, **Search an
 2. **Search** runs what you wrote in the box: a value, a name or a condition. Enter does the same. The two buttons before it lay out a long search neatly and open a larger editor.
 3. **Time range** narrows the records by when they last changed. It starts at **Last 24 hours**, as Atlas Discover does. **All time**, last in **Common ranges**, reads every record whatever its date. A link from a count elsewhere in Forecast opens on **All time**, so Discover shows the same number.
 4. **Search actions** saves, shares and explains the search, and acts on the records found. See [Use the search actions](#use-the-search-actions).
-5. **Available fields.** The fields of the records found. Select a field to see its most common values, add it as a column, or keep only records that have it.
+5. **Available fields.** Every field the records found hold a value in, over the whole time range, not only the page on screen, so the list stays the same as you move between pages. Select a field to see its most common values, add it as a column, or keep only records that have it.
 6. **Records** lists what was found, with the count. **Field statistics** shows the values of every field instead.
 7. **Sort** orders the records: **Last updated**, **Newest**, **Most connected**, **Confidence**, **Severity** or **Name**. **CSV** beside it saves the records found, up to 10,000, as a spreadsheet file.
 

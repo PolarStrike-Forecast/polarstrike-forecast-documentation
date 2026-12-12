@@ -1,19 +1,19 @@
 ---
-description: "Turn Forecast indicators into Atlas Detection Rules, enrich Atlas telemetry, deliver packages, and read the verdicts, sightings and questions Atlas sends back."
+description: "Turn Forecast indicators into Atlas Detection Rules, let Atlas match every live indicator in its Telemetry, deliver hunt and detection packages, and read the verdicts, sightings and questions Atlas sends back."
 tags: [Forecast, Atlas, Detection Rules, Cross-product]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-12"
 ---
 
 # Use Forecast intelligence in Atlas
 
-When Forecast and Atlas run in the same deployment, they exchange intelligence in both directions. Forecast writes Detection Rules from published indicators, adds what it knows to Atlas telemetry and delivers packages; Atlas sends back verdicts, sightings and questions.
+When Forecast and Atlas run in the same deployment, they exchange intelligence in both directions. Forecast writes Detection Rules from published indicators, answers which values in Atlas Telemetry are live indicators, and delivers hunt and detection packages; Atlas sends back verdicts, sightings and questions.
 
 | You want to | Read |
 | --- | --- |
 | Turn indicators into a Detection Rule | [Create a Detection Rule from indicators](#create-a-detection-rule-from-indicators) |
 | Follow what Atlas did with it | [Follow the rule in Atlas](#follow-the-rule-in-atlas) |
-| Know what Atlas events gain from Forecast | [Enrich Atlas telemetry](#enrich-atlas-telemetry) |
+| Know how Atlas matches your indicators | [Match indicators in Atlas Telemetry](#match-indicators-in-atlas-telemetry) |
 | Send a package to Atlas | [Deliver packages to Atlas](#deliver-packages-to-atlas) |
 | Know what Atlas analysts can do with Forecast | [Forecast on an Atlas alert](#forecast-on-an-atlas-alert) |
 | Answer a question from Atlas | [Answer questions from Atlas](#answer-questions-from-atlas) |
@@ -37,7 +37,7 @@ Atlas receives the rule **disabled**, with the ATT&CK techniques the indicators 
 ```
 {% endcode %}
 
-A published **Windows account SID** is watched by one shared rule instead: **Watch in SIEM** offers **Configure live account SID rule**, which opens the Atlas rule editor. That rule looks for the account's exact SID in Windows Security events. See [Hunt Forecast indicators](/docs/strikeql/guides/hunt-forecast-indicators.md).
+A published **Windows account SID** is watched by one shared rule instead: **Watch in SIEM** offers **Configure live account SID rule**, which opens the Atlas rule editor. That rule looks for the account's exact SID in Windows Security events. See [Hunt for threat intelligence indicators in Atlas](/docs/strikeql/guides/hunt-forecast-indicators.md).
 
 ## Follow the rule in Atlas
 
@@ -54,19 +54,24 @@ Open a handoff to see its **Receipt chain**, every state Atlas reported for the 
 
 Forecast keeps an accepted rule in line with its indicators: when they are revoked, expire or are reinstated, it revises the rule, and it retires the rule when none remain. If someone edits the rule in Atlas, Forecast stops revising it and the handoff says so.
 
-## Enrich Atlas telemetry
+## Match indicators in Atlas Telemetry
 
-Forecast offers its published indicators to Atlas as a lookup table. Atlas adds the indicator's type, severity, confidence, verdict and marking to every event whose destination address matches one. The table holds only published indicators that are not revoked or expired, never TLP:RED, and up to 20,000 of them (the strongest are kept). To use it in your own searches, see [Hunt Forecast indicators](/docs/strikeql/guides/hunt-forecast-indicators.md).
+Atlas matches its logs against the sources listed in Atlas under **Intelligence & Response**, **Threat Intelligence**. Add Forecast there once: Atlas finds Forecast in the same deployment by itself, and connects to Forecast in another deployment with its address and an API key. From then on, Atlas **Indicator match** Detection Rules check the logs against every live Forecast indicator. In the same deployment the indicator list never leaves Forecast, so it is never cut short however many indicators you publish. See [Match logs against threat intelligence](/docs/atlas/response/threat-intelligence.md).
+
+An indicator is live while it is published, not revoked and not expired. TLP:RED indicators are never matched. A domain indicator also matches its subdomains, a URL's host matches domain and address indicators, and a network range matches every address inside it. Each match raises an Atlas alert and adds a sighting to the indicator, which raises its confidence and extends its validity.
+
+When an indicator becomes live, Atlas searches past logs for it once, so a newly published indicator also finds what already happened. Nothing needs to be delivered to Atlas for this. See [Create a Detection Rule](/docs/atlas/security/detection-rules.md#match-threat-intelligence-indicators) and [Hunt for threat intelligence indicators in Atlas](/docs/strikeql/guides/hunt-forecast-indicators.md).
 
 ## Deliver packages to Atlas
 
-Add a destination of the type **PolarStrike product** and choose Atlas as the receiving product. Atlas takes three kinds of package:
+Add a destination of the type **PolarStrike product** and choose Atlas as the receiving product. Atlas takes two kinds of package:
 
 | Atlas receives | It becomes |
 | --- | --- |
-| Intelligence | An entry for analysts to review in Atlas. |
 | A hunt | A planned hunt with its hypothesis, scope and queries. |
 | A detection proposal | A disabled draft rule that waits for review. |
+
+Intelligence packages and subscriptions do not go to a **PolarStrike product** destination. Atlas reads live indicators directly, as described in [Match indicators in Atlas Telemetry](#match-indicators-in-atlas-telemetry). To share intelligence with another system, use a TAXII, MISP or file destination.
 
 See [Set up a delivery destination](../produce/destinations.md) and [Build and seal a package](../produce/packages.md). Withdrawing a package recalls it from Atlas; a planned hunt nobody started is archived.
 

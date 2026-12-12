@@ -2,7 +2,7 @@
 description: "Assign your clearance, connect the free sources, run the first collection and publish the first indicators."
 tags: [Forecast, Quickstart, Sources]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-08"
 ---
 
 # Quickstart
@@ -17,7 +17,7 @@ This quickstart connects the free sources Forecast offers as templates, collects
 | See what came in | [Run the first collection](#run-the-first-collection) |
 | Make indicators usable | [Publish the first indicators](#publish-the-first-indicators) |
 
-Before you start, check the License, your role and the network access in [Before you begin](before-you-begin.md). The **Security Administrator** role holds every permission this quickstart needs.
+Before you start, check the License, your role and the network access in [Before you begin](before-you-begin.md). The **Security engineer** role holds every permission this quickstart needs.
 
 ## Assign your clearance
 
@@ -104,7 +104,7 @@ Published indicators are matched by your Nodes and by Atlas, and can be shared w
 | --- | --- | --- |
 | **Set a clearance** refuses your own clearance | A clearance already exists in the realm. | Ask a clearance administrator to set yours. |
 | **Fetch sample** fails | The Control Plane cannot reach the feed. | Allow outbound HTTPS from the Control Plane to the feed's **Endpoint**. See [Before you begin](before-you-begin.md#network-access-for-sources). |
-| The source waits after **Request activation** | Activation needs someone with the permission to activate sources. | Ask a Security Administrator, or see [Permissions](../reference/permissions.md). |
+| The source waits after **Request activation** | Activation needs someone with the permission to activate sources. | Ask a Security engineer or a Realm administrator, or see [Permissions](../reference/permissions.md). |
 | The indicators list is empty after a run | Only the botnet command server list brings indicators; the MITRE sources bring threats and techniques. | Add that source, or open **Threats** to see what the MITRE sources brought. |
 | **Publish (approve staged indicators)** reads **(not permitted)** | Your role cannot publish. | Ask for `forecast:publish`. |
 

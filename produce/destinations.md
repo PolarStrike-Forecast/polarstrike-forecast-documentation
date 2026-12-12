@@ -2,7 +2,7 @@
 description: "Add a delivery destination for an audience, test it, activate it, and pause, resume or retire it."
 tags: [Forecast, Sharing, Destinations, TAXII]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-12"
 ---
 
 # Set up a delivery destination
@@ -49,7 +49,7 @@ Below the fields, the sheet shows what the transport promises: how it protects t
 | **Webhook** or **HTTP API** | Forecast sends each package to a web address. | **Endpoint URL**, **Destination TLP ceiling**, the stored credential |
 | **Elastic Security index** or **OpenSearch Security Analytics index** | Forecast adds signed intelligence and withdrawal notices to an index. | **HTTPS index URL**, **Destination TLP ceiling**, the stored credential |
 | **File export** | Forecast writes a file to an export location. | **Export reference**, **Destination TLP ceiling** |
-| **PolarStrike product** | Forecast hands packages to another product of this deployment, such as Atlas. | **Receiving product**, **Destination TLP ceiling** |
+| **PolarStrike product** | Forecast hands hunt packages and detection proposals to another product of this deployment, such as Atlas. It takes no intelligence packages or subscriptions: products read live indicators directly. | **Receiving product**, **Destination TLP ceiling** |
 
 For the transports that send, you also set **Verify TLS certificates**, **Timeout, seconds** and **Maximum attempts**. Credentials are chosen from those stored for the platform; the sheet never shows their values. See [Use Forecast intelligence in Atlas](../other-products/atlas.md) for the PolarStrike product transport.
 

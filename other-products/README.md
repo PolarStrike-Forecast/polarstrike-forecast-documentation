@@ -22,13 +22,13 @@ Forecast is the threat intelligence store of the platform. Products on the same 
 | --- | --- | --- | --- |
 | Detection Rules from published indicators, with **Watch in SIEM** | Forecast to Atlas | **Indicators** in Forecast, **Detection Rules** in Atlas | [Create a Detection Rule from indicators](atlas.md#create-a-detection-rule-from-indicators) |
 | Rule updates when the indicators change | Forecast to Atlas | **Sharing**, **Product handoffs** | [Follow the rule in Atlas](atlas.md#follow-the-rule-in-atlas) |
-| What Forecast knows about the values in Atlas events | Forecast to Atlas | Atlas search results | [Enrich Atlas telemetry](atlas.md#enrich-atlas-telemetry) |
-| Packages for review, hunts and detection | Forecast to Atlas | **Sharing** in Forecast, received intelligence in Atlas | [Deliver packages to Atlas](atlas.md#deliver-packages-to-atlas) |
+| Alerts when Atlas Telemetry holds a live Forecast indicator | Forecast to Atlas | **Indicator match** Detection Rules in Atlas | [Match indicators in Atlas Telemetry](atlas.md#match-indicators-in-atlas-telemetry) |
+| Hunt and detection packages | Forecast to Atlas | **Sharing** in Forecast, hunts and detection rule review in Atlas | [Deliver packages to Atlas](atlas.md#deliver-packages-to-atlas) |
 | Matches on an alert, and values promoted from it | Both ways | The Atlas alert page | [Forecast on an Atlas alert](atlas.md#forecast-on-an-atlas-alert) |
 | Questions about a value | Atlas to Forecast | **Sharing**, **Product requests** | [Answer questions from Atlas](atlas.md#answer-questions-from-atlas) |
 | Published indicators over TAXII 2.1 | Forecast to Forecast | **Sharing**, **Trusted circles**, and the **Federated PolarStrike Forecast** template | [Federate with another Forecast deployment](federation.md) |
 | File hashes from AI security events | Frontier to Forecast | **Inspection** in Frontier, **Indicators** in Forecast | [Promote a Frontier event into Forecast](frontier-and-polaris.md#promote-a-frontier-event-into-forecast) |
-| The indicator store Polaris checks investigations against | Forecast to Polaris | Polaris settings, **Indicator store** | [Let Polaris read the Forecast indicator store](frontier-and-polaris.md#let-polaris-read-the-forecast-indicator-store) |
+| Indicators, reports and assessments for investigations, and sightings back | Forecast to Polaris and back | Polaris **Intelligence**, and the evidence of an investigation | [What Forecast gives Polaris investigations](frontier-and-polaris.md#what-forecast-gives-polaris-investigations) |
 
 ## Who can do what
 

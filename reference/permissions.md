@@ -2,7 +2,7 @@
 description: "Every Forecast permission, what it allows, and which built-in roles hold it."
 tags: [Forecast, Reference, Permissions]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-08"
 ---
 
 # Permissions
@@ -20,13 +20,12 @@ Every Forecast page and action checks a permission. An administrator grants perm
 
 | Role | What it holds in Forecast |
 | --- | --- |
-| **Super Admin** | Every permission. |
-| **Realm Owner** | Every Forecast permission. It is the only built-in role that reads and records source cost bands. |
-| **Security Administrator** | Every Forecast permission except the source cost bands. |
-| **Security Analyst** | Reads, curates, publishes and shares. It cannot review or approve others' work, revoke, release held records, administer clearances, or approve, publish or restore policy. |
-| **Auditor** | Reads everything it is cleared for, and exports signed settings evidence. It changes nothing. |
+| **Platform administrator** | Every permission, in every realm. |
+| **Realm administrator** | Every Forecast permission in its realm. It is the only built-in role that reads and records source cost bands. |
+| **Security engineer** | Every Forecast permission except the source cost bands: feeds and sources, curation, publication, sharing and Forecast settings. |
+| **Security analyst** | Reads indicators and intelligence it is cleared for, verifies evidence, tries automation rules, and works investigations: opens, analyzes, closes and exports them and asks for reviews. It changes no configuration, publishes nothing and approves nothing. |
 
-In the tables below, **All four** means Realm Owner, Security Administrator, Security Analyst and Auditor. **Owner, Admin** means Realm Owner and Security Administrator. **Owner, Admin, Analyst** adds Security Analyst. Super Admin holds every permission and is not repeated.
+In the tables below, **All three** means Realm administrator, Security engineer and Security analyst. **Admin, Engineer** means Realm administrator and Security engineer. **Admin, Engineer, Analyst** adds Security analyst. The Platform administrator holds every permission and is not repeated.
 
 ## The broad permissions
 
@@ -34,118 +33,118 @@ These cover whole areas. The built-in roles hold them, and the fine-grained perm
 
 | Permission | Allows | Built-in roles |
 | --- | --- | --- |
-| `forecast:read` | Open Forecast and read indicators, sources, sightings, sharing, settings, requirements, investigations, reports and your own jobs. Search in Discover. | All four |
-| `forecast:manage` | Create and delete indicators, objects and sources, run investigations and requirements, write reports, manage organizations and the organizational context, start enrichment, and send Detection Rules to Atlas. | Owner, Admin, Analyst |
-| `forecast:publish` | Publish staged indicators, objects and reports, reinstate them, and decide automation proposals. | Owner, Admin, Analyst |
-| `forecast:review` | Review and approve others' work before it is published: reports, requirement answers, investigation reviews and event policies. | Owner, Admin |
-| `forecast:share` | Manage audiences, destinations, trusted circles, packages and per-record grants. Export, download STIX and evaluate releases. | Owner, Admin, Analyst |
-| `forecast:admin_clearances` | Set other people's clearances. | Owner, Admin |
+| `forecast:read` | Open Forecast and read indicators, sources, sightings, sharing, settings, requirements, investigations, reports and your own jobs. Search in Discover. | All three |
+| `forecast:manage` | Create and delete indicators, objects and sources, run investigations and requirements, write reports, manage organizations and the organizational context, start enrichment, and send Detection Rules to Atlas. | Admin, Engineer |
+| `forecast:publish` | Publish staged indicators, objects and reports, reinstate them, and decide automation proposals. | Admin, Engineer |
+| `forecast:review` | Review and approve others' work before it is published: reports, requirement answers, investigation reviews and event policies. | Admin, Engineer |
+| `forecast:share` | Manage audiences, destinations, trusted circles, packages and per-record grants. Export, download STIX and evaluate releases. | Admin, Engineer |
+| `forecast:admin_clearances` | Set other people's clearances. | Admin, Engineer |
 
 ## Intelligence
 
 | Permission | Allows | Built-in roles |
 | --- | --- | --- |
-| `forecast:intelligence.read` | Read intelligence profiles, decisions and watches. | All four |
-| `forecast:intelligence.create` | Add intelligence by hand. | Owner, Admin, Analyst |
-| `forecast:intelligence.assert` | Add evidence, sightings, relationships, verdicts and attribution judgments. | Owner, Admin, Analyst |
-| `forecast:intelligence.review` | Review claims, identity candidates and conflicts. | Owner, Admin, Analyst |
-| `forecast:intelligence.resolve` | Edit a profile, override a signal, decide conflicts, merge, split and revert. | Owner, Admin, Analyst |
-| `forecast:intelligence.publish` | Publish an intelligence version, decide publication approvals, deliver packages, and reinstate an identity. | Owner, Admin, Analyst |
-| `forecast:intelligence.revoke` | Revoke indicators, objects and identities, and withdraw packages and reports. | Owner, Admin |
-| `forecast:provenance.read` | Read source records, evidence and the exact source payloads. | All four |
-| `forecast:integrity.verify` | Verify evidence digests and citations. | All four |
-| `forecast:graph.read` | Read the relationships between intelligence in **Graph**. | All four |
+| `forecast:intelligence.read` | Read intelligence profiles, decisions and watches. | All three |
+| `forecast:intelligence.create` | Add intelligence by hand. | Admin, Engineer |
+| `forecast:intelligence.assert` | Add evidence, sightings, relationships, verdicts and attribution judgments. | Admin, Engineer |
+| `forecast:intelligence.review` | Review claims, identity candidates and conflicts. | Admin, Engineer |
+| `forecast:intelligence.resolve` | Edit a profile, override a signal, decide conflicts, merge, split and revert. | Admin, Engineer |
+| `forecast:intelligence.publish` | Publish an intelligence version, decide publication approvals, deliver packages, and reinstate an identity. | Admin, Engineer |
+| `forecast:intelligence.revoke` | Revoke indicators, objects and identities, and withdraw packages and reports. | Admin, Engineer |
+| `forecast:provenance.read` | Read source records, evidence and the exact source payloads. | All three |
+| `forecast:integrity.verify` | Verify evidence digests and citations. | All three |
+| `forecast:graph.read` | Read the relationships between intelligence in **Graph**. | All three |
 
 ## Sources
 
 | Permission | Allows | Built-in roles |
 | --- | --- | --- |
-| `forecast:source.read` | Read sources, their runs and their health. | All four |
-| `forecast:source.create` | Add a source. | Owner, Admin, Analyst |
-| `forecast:source.edit` | Change a source's definition. | Owner, Admin, Analyst |
-| `forecast:source.test` | Fetch a sample and validate a source. | Owner, Admin, Analyst |
-| `forecast:source.secret.bind` | Choose the stored credential a source uses. | Owner, Admin, Analyst |
-| `forecast:source.activate.request` | Mark a source ready and ask for its activation. | Owner, Admin, Analyst |
-| `forecast:source.activate` | Activate a source. | Owner, Admin, Analyst |
-| `forecast:source.manage` | Pause, resume and otherwise operate a source. | Owner, Admin, Analyst |
-| `forecast:source.retire` | Retire a source. | Owner, Admin, Analyst |
-| `forecast:source.import` | Import intelligence from a file or a text. | Owner, Admin, Analyst |
-| `forecast:source.run` | Start, cancel, retry and replay source runs. | Owner, Admin, Analyst |
-| `forecast:source.quarantine` | Release or reject records held for review. | Owner, Admin |
-| `forecast:source.review` | Draw and review samples of a source's records. | Owner, Admin, Analyst |
-| `forecast:source.security.read` | Read changes in a source's behavior. | All four |
-| `forecast:source.security.review` | Challenge where a source's records came from. | Owner, Admin, Analyst |
-| `forecast:source.contribution.read` | Compare what each source brings. | All four |
-| `forecast:source.cost.read` | Read the cost band of a source contract. | Realm Owner |
-| `forecast:source.cost.manage` | Record a new cost band. | Realm Owner |
+| `forecast:source.read` | Read sources, their runs and their health. | All three |
+| `forecast:source.create` | Add a source. | Admin, Engineer |
+| `forecast:source.edit` | Change a source's definition. | Admin, Engineer |
+| `forecast:source.test` | Fetch a sample and validate a source. | Admin, Engineer |
+| `forecast:source.secret.bind` | Choose the stored credential a source uses. | Admin, Engineer |
+| `forecast:source.activate.request` | Mark a source ready and ask for its activation. | Admin, Engineer |
+| `forecast:source.activate` | Activate a source. | Admin, Engineer |
+| `forecast:source.manage` | Pause, resume and otherwise operate a source. | Admin, Engineer |
+| `forecast:source.retire` | Retire a source. | Admin, Engineer |
+| `forecast:source.import` | Import intelligence from a file or a text. | Admin, Engineer |
+| `forecast:source.run` | Start, cancel, retry and replay source runs. | Admin, Engineer |
+| `forecast:source.quarantine` | Release or reject records held for review. | Admin, Engineer |
+| `forecast:source.review` | Draw and review samples of a source's records. | Admin, Engineer |
+| `forecast:source.security.read` | Read changes in a source's behavior. | All three |
+| `forecast:source.security.review` | Challenge where a source's records came from. | Admin, Engineer |
+| `forecast:source.contribution.read` | Compare what each source brings. | All three |
+| `forecast:source.cost.read` | Read the cost band of a source contract. | Realm administrator |
+| `forecast:source.cost.manage` | Record a new cost band. | Realm administrator |
 
 ## Requirements, investigations and reports
 
 | Permission | Allows | Built-in roles |
 | --- | --- | --- |
-| `forecast:requirement.read` | Read requirements and the collection plan. | All four |
-| `forecast:requirement.create`, `forecast:requirement.edit` | Create and change requirements. | Owner, Admin, Analyst |
-| `forecast:requirement.activate`, `forecast:requirement.retire` | Activate and retire requirements. | Owner, Admin, Analyst |
-| `forecast:requirement.match`, `forecast:requirement.answer` | Link evidence to a requirement and answer it. | Owner, Admin, Analyst |
-| `forecast:requirement.manage` | Task collection and manage the requirement's work. | Owner, Admin, Analyst |
-| `forecast:requirement.review` | Review a requirement answer. | Owner, Admin |
-| `forecast:investigation.read` | Read investigations. | All four |
-| `forecast:investigation.create`, `forecast:investigation.edit` | Open and change investigations. | Owner, Admin, Analyst |
-| `forecast:investigation.analyze` | Record hypotheses, findings and evidence. | Owner, Admin, Analyst |
-| `forecast:investigation.manage` | Assign and manage an investigation's work. | Owner, Admin, Analyst |
-| `forecast:investigation.review.request` | Ask for a review. | Owner, Admin, Analyst |
-| `forecast:investigation.review` | Review an investigation. | Owner, Admin |
-| `forecast:investigation.close`, `forecast:investigation.reopen` | Close and reopen investigations. | Owner, Admin, Analyst |
-| `forecast:investigation.export` | Export an investigation snapshot. | Owner, Admin, Analyst |
-| `forecast:report.read` | Read reports. | All four |
-| `forecast:report.create`, `forecast:report.edit` | Write and change reports. | Owner, Admin, Analyst |
-| `forecast:report.review.request` | Ask for a review. | Owner, Admin, Analyst |
-| `forecast:report.review`, `forecast:report.approve` | Review and approve a report. | Owner, Admin |
-| `forecast:report.publish` | Release a report. | Owner, Admin, Analyst |
-| `forecast:report.withdraw` | Withdraw a released report. | Owner, Admin |
+| `forecast:requirement.read` | Read requirements and the collection plan. | All three |
+| `forecast:requirement.create`, `forecast:requirement.edit` | Create and change requirements. | Admin, Engineer |
+| `forecast:requirement.activate`, `forecast:requirement.retire` | Activate and retire requirements. | Admin, Engineer |
+| `forecast:requirement.match`, `forecast:requirement.answer` | Link evidence to a requirement and answer it. | Admin, Engineer |
+| `forecast:requirement.manage` | Task collection and manage the requirement's work. | Admin, Engineer |
+| `forecast:requirement.review` | Review a requirement answer. | Admin, Engineer |
+| `forecast:investigation.read` | Read investigations. | All three |
+| `forecast:investigation.create`, `forecast:investigation.edit` | Open and change investigations. | Admin, Engineer, Analyst |
+| `forecast:investigation.analyze` | Record hypotheses, findings and evidence. | Admin, Engineer, Analyst |
+| `forecast:investigation.manage` | Assign and manage an investigation's work. | Admin, Engineer, Analyst |
+| `forecast:investigation.review.request` | Ask for a review. | Admin, Engineer, Analyst |
+| `forecast:investigation.review` | Review an investigation. | Admin, Engineer |
+| `forecast:investigation.close`, `forecast:investigation.reopen` | Close and reopen investigations. | Admin, Engineer, Analyst |
+| `forecast:investigation.export` | Export an investigation snapshot. | Admin, Engineer, Analyst |
+| `forecast:report.read` | Read reports. | All three |
+| `forecast:report.create`, `forecast:report.edit` | Write and change reports. | Admin, Engineer |
+| `forecast:report.review.request` | Ask for a review. | Admin, Engineer |
+| `forecast:report.review`, `forecast:report.approve` | Review and approve a report. | Admin, Engineer |
+| `forecast:report.publish` | Release a report. | Admin, Engineer |
+| `forecast:report.withdraw` | Withdraw a released report. | Admin, Engineer |
 
 ## Sharing
 
 | Permission | Allows | Built-in roles |
 | --- | --- | --- |
-| `forecast:destination.read` | Read destinations. | All four |
-| `forecast:destination.create`, `forecast:destination.manage` | Add and change destinations. | Owner, Admin, Analyst |
-| `forecast:destination.secret.bind` | Choose the stored credential a destination uses. | Owner, Admin, Analyst |
-| `forecast:destination.test` | Test a destination. | Owner, Admin, Analyst |
-| `forecast:destination.activate`, `forecast:destination.retire` | Activate and retire destinations. | Owner, Admin, Analyst |
-| `forecast:package.read` | Read packages and deliveries. | All four |
-| `forecast:package.create`, `forecast:package.edit` | Build and change packages. | Owner, Admin, Analyst |
-| `forecast:package.preview`, `forecast:package.transform` | Check a package against the policy and prepare its content for the audience. | Owner, Admin, Analyst |
-| `forecast:package.review.request` | Ask for a package review. | Owner, Admin, Analyst |
-| `forecast:package.approve` | Approve a package. | Owner, Admin, Analyst |
-| `forecast:package.deliver` | Deliver a sealed package. | Owner, Admin, Analyst |
-| `forecast:package.withdraw` | Withdraw a package. | Owner, Admin |
+| `forecast:destination.read` | Read destinations. | All three |
+| `forecast:destination.create`, `forecast:destination.manage` | Add and change destinations. | Admin, Engineer |
+| `forecast:destination.secret.bind` | Choose the stored credential a destination uses. | Admin, Engineer |
+| `forecast:destination.test` | Test a destination. | Admin, Engineer |
+| `forecast:destination.activate`, `forecast:destination.retire` | Activate and retire destinations. | Admin, Engineer |
+| `forecast:package.read` | Read packages and deliveries. | All three |
+| `forecast:package.create`, `forecast:package.edit` | Build and change packages. | Admin, Engineer |
+| `forecast:package.preview`, `forecast:package.transform` | Check a package against the policy and prepare its content for the audience. | Admin, Engineer |
+| `forecast:package.review.request` | Ask for a package review. | Admin, Engineer |
+| `forecast:package.approve` | Approve a package. | Admin, Engineer |
+| `forecast:package.deliver` | Deliver a sealed package. | Admin, Engineer |
+| `forecast:package.withdraw` | Withdraw a package. | Admin, Engineer |
 
 ## Automation, quality and jobs
 
 | Permission | Allows | Built-in roles |
 | --- | --- | --- |
-| `forecast:automation.simulate` | Try automation rules on a made-up indicator. | All four |
-| `forecast:automation.edit` | Create, change, enable, disable and delete automation rules and event policies. | Owner, Admin, Analyst |
-| `forecast:automation.import` | Import playbooks. | Owner, Admin, Analyst |
-| `forecast:automation.approve` | Approve an event policy. | Owner, Admin |
-| `forecast:quality.read` | Read quality debt on Home. | All four |
-| `forecast:quality.remediate` | Prepare remediation proposals. | Owner, Admin, Analyst |
-| `forecast:quality.waive` | Ask for and review time-limited quality waivers. | Owner, Admin |
-| `forecast:jobs.read` | Read every analyst's jobs, the delivery ledger and product handoffs. | All four |
+| `forecast:automation.simulate` | Try automation rules on a made-up indicator. | All three |
+| `forecast:automation.edit` | Create, change, enable, disable and delete automation rules and event policies. | Admin, Engineer |
+| `forecast:automation.import` | Import playbooks. | Admin, Engineer |
+| `forecast:automation.approve` | Approve an event policy. | Admin, Engineer |
+| `forecast:quality.read` | Read quality debt on Home. | All three |
+| `forecast:quality.remediate` | Prepare remediation proposals. | Admin, Engineer |
+| `forecast:quality.waive` | Ask for and review time-limited quality waivers. | Admin, Engineer |
+| `forecast:jobs.read` | Read every analyst's jobs, the delivery ledger and product handoffs. | All three |
 
 ## Settings and governance
 
 | Permission | Allows | Built-in roles |
 | --- | --- | --- |
-| `forecast:settings.edit` | Draft and simulate policy changes and submit them for approval. | Owner, Admin, Analyst |
-| `forecast:settings.approve` | Approve a policy version someone else drafted. | Owner, Admin |
-| `forecast:settings.publish` | Publish or cancel an approved policy rollout. | Owner, Admin |
-| `forecast:settings.restore` | Draft a restore from an earlier version. | Owner, Admin |
-| `forecast:settings.export` | Export signed settings evidence. | Owner, Admin, Auditor |
-| `forecast:settings.emergency` | Use the emergency stop and recover from it. | Owner, Admin |
-| `forecast:retention.manage` | Create and release legal holds. | Owner, Admin |
-| `forecast:reference.load` | Load the reference scenario. | Owner, Admin |
+| `forecast:settings.edit` | Draft and simulate policy changes and submit them for approval. | Admin, Engineer |
+| `forecast:settings.approve` | Approve a policy version someone else drafted. | Admin, Engineer |
+| `forecast:settings.publish` | Publish or cancel an approved policy rollout. | Admin, Engineer |
+| `forecast:settings.restore` | Draft a restore from an earlier version. | Admin, Engineer |
+| `forecast:settings.export` | Export signed settings evidence. | Admin, Engineer |
+| `forecast:settings.emergency` | Use the emergency stop and recover from it. | Admin, Engineer |
+| `forecast:retention.manage` | Create and release legal holds. | Admin, Engineer |
+| `forecast:reference.load` | Load the reference scenario. | Admin, Engineer |
 
 ## Bulk actions
 

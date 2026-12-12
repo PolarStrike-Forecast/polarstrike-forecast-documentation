@@ -2,7 +2,7 @@
 description: "Receive indicators that Frontier analysts promote from AI security events, and let Polaris read the Forecast indicator store."
 tags: [Forecast, Frontier, Polaris, Cross-product]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-12"
 ---
 
 # Receive indicators from Frontier and Polaris
@@ -29,17 +29,15 @@ Find it in **Indicators** by its tag or its hash, and publish it when it is wort
 The Frontier confirmation speaks of publishing the hash. Until it is published in Forecast, the indicator is kept but not matched or shared.
 {% endhint %}
 
-## Let Polaris read the Forecast indicator store
+## What Forecast gives Polaris investigations
 
-Polaris checks the values of every investigation against threat intelligence before it reasons about them. In Polaris settings, **Indicator store**, **Managed by** says who writes the store:
+When Forecast and Polaris run on the same Control Plane, Polaris investigations use Forecast without any setup:
 
-| Managed by | What happens |
-| --- | --- |
-| **Automatic: Forecast when it is there** | Forecast manages the store when it runs on the same Control Plane; otherwise Polaris analysts do. |
-| **Forecast: feeds, scoring and decay** | Forecast manages the store. The Polaris indicator view is read-only and shows **Managed by Forecast** with **Open Forecast**. |
-| **Analysts, in Polaris** | Polaris analysts add, import and revoke indicators themselves. |
+- Every alert is compared with the published indicators, with their scores and decay. A match moves the case up the queue and starts it with the match as evidence.
+- While a case runs, Polaris finds the reports, actors and campaigns behind a value, and may ask Forecast for an assessment.
+- When a case ends as a true positive, Polaris reports the indicators it confirmed, and Forecast records a sighting of each.
 
-When Forecast manages the store, Polaris refuses changes to it: add, score and expire indicators in Forecast instead. Investigations read the store the same way in every mode. See [Read indicators managed by Forecast](/docs/polaris/threat-intel/README.md#read-indicators-managed-by-forecast).
+Polaris has its own sources and its own list of values beside Forecast. They never change what Forecast holds: add, score and expire indicators in Forecast here. See [Intelligence in Polaris](/docs/polaris/threat-intel/README.md#with-forecast).
 
 ## If something goes wrong
 
@@ -47,7 +45,7 @@ When Forecast manages the store, Polaris refuses changes to it: add, score and e
 | --- | --- | --- |
 | **Promote to Forecast indicator** cannot be selected in Frontier | The event carries no file hash, or you lack the permission. | Read the tooltip. Ask for `forecast:manage`, or keep the event in Frontier. |
 | The promoted indicator is not matched in Atlas | It is still **Staged**. | Publish it in **Indicators**. |
-| Polaris shows **Managed by Forecast** and refuses a change | Forecast manages the store. | Make the change in Forecast, or set **Managed by** to **Analysts, in Polaris**. |
+| An investigation does not know an indicator | It is still **Staged**, or it has ended. | Publish it in **Indicators**. |
 
 ## Next steps
 
