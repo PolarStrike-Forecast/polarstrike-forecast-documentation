@@ -1,6 +1,7 @@
 # How this space is presented on the documentation home. Staff reads it on every import.
 description: "Connect feeds and exchange partners over STIX, TAXII and MISP, review indicators as their confidence ages, mark what may be shared, and send what you trust to Atlas and Frontier."
 tagline: "Threat intelligence"
-group: "Technologies"
+group: "Cybersecurity"
 order: 2
-accent: cti
+platform: "PolarStrike Security Platform"
+layer: "technology"
