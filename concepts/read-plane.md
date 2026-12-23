@@ -2,7 +2,7 @@
 description: "How a Forecast Indexer makes searches faster, what a page shows when its results lag behind, and what happens without an Indexer."
 tags: [Forecast, Concepts, Indexer, Search]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-07"
+updatedAt: "2026-12-15"
 ---
 
 # Search freshness
@@ -22,7 +22,7 @@ Forecast can keep a searchable copy of its intelligence, sightings and decisions
 | Sightings | Where indicators were observed. |
 | Decisions | What waits for a person, recalculated often because how urgent a decision is depends on the time. |
 
-Forecast brings the copies up to date in batches. When a copy falls more than two minutes behind, the pages that can read the records directly do so. Without a Forecast Indexer, every list still shows the current records your clearance allows. Adding an Indexer is described in the [platform documentation](/docs/platform/README.md).
+Forecast brings the copies up to date in batches. When a copy falls more than two minutes behind, the pages that can read the records directly do so. Without a Forecast Indexer, every list still shows the current records your clearance allows. Adding an Indexer is described in the [platform documentation](/docs/platform/README.md), and where to run it in [Plan your Indexers](/docs/platform/infrastructure/plan-your-indexers.md).
 
 ## Read a freshness note
 
