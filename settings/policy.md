@@ -2,7 +2,7 @@
 description: "Change a Forecast policy section through a draft, a simulation, an independent approval and publication, follow its rollout, and restore an earlier version."
 tags: [Forecast, Settings, Policy]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Change Forecast policy
@@ -38,10 +38,10 @@ Open **Settings** in the Forecast navigation, then **Settings**.
 | Intelligence | **Scoring** | How priority is weighed from relevance, impact, freshness and activity, the bands for **Critical**, **High** and **Medium**, and how long a signal override lasts (90 days). |
 | Intelligence | **Taxonomies** | Sectors, regions, curated tags and the kill chain, and whether only curated tags may be used. |
 | Collection | **Collection** | The default and shortest interval of a source, the most records a run may take (100,000), whether a new connector needs approval, and the daily enrichment budget (10,000). |
-| Collection | **Integrations** | Whether published indicators are pushed to Nodes, and the connection to a MISP server. |
+| Collection | **Integrations** | Whether published indicators are pushed to Nodes, and the MISP server they go to. See [Send indicators to a MISP server](#send-indicators-to-a-misp-server). |
 | Analysis and sharing | **Analytic standards** | The fields a judgment needs, the review rubric, the structured techniques, and whether citations and alternatives are required. |
 | Analysis and sharing | **Dissemination** | Whether a release needs approval, the default format, how long a package lasts (30 days), and whether a withdrawal reaches the recipients. |
-| Automation | **Automation limits** | Whether a rule must be simulated first, the daily budget of automated actions (1,000), the threshold for an approval, and the kill switch that stops them all. |
+| Automation | **Automation limits** | Whether an event policy must be simulated before its review, the daily budget of automated actions (1,000), the threshold for an approval, and the kill switch that stops them all. |
 | Automation | **Notifications** | Which events notify whom: assignments, watch changes, finished jobs, failing sources and deliveries, and how many days before a requirement is due. |
 | Governance | **Retention periods** | How long each kind of record stays. See [Manage retention and legal holds](retention.md). |
 
@@ -59,7 +59,7 @@ Select **Start a draft**.
 Then:
 
 1. Change the values. **Review changes** lists each **Setting** with its **Saved draft** and **New value**. **Save draft** keeps them.
-2. Select **Simulate**. The simulation tries the exact values on what the realm holds and reports the effect. A change after the simulation makes it a **Stale simulation**; simulate again.
+2. Select **Simulate**. The simulation tries the exact values on what the tenant holds and reports the effect. A change after the simulation makes it a **Stale simulation**; simulate again.
 3. Select **Submit for approval**.
 4. Another person reviews the exact version and selects **Approve**, or **Reject** with a reason that the author is told.
 5. Select **Publish**. The version goes into force, or starts a rollout on the sections that have one.
@@ -68,9 +68,26 @@ Then:
 
 ## Follow a rollout
 
-On **Intelligence** and **Integrations**, a published version is delivered to the running components ring by ring. **Rollout** shows each ring and target as **Not yet delivered**, **Awaiting acknowledgement**, **Applied**, **Rejected** or **Failed**. **Halt rollout** stops the promotion, and **Cancel rollout** ends it, each with a reason; targets that already applied the version keep it.
+On **Integrations**, a published version is delivered to the running components ring by ring. **Rollout** shows each ring and target as **Not yet delivered**, **Awaiting acknowledgement**, **Applied**, **Rejected** or **Failed**. **Halt rollout** stops the promotion, and **Cancel rollout** ends it, each with a reason; targets that already applied the version keep it.
 
 **Drift** compares what each target runs with the active version: **In sync**, **Drifted**, **Ahead of active** or **Not observed**. **Accept** keeps a difference you agree with.
+
+## Send indicators to a MISP server
+
+Under **Integrations**, Forecast sends its published indicators to one MISP server of yours and keeps them current there.
+
+1. **MISP URL.** The address of the server, with `https`.
+2. **Verify MISP TLS.** Leave it on, unless the server has a certificate nobody else signed.
+3. **MISP credential secret reference.** The stored key of a MISP user who may add events.
+4. **Highest marking sent to MISP.** Indicators up to this marking go there, and none above it. It is TLP:AMBER until you change it.
+5. **MISP distribution.** Who may read the indicators there: **Server default**, **Organisation**, **Community**, **Connected communities**, **All communities** or **Sharing group**.
+6. **MISP sharing group ID.** The number of the group, for the distribution **Sharing group**. MISP lists it under **Sharing Groups**.
+
+Forecast looks every few minutes for what is new and adds it as an event of up to 500 indicators, each with its TLP marking and its verdict as tags. The events are not published in MISP. A person there reviews and publishes them. When an indicator expires, is revoked, deleted, or gets another marking or verdict, Forecast deletes its attribute in MISP. With another marking or verdict that is still allowed, it is added anew.
+
+**Runtime controls** shows how the last push ended and what to do when it failed.
+
+When you enter another address, the new server gets every published indicator. What the earlier one has stays there, also when you remove the address.
 
 ## Restore an earlier version
 
@@ -99,6 +116,7 @@ The person who approves a version must not be the person who drafted it.
 | **Start a draft** cannot be selected | The section already has an open version. | Decide or withdraw the open version first. |
 | **Submit for approval** cannot be selected | The draft is not saved, has validation errors, or was not simulated with these exact values. | Save, fix the errors, then simulate again. |
 | **Approve** cannot be selected | You drafted the version. | Ask another person with the permission. |
+| Indicators do not arrive in MISP | The server does not answer, does not accept the key, or refuses the event. | Read **Result** under **MISP server** in [Runtime controls](runtime-controls.md#read-the-runtime-controls). It says what to do. |
 | The MISP address is refused | It leads somewhere Forecast may not connect to. | Use the server's reachable public address. |
 | **Rollout halted** | Someone halted it, or a target failed to apply the version. | Read the targets, fix the cause, then resume or cancel the rollout. |
 

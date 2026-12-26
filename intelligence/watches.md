@@ -2,7 +2,7 @@
 description: "Watch an identity, a saved search or a workflow record, and read every change each watch matched."
 tags: [Forecast, Watches, Notifications]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Watch intelligence for changes
@@ -55,7 +55,9 @@ Open **Analysis**, then **Watches**.
 
 ## Watch searches and workflow
 
-On **Searches and workflow**, **Watch** watches a saved search, a requirement, a report, a source or a destination. Choose the **Type**, then the **Subject** in **Choose a subject**, what to **Watch for**, and whom it notifies. The list shows each watch's **Subject**, **Type**, what it **Watches for**, whom it **Notifies** and when it was **Last checked**.
+On **Searches and workflow**, **Start a watch** watches a saved search, a requirement, a report, a source or a destination. Choose the **Type** and the **Subject**, when to **Notify** you, and what to **Watch for**. The list shows each watch's **Subject**, **Type**, what it **Watches for**, whom it **Notifies** and when it was **Last checked**.
+
+A watch on a saved search looks at every record the search finds for you, whatever the time range of the search. It tells you when a record joins or leaves them. With **Every change, including revisions** it also tells you when one of them changed.
 
 Other notifications are set elsewhere: **Alert me on** on **Indicators** tells you about new indicators at or above a severity. See [Work with indicators](catalog.md).
 
@@ -77,7 +79,7 @@ You also need a clearance at or above the marking of what you watch. See [Assign
 | **No matches yet** | Nobody else changed the identity since the watch started. | Wait; your own changes never match. |
 | A match says it was only recorded | The change was below **Notify at or above**. | Lower the severity of the watch. |
 | A watch shows **Expired** | Its expiry passed. | Select **Watching** on the profile and give a later expiry. |
-| You are not notified of any match | Watch notifications are turned off for the realm, or in your notification preferences. | Ask an administrator, or check your preferences. |
+| You are not notified of any match | Watch notifications are turned off for the tenant, or in your notification preferences. | Ask an administrator, or check your preferences. |
 
 ## Next steps
 

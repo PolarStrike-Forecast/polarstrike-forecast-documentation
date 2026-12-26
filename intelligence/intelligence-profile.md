@@ -2,7 +2,7 @@
 description: "Read an intelligence profile, weigh its signals, add evidence, publish a version, and revoke or reinstate the identity."
 tags: [Forecast, Intelligence profile, Evidence]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Review an intelligence profile
@@ -39,7 +39,7 @@ Under the name, **Marking** is the strictest marking on the identity, with its *
 | **Sightings** | Where and when it was seen. **Record sighting** adds one. |
 | **Relationships** | Links to other identities, with their direction and valid period. **Add relationship** adds one. |
 | **Field decisions** | How each field was decided, and the evidence behind it. |
-| **Evidence** | Every source record and the claims taken from it. **Download exact source payload** saves the original record. |
+| **Evidence** | Every source record and the claims taken from it. **Download the source document** saves the original record. **Verify now** reads the documents again and compares them with what was received; with many documents it checks a part each time, the oldest checks first. Forecast also checks each one every day. |
 | **Conflicts** | Claims that contradict each other and wait for a decision. See [Resolve identities and conflicts](identity-and-conflicts.md). |
 | **Versions** | Every version, what it changed, and **Compare** for any two. |
 | **Activity** | Every recorded change and decision, newest first. |
@@ -93,7 +93,7 @@ Select **Publish**. The current version and the exact evidence behind it are sea
 1. **Purpose.** Why you release it. The audience must allow the purpose.
 2. **Audience.** Who receives it. See [Define audiences and handling policy](../produce/audiences.md).
 3. **Publication context.** What the recipients need to know about this release.
-4. **Workspace** publishes it inside this realm. **Configured destination** delivers it through a destination of the audience. See [Set up a delivery destination](../produce/destinations.md).
+4. **Workspace** publishes it inside this tenant. **Configured destination** delivers it through a destination of the audience. See [Set up a delivery destination](../produce/destinations.md).
 5. **Delivery priority.** **Low**, **Normal**, **High** or **Critical**.
 6. **Evaluate release** checks the release against the policy. The button then becomes **Request approval** when an independent approval is needed, or publishes when nothing blocks it. **Release blocked** lists what stops it.
 

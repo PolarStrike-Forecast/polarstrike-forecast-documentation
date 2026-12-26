@@ -7,7 +7,7 @@ updatedAt: "2026-12-05"
 
 # Filter noise with known good values
 
-A warninglist holds values that are known to be good: your own address ranges, popular domains, public resolvers. When an indicator that arrives or that someone adds matches an enabled list, Forecast tags it as a likely false positive. Lists tag indicators; they never delete them.
+A warninglist holds values that are known to be good: your own address ranges, popular domains, public resolvers. When an indicator that a source reports for the first time or that someone adds matches an enabled list, Forecast tags it as a likely false positive. Lists tag indicators; they never delete them.
 
 | You want to | Read |
 | --- | --- |

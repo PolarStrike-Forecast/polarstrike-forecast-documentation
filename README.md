@@ -7,7 +7,7 @@ updatedAt: "2026-12-05"
 
 # Forecast overview
 
-Forecast is the threat intelligence product of PolarStrike. It collects intelligence from the sources you choose, keeps every source record as evidence, and turns that evidence into indicators, threat records and the connections between them. Analysts direct collection with requirements, analyze threats in investigations and write reports; security teams use the result in Atlas Detection Rules, and partners receive it through governed sharing.
+Forecast is the threat intelligence technology of the PolarStrike Security Platform. It collects intelligence from the sources you choose, keeps every source record as evidence, and turns that evidence into indicators, threat records and the connections between them. Analysts direct collection with requirements, analyze threats in investigations and write reports; security teams use the result in Atlas Detection Rules, and partners receive it through governed sharing.
 
 | You want to | Read |
 | --- | --- |
@@ -64,4 +64,4 @@ Forecast's pages are grouped in the navigation bar. Choose a group's name to swi
 - [Before you begin](get-started/before-you-begin.md)
 - [Quickstart](get-started/quickstart.md)
 - [From collection to sharing](concepts/collection-flow.md)
-- [Working with other products](other-products/README.md)
+- [Working with other technologies](other-products/README.md)

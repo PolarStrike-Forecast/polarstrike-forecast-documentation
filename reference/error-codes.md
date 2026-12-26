@@ -2,7 +2,7 @@
 description: "Look up a Forecast code you copied with Copy error details: what it means and what to do."
 tags: [Forecast, Reference, Errors]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Error codes
@@ -24,7 +24,7 @@ When Forecast refuses something, the screen explains the cause and what to do. *
 | --- | --- | --- |
 | `CLEARANCE_ASSIGNMENT_REQUIRED`, `CLEARANCE_UNASSIGNED` | You have no Forecast clearance. | Ask an administrator for one. See [Assign clearances](../settings/clearances.md). |
 | `QUEUE_KIND_FORBIDDEN` | Your role does not take this kind of decision. | Ask for the permission. See [Permissions](permissions.md). |
-| `PRODUCT_READ_LOCKED` | The Forecast License, or the License of the product receiving the intelligence, is not active. | Ask an administrator to apply the License. |
+| `FEATURE_NOT_LICENSED`, `PRODUCT_SOFT_LOCKED`, `PRODUCT_HARD_LOCKED` | The Forecast License, or the License of the receiver, is not active. | Ask an administrator to apply the License. |
 | `VERSION_CONFLICT` | Someone changed the record after you opened it. | Reload the page and make your change again. |
 | `VALIDATION_001` | A field is not valid, for example a search shorter than 2 characters. | Correct the field the screen points to. |
 
@@ -39,7 +39,7 @@ When Forecast refuses something, the screen explains the cause and what to do. *
 | `SOURCE_MARKING_EXCEEDS_CLEARANCE`, `SOURCE_OWNER_CLEARANCE_INVALID` | Your clearance, or the owner's, is below the source's default marking. |
 | `SOURCE_RECORD_LIMIT_EXCEEDS_POLICY` | **Maximum records per run** is above what the **Collection** policy allows. |
 | `SOURCE_CREDENTIAL_REFERENCE_INVALID` | The credential chosen for the source cannot be used. |
-| `SOURCE_NETWORK_ROUTE_NOT_PRIVATE`, `SOURCE_NETWORK_ROUTE_PROXY_UNAVAILABLE` | The **Network route** refused the endpoint, or its proxy is not available. |
+| `SOURCE_NETWORK_ROUTE_NOT_PRIVATE` | The **Network route** allows only private addresses, and the endpoint resolves to a public one. |
 | `SOURCE_SAMPLE_FETCH_FAILED`, `SOURCE_SAMPLE_ENDPOINT_REJECTED` | The endpoint could not be reached, or answered with an error. |
 | `SOURCE_SAMPLE_AUTH_REJECTED`, `SOURCE_SAMPLE_AUTH_UNRESOLVED` | The provider refused the credential, or the credential could not be read. |
 | `SOURCE_SAMPLE_TOO_LARGE`, `SOURCE_SAMPLE_COLLECTION_UNAVAILABLE` | The document is larger than 128 MiB, or the server has no collection Forecast can read at that address. |
@@ -55,13 +55,16 @@ When Forecast refuses something, the screen explains the cause and what to do. *
 | `INDICATOR_VALUE_INVALID`, `INDICATOR_TYPE_VALUE_MISMATCH` | The value is not something to look for, or not of the chosen type. |
 | `INDICATOR_CONFIDENCE_INVALID` | Confidence is not between 0 and 100. |
 | `INDICATOR_NOT_STAGED`, `INDICATOR_NOT_REVOCABLE`, `INDICATOR_REVOKED` | The indicator is not in the state the action needs. |
-| `CSV_EMPTY`, `CSV_TOO_LARGE`, `CSV_INVALID_HEADER`, `CSV_DUPLICATE_COLUMN`, `CSV_VALUE_COLUMN_REQUIRED`, `CSV_ROW_LIMIT_EXCEEDED` | The table to import is empty, too large, or its first line does not name the columns. |
+| `CSV_EMPTY`, `CSV_INVALID`, `CSV_INVALID_HEADER`, `CSV_DUPLICATE_COLUMN`, `CSV_VALUE_COLUMN_REQUIRED` | The table to import has no rows, is not text in UTF-8, or its first line does not name the columns. |
+| `CSV_NAME_INVALID` | The name of the table's file cannot be used. |
+| `CSV_ROW_INVALID`, `CSV_ROW_TOO_LONG` | One row of the table cannot be read. The job names the line and the reason. |
+| `IMPORT_REFUSED_ROWS` | The import stopped after 10,000 refused rows. |
+| `IMPORT_FILE_GONE`, `IMPORT_FILE_DAMAGED` | The stored table expired, or it is not the one that was uploaded. Import the file again. |
 | `MATCH_BATCH_TOO_LARGE`, `MATCH_VALUE_INVALID` | More than 1,000 values to look up, or one value longer than 4,096 characters. |
-| `EMBEDDINGS_NOT_CONFIGURED` | Searching by meaning has no language model. Forecast ranks by words instead. |
 | `BULK_SELECTION_TOO_LARGE`, `BULK_SELECTION_EMPTY`, `BULK_NOTHING_ELIGIBLE` | The selection holds more than 1,000 records, none, or none the action applies to. |
 | `BULK_REASON_INVALID`, `BULK_TAGS_INVALID`, `BULK_INVESTIGATION_REQUIRED` | The action needs a reason, valid tags or an investigation. |
 | `JOB_PREVIEW_STALE`, `JOB_PREVIEW_NOT_FOUND`, `JOB_PREVIEW_MISMATCH` | The preview is older than 15 minutes, or the records changed. Preview again. |
-| `EXPORT_TOO_LARGE`, `EXPORT_FORMAT_UNSUPPORTED` | More than 10,000 records, or a format these records cannot take. |
+| `EXPORT_TOO_LARGE`, `EXPORT_FORMAT_UNSUPPORTED` | The file would be larger than 4 GB, or these records cannot take this format. |
 | `JOB_ARTIFACT_EXPIRED`, `JOB_ARTIFACT_REQUESTER_ONLY`, `JOB_ARTIFACT_CLEARANCE_INSUFFICIENT` | The export file is gone, belongs to someone else, or holds records above your clearance. |
 | `JOB_NOT_CANCELLABLE`, `JOB_CANCEL_NOT_PERMITTED`, `JOB_RETRY_REQUESTER_ONLY`, `JOB_NOTHING_TO_RETRY` | The job has finished, or only the person who started it may cancel or retry it. |
 | `WATCH_NO_PUBLISHABLE_INDICATORS`, `WATCH_NO_EXPRESSIBLE_INDICATORS`, `WATCH_INDICATOR_LIMIT_EXCEEDED` | **Watch in SIEM** found no published indicator it can match, or more than 500. |
@@ -85,20 +88,21 @@ When Forecast refuses something, the screen explains the cause and what to do. *
 | --- | --- |
 | `DELIVERY_DESTINATION_TEST_REQUIRED`, `DELIVERY_DESTINATION_TEST_FAILED` | A destination is activated only after a test that passed in the last 24 hours. |
 | `DELIVERY_DESTINATION_URL_BLOCKED`, `DELIVERY_DESTINATION_EXPORT_REF_INVALID` | The destination address is not allowed, or the export location is not valid. |
-| `DELIVERY_DESTINATION_KIND_INVALID`, `DELIVERY_DESTINATION_PRODUCT_UNAVAILABLE` | The destination type is unknown, or the receiving product is not installed. |
+| `DELIVERY_DESTINATION_KIND_INVALID`, `DELIVERY_DESTINATION_PRODUCT_UNAVAILABLE` | The destination type is unknown, or the receiver is not installed. |
 | `DELIVERY_DESTINATION_TRANSITION_INVALID`, `DELIVERY_DESTINATION_RETIRED` | The destination is not in a state that allows this step, or it is retired. |
+| `DELIVERY_FILE_NOT_READY` | The delivery to a file export has not written its file yet. |
 | `PACKAGE_DESTINATIONS_REQUIRED`, `PACKAGE_EXPIRY_INVALID`, `PACKAGE_KIND_INVALID`, `PACKAGE_FORMAT_INVALID` | The package is missing a destination, or its lifetime, kind or format is not valid. |
 | `PACKAGE_HUNT_QUERIES_INVALID`, `PACKAGE_HUNT_HYPOTHESIS_INVALID` | A hunt package needs a hypothesis, a scope and a query. |
 | `PACKAGE_NOT_APPROVED`, `PACKAGE_NOT_EDITABLE`, `PACKAGE_ALREADY_WITHDRAWN` | The package is not in the state the action needs. |
 | `PACKAGE_WITHDRAWAL_CONFIRMATION_MISMATCH`, `PACKAGE_WITHDRAWAL_REASON_INVALID` | Type the package name exactly, and give a reason of at least 8 characters. |
 | `PUBLICATION_PURPOSE_CODE_INVALID`, `PUBLICATION_WITHDRAWAL_SCOPE_INVALID`, `PUBLICATION_WITHDRAWAL_REASON_INVALID` | The purpose, the withdrawal scope or the reason is not valid. |
-| `INTELLIGENCE_REQUEST_CLEARANCE_UNASSIGNED` | A product request came from someone without a Forecast clearance. |
+| `INTELLIGENCE_REQUEST_CLEARANCE_UNASSIGNED` | An intelligence request came from someone without a Forecast clearance. |
 
 ## Settings and automation
 
 | Code | Means |
 | --- | --- |
-| `SETTINGS_POLICY_OPEN_VERSION_EXISTS`, `SETTINGS_CHANGE_EMPTY` | A version of this policy is already open, or the change holds nothing. Decide the open version first. |
+| `SETTINGS_POLICY_OPEN_VERSION_EXISTS` | A version of this policy is already open. Decide it first. |
 | `MISP_URL_BLOCKED` | The MISP address leads somewhere Forecast may not connect to. |
 | `CLEARANCE_SELF_MODIFY_FORBIDDEN`, `CLEARANCE_CEILING_EXCEEDS_GRANTOR`, `CLEARANCE_USER_INVALID` | You cannot change your own clearance or grant more than your own, or the person is not an active user. See [Assign clearances](../settings/clearances.md). |
 | `AUTOMATION_TLP_EXCEEDS_CLEARANCE` | The rule sets a marking above your clearance. |

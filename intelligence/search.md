@@ -28,7 +28,7 @@ Open **Overview**, then **Discover**. The search box in the top bar, **Search an
 4. **Search actions** saves, shares and explains the search, and acts on the records found. See [Use the search actions](#use-the-search-actions).
 5. **Available fields.** Every field the records found hold a value in, over the whole time range, not only the page on screen, so the list stays the same as you move between pages. Select a field to see its most common values, add it as a column, or keep only records that have it.
 6. **Records** lists what was found, with the count. **Field statistics** shows the values of every field instead.
-7. **Sort** orders the records: **Last updated**, **Newest**, **Most connected**, **Confidence**, **Severity** or **Name**. **CSV** beside it saves the records found, up to 10,000, as a spreadsheet file.
+7. **Sort** orders the records: **Last updated**, **Newest**, **Most connected**, **Confidence**, **Severity** or **Name**. **CSV** beside it saves the records found as a spreadsheet file. A file of more than 100,000 records lists them by the date they were added, newest first.
 
 The chart above the records shows when the records found last changed. Drag over it to narrow the time. **No breakdown** splits it by a field such as `type` or `source`. Beside it, **peak** is the highest count in one bar, **buckets** the bars that hold records, and the time is how long the search took, network included.
 

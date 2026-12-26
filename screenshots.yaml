@@ -1,4 +1,4 @@
-# Screenshots of the Forecast documentation space, captured by scripts/docs/capture_docs_screenshots.py
+# Screenshots of the Forecast documentation space, captured by polarstrike-tests/scripts/docs/capture_docs_screenshots.py
 # from the local stack. Each entry also writes its dark twin (<file stem>-dark.webp).
 
 # Read the Home view (overview/home.md)
@@ -463,8 +463,8 @@
     - {target: ":text-is('Handoff')", side: right}
     - {target: ":text-is('Outcome')", side: right}
     - {target: ":text-is('Timing')", side: right}
-  alt: "Product handoffs in Sharing with each Detection Rule handed to Atlas, its outcome in Atlas and when it was requested and last synchronized"
-  caption: "Product handoffs"
+  alt: "Handoffs in Sharing with each Detection Rule handed to Atlas, its outcome in Atlas and when it was requested and last synchronized"
+  caption: "Handoffs"
 - file: forecast-product-requests.webp
   route: /console/forecast/sharing?view=requests
   wait_for: "table tbody tr"
@@ -477,8 +477,8 @@
     - {target: "table tbody tr >> nth=0 >> :text-is('203.0.113.45')", side: bottom}
     - {target: "table tbody tr >> nth=5 >> td >> nth=1", side: bottom}
     - {target: "table tbody tr >> nth=5 >> td >> nth=3 >> :text-is('Awaiting answer')", side: bottom}
-  alt: "Product requests in Sharing with the values Atlas analysts asked about, the product that asked, the state and the answer"
-  caption: "Product requests"
+  alt: "Intelligence requests in Sharing with the values Atlas analysts asked about, the technology that asked, the state and the answer"
+  caption: "Intelligence requests"
 
 # Run an investigation (intelligence/investigations.md)
 - file: forecast-investigations.webp
@@ -1280,12 +1280,12 @@
   caption: "New organization"
 - file: forecast-reference-data.webp
   route: /console/forecast/settings?domain=reference
-  wait_for: "role=button[name='Load into this realm']"
+  wait_for: "role=button[name='Load into this tenant']"
   replace: [["forecast-reference-scenario.v1", "1"]]
   callouts:
     - {target: "main >> :text-is('Not Loaded')", side: bottom}
-    - {target: "role=button[name='Load into this realm']", side: bottom}
-  alt: "Reference data with the reference scenario, its state and Load into this realm"
+    - {target: "role=button[name='Load into this tenant']", side: bottom}
+  alt: "Reference data with the reference scenario, its state and Load into this tenant"
   caption: "Reference data"
 
 # Quickstart (get-started/quickstart.md)

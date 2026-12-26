@@ -119,7 +119,7 @@ Every page shows only what your clearance lets you read. See [Assign clearances]
 | A list says it has no records yet | No source has brought this kind of record. | Add a source that brings it. See [Add a source](../collect/add-a-source.md). |
 | **Nothing matches** | The search or the filters leave nothing. | Select **Clear filters**. |
 | A filter says **There is nothing to filter by yet.** | No record of this list has a value for that filter. | Nothing to do. The filter fills when records have values. |
-| **No source has named a location yet, so no country is shaded.** | No source brings locations. | Add locations by hand on **Locations**, or a source that names them. |
+| **No location is recorded yet.** below the map | No source brings locations, and no description of an actor names one. | Add locations by hand on **Locations**, or a source that names them. |
 | **Add group** or **Export** is missing | You lack the permission. | Ask for the permission in the table above. |
 
 ## Next steps

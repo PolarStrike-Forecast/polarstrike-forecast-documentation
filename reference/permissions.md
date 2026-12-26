@@ -2,7 +2,7 @@
 description: "Every Forecast permission, what it allows, and which built-in roles hold it."
 tags: [Forecast, Reference, Permissions]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-08"
+updatedAt: "2026-12-24"
 ---
 
 # Permissions
@@ -20,12 +20,12 @@ Every Forecast page and action checks a permission. An administrator grants perm
 
 | Role | What it holds in Forecast |
 | --- | --- |
-| **Platform administrator** | Every permission, in every realm. |
-| **Realm administrator** | Every Forecast permission in its realm. It is the only built-in role that reads and records source cost bands. |
+| **Platform administrator** | Every permission, in every tenant. |
+| **Tenant administrator** | Every Forecast permission in its tenant. It is the only built-in role that reads and records source cost bands. |
 | **Security engineer** | Every Forecast permission except the source cost bands: feeds and sources, curation, publication, sharing and Forecast settings. |
 | **Security analyst** | Reads indicators and intelligence it is cleared for, verifies evidence, tries automation rules, and works investigations: opens, analyzes, closes and exports them and asks for reviews. It changes no configuration, publishes nothing and approves nothing. |
 
-In the tables below, **All three** means Realm administrator, Security engineer and Security analyst. **Admin, Engineer** means Realm administrator and Security engineer. **Admin, Engineer, Analyst** adds Security analyst. The Platform administrator holds every permission and is not repeated.
+In the tables below, **All three** means Tenant administrator, Security engineer and Security analyst. **Admin, Engineer** means Tenant administrator and Security engineer. **Admin, Engineer, Analyst** adds Security analyst. The Platform administrator holds every permission and is not repeated.
 
 ## The broad permissions
 
@@ -45,7 +45,6 @@ These cover whole areas. The built-in roles hold them, and the fine-grained perm
 | Permission | Allows | Built-in roles |
 | --- | --- | --- |
 | `forecast:intelligence.read` | Read intelligence profiles, decisions and watches. | All three |
-| `forecast:intelligence.create` | Add intelligence by hand. | Admin, Engineer |
 | `forecast:intelligence.assert` | Add evidence, sightings, relationships, verdicts and attribution judgments. | Admin, Engineer |
 | `forecast:intelligence.review` | Review claims, identity candidates and conflicts. | Admin, Engineer |
 | `forecast:intelligence.resolve` | Edit a profile, override a signal, decide conflicts, merge, split and revert. | Admin, Engineer |
@@ -75,8 +74,8 @@ These cover whole areas. The built-in roles hold them, and the fine-grained perm
 | `forecast:source.security.read` | Read changes in a source's behavior. | All three |
 | `forecast:source.security.review` | Challenge where a source's records came from. | Admin, Engineer |
 | `forecast:source.contribution.read` | Compare what each source brings. | All three |
-| `forecast:source.cost.read` | Read the cost band of a source contract. | Realm administrator |
-| `forecast:source.cost.manage` | Record a new cost band. | Realm administrator |
+| `forecast:source.cost.read` | Read the cost band of a source contract. | Tenant administrator |
+| `forecast:source.cost.manage` | Record a new cost band. | Tenant administrator |
 
 ## Requirements, investigations and reports
 
@@ -131,7 +130,7 @@ These cover whole areas. The built-in roles hold them, and the fine-grained perm
 | `forecast:quality.read` | Read quality debt on Home. | All three |
 | `forecast:quality.remediate` | Prepare remediation proposals. | Admin, Engineer |
 | `forecast:quality.waive` | Ask for and review time-limited quality waivers. | Admin, Engineer |
-| `forecast:jobs.read` | Read every analyst's jobs, the delivery ledger and product handoffs. | All three |
+| `forecast:jobs.read` | Read every analyst's jobs, the delivery ledger and handoffs. | All three |
 
 ## Settings and governance
 

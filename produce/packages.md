@@ -46,9 +46,9 @@ Further down, add **Handling caveats**, choose when it **Expires**, and tick the
 
 | Package kind | What it carries | Where it goes |
 | --- | --- | --- |
-| **Intelligence package** | The intelligence you add to it. | Any destination of the audience except a PolarStrike product. |
-| **Hunt package** | A **Hypothesis**, a **Scope** and at least one **Query** in **StrikeQL**, **Sigma** or **STIX pattern**, with the intelligence behind them. | A PolarStrike product, such as Atlas, where it becomes a planned hunt. |
-| **Detection proposal** | **Logic** in one of the same formats, tests with an **Expected** result of **Match** or **No match**, and the intelligence behind it. | A PolarStrike product, where it becomes a disabled draft rule that waits for review. |
+| **Intelligence package** | The intelligence you add to it. | Any destination of the audience except a PolarStrike technology. |
+| **Hunt package** | A **Hypothesis**, a **Scope** and at least one **Query** in **StrikeQL**, **Sigma** or **STIX pattern**, with the intelligence behind them. | A PolarStrike technology, such as Atlas, where it becomes a planned hunt. |
+| **Detection proposal** | **Logic** in one of the same formats, tests with an **Expected** result of **Match** or **No match**, and the intelligence behind it. | A PolarStrike technology, where it becomes a disabled draft rule that waits for review. |
 
 A hunt query in StrikeQL looks like this. See the [StrikeQL documentation](/docs/strikeql/README.md).
 

@@ -2,7 +2,7 @@
 description: "Define who may receive intelligence: an audience's marking ceiling, purposes and handling, its recipients, and a preview of what the policy allows."
 tags: [Forecast, Sharing, Audiences, TLP]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Define audiences and handling policy
@@ -62,7 +62,7 @@ When you add a recipient, choose its **Recipient type**:
 
 | Recipient type | Who it is |
 | --- | --- |
-| **Workspace user** | A person of this realm. |
+| **Workspace user** | A person of this tenant. |
 | **Organization** | A partner organization. See [Manage partner organizations](../settings/organizations.md). |
 | **TAXII subscriber** | An API key that reads the Forecast TAXII server. |
 
@@ -92,7 +92,7 @@ An administrator grants these in roles. The names are the ones listed under **Id
 | The audience cannot be deleted | It has releases or other history Forecast keeps. | Make it inactive in **Audience status**. |
 | A release to the audience is refused | No active recipient is cleared for its marking, or the purpose is not allowed. | Add or reactivate a recipient, or check **Allowed purposes**. Use **Policy preview** to see the reason. |
 | **Select an organization** offers nothing | No partner organization is registered. | Add one first. See [Manage partner organizations](../settings/organizations.md). |
-| **Select an API key** offers nothing | No active API key may read the TAXII server. | Ask an administrator for a subscriber key. |
+| **Select an API key** offers nothing | No active API key may read the TAXII server. | Create one with the preset **Forecast TAXII subscriber key**, or ask an administrator for it. See [Create an API key](/docs/platform/identity/create-an-api-key.md). |
 
 ## Next steps
 

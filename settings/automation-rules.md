@@ -7,7 +7,7 @@ updatedAt: "2026-12-05"
 
 # Automate indicator curation
 
-An automation rule curates indicators as they arrive from sources, imports or by hand: it adds tags, sets the confidence, the severity or the marking, or publishes them. Matching rules run in priority order. Rules change the indicator only; they never delete anything.
+An automation rule curates indicators as they arrive from sources, imports or by hand: it adds tags, sets the confidence, the severity or the marking, or publishes them. Matching rules run in priority order, once for each new indicator, and a source that reports the indicator again leaves what they set. A rule only makes a marking stricter. Rules change the indicator only; they never delete anything.
 
 | You want to | Read |
 | --- | --- |
@@ -50,7 +50,7 @@ Select **New rule**.
 
 Select **Simulate**, describe a made-up indicator by its type, value, confidence and tags, and select **Run simulation**. **Simulation result** shows which rules matched and what each would change, or **No rules matched**. Nothing is saved. Use documentation values for the test, such as `203.0.113.45` or `login.example.com`.
 
-The **Automation limits** policy asks for a simulation before a rule is enabled, sets the daily budget of automated actions (1,000), and holds the kill switch that stops them all. See [Change Forecast policy](policy.md).
+The **Automation limits** policy asks for a simulation before an event policy is approved, sets the daily budget of automated actions (1,000), and holds the kill switch that stops them all. Each tag, confidence, severity, marking and publication that a rule sets takes one action. Indicators that arrive after the budget is spent stay as they arrived, so raise it before you enable a rule that matches much of what a large source brings. See [Change Forecast policy](policy.md).
 
 ## Set event policies and playbooks
 

@@ -7,12 +7,13 @@ updatedAt: "2026-12-05"
 
 # Run bulk actions and exports
 
-A bulk action or an export runs as a job in the background. Before it runs you see exactly which records it touches; each record then goes through the same checks as the single action, and the job keeps a result for every record.
+A bulk action, an export and the import of a table run as jobs in the background. Before a bulk action or an export runs you see exactly which records it touches; each record then goes through the same checks as the single action, and the job keeps a result for every record.
 
 | You want to | Read |
 | --- | --- |
 | Publish, revoke, tag or decide many records at once | [Run a bulk action](#run-a-bulk-action) |
 | Save intelligence to a file | [Export intelligence](#export-intelligence) |
+| Bring in a table of indicators | [Import a table](../collect/import.md#import-a-table) |
 | See what is running and what finished | [Follow your jobs](#follow-your-jobs) |
 | Read a job's result, download its file, retry or cancel it | [Open a job](#open-a-job) |
 
@@ -50,7 +51,7 @@ Select **Export** on **Indicators** or on a page of the threat landscape, or **E
 1. **Format.** **CSV**, **JSON** or **STIX 2.1 bundle**. STIX 2.1 is offered for indicators and intelligence records, not for decisions.
 2. **Preview export** shows how many records your clearance includes, the fields, the markings and how long the file is kept.
 
-After the preview the button reads **Export** and the number of records. Records above your clearance are never included. One export holds up to 10,000 records, and its file can be downloaded for seven days, only by the person who asked for it.
+After the preview the button reads **Export** and the number of records. Records above your clearance are never included. An export holds every record you chose, however many there are, and one file has up to 4 GB. It can be downloaded for seven days, only by the person who asked for it.
 
 ## Follow your jobs
 
@@ -58,10 +59,10 @@ After the preview the button reads **Export** and the number of records. Records
 
 Open **Settings**, then **Jobs**.
 
-1. **Job kind**, **Job state** and **Requester** keep some jobs: indicator bulk actions, decisions, exports or enrichment, in one state, yours or other analysts'.
+1. **Job kind**, **Job state** and **Requester** keep some jobs: indicator bulk actions, indicator imports, decisions, exports or enrichment, in one state, yours or other analysts'.
 2. **Tag indicators** is one of the jobs, with its kind below it: here an indicator bulk action. Select a job to open it.
-3. **Progress** shows the records done, as a bar of succeeded, skipped and failed records.
-4. **Outcome.** How many records succeeded, failed or were skipped, or for an export how many records the file holds.
+3. **Progress** shows the records done, as a bar of succeeded, skipped and failed records. For an import and an export it is the part of the work that is done.
+4. **Outcome.** How many records succeeded, failed or were skipped. For an import, how many rows were imported and refused, and for an export, how many records the file holds.
 
 | State | Means |
 | --- | --- |
@@ -84,9 +85,9 @@ Without `forecast:jobs.read` the list shows only your own jobs.
 2. **Progress.** What the job has done and what is left.
 3. **File** shows the file of an export: its name, how many records it holds, its size and when it expires.
 
-A bulk action job has **Download receipt** instead, which saves the job's record: what was asked, by whom, and the result of every record. It lists its records under **Items**, each with its outcome and, when it did not change, why. **Item outcome** keeps the records of one outcome.
+A bulk action job has **Download receipt** instead, which saves the job's record: what was asked, by whom, and the result of every record. It lists its records under **Items**, each with its outcome and, when it did not change, why. **Item outcome** keeps the records of one outcome. The job of an import lists only its **Refused rows**, each with its line in the file.
 
-When some records failed, **Retry failed items** runs those that can be retried again, as a new job; only the person who started the job can retry. **Cancel job** stops a job that is still running. Changes already made stay made.
+When some records failed, **Retry failed items** runs those that can be retried again, as a new job. An import that stopped has **Continue import**, and an export that failed or whose file expired has **Export again**. Only the person who started the job can do this. **Cancel job** stops a job that is still running. Changes already made stay made.
 
 ## Who can do what
 
@@ -108,7 +109,8 @@ An administrator grants these in roles. The names are the ones listed under **Id
 | Running says the preview is out of date | The preview is older than 15 minutes, or the records changed. | Select **Preview changes** again. |
 | **Some records did not change** | Some records failed or were skipped. | Read the reason on each row of **Items**, then **Retry failed items**. |
 | **Download file** is unavailable | The file expired after seven days, you did not ask for it, or your clearance no longer covers it. | Point at the button to read why. Run the export again. |
-| The selection is refused as too large | A bulk action takes up to 1,000 records, an export up to 10,000. | Narrow the filters and run it in parts. |
+| The selection is refused as too large | A bulk action takes up to 1,000 records. | Narrow the filters and run it in parts. |
+| **The job stopped** on an export, because its file would be too large | One file has up to 4 GB. | Narrow the filters and export in parts. |
 
 ## Next steps
 

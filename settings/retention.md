@@ -2,7 +2,7 @@
 description: "Set how long each kind of Forecast record stays, read the daily retention passes, and protect records from them with legal holds."
 tags: [Forecast, Retention, Legal hold]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Manage retention and legal holds
@@ -26,7 +26,7 @@ Select **Retention periods**. It is a policy section: changes go through a draft
 1. **Source records.** Days the records collected from sources stay. 365 unless changed.
 2. **Assertions.** Days the claims taken from them stay. 1,095 unless changed.
 3. **Reports.** Days finished reports stay. 2,555 unless changed.
-4. **Governance events.** Days decisions and other governance events stay. 2,555 unless changed.
+4. **Governance events.** Days the record of each decision and change stays in the database. 2,555 unless changed. After that, it stays in the Index `forecast-activity`, as long as the Indexer policy of that Index keeps it.
 5. **Legal holds block deletion.** A legal hold stops retention from removing what it covers.
 6. **Archive before delete.** Records are archived before they leave the working set.
 
@@ -39,7 +39,7 @@ Each period takes 1 to 36,500 days.
 Select **Legal holds**, then **Create legal hold**.
 
 1. **Hold name.** What the hold is for, such as an investigation preservation order.
-2. **Scope.** **Workspace** holds everything retention could remove in the realm. **Report**, **Investigation**, **Source evidence** or **Assertion** holds the exact records you search and select.
+2. **Scope.** **Tenant** holds everything retention could remove in the tenant. **Report**, **Investigation**, **Source evidence** or **Assertion** holds the exact records you search and select.
 3. **Preservation reason.** Why the evidence must stay. At least 8 characters; it becomes audit evidence.
 4. **Create legal hold** places it.
 
@@ -66,7 +66,7 @@ An administrator grants these in roles. The names are the ones listed under **Id
 | **Retention governance is restricted** | Your role cannot manage retention. | Ask for `forecast:retention.manage`. |
 | **No completed retention pass** | No retention policy was published yet, or the first pass has not run. | Publish the retention periods, then wait a day. |
 | **Create legal hold** cannot be selected in the sheet | The name, the reason or the scope is missing. | Give a name, a reason of at least 8 characters, and select the records. |
-| **No records under this retention policy** | Nothing of that kind can be removed by retention. | Choose another scope, or **Workspace**. |
+| **No records under this retention policy** | Nothing of that kind can be removed by retention. | Choose another scope, or **Tenant**. |
 
 ## Next steps
 

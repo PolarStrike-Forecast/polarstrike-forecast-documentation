@@ -26,15 +26,30 @@ The source workspace is one form in these sections. See [Add a source](add-a-sou
 
 | Section | What you set there |
 | --- | --- |
-| **Connection** | The endpoint, the **Network route** (**Default egress**, **Private route** or **Managed proxy**) and the **Timeout in seconds**. |
-| **Collection** | The interval, how Forecast remembers where it stopped (**Incremental high-water mark**, **Provider cursor**, **Time window** or **Full snapshot**), the **Concurrency** and the **Maximum records per run**. |
-| **Mapping** | What records become (**Normalized target**), the **Controlled vocabulary**, and the fields that hold each record's value, type, confidence and description. |
-| **Policy** | Whether to remove duplicates, reject invalid records, hold records with an unknown marking, allow enrichment, and how many days to keep the raw evidence. |
+| **Connection** | The endpoint, the **Network route** (**Default**, or **Private addresses only** to refuse an endpoint that resolves to a public address) and the **Timeout in seconds**. |
+| **Collection** | The interval, **What a run reads** of a TAXII or MISP server (see [Read everything or only what changed](#read-everything-or-only-what-changed)) and the **Maximum records per run**. |
+| **Mapping** | For mapped JSON, the fields that hold each record's value, type, confidence, description and more. For TAXII, the one collection to read. |
+| **Policy** | Whether to remove duplicates, reject invalid records, hold records with an unknown marking, allow enrichment, and how many days to keep a sample. |
 | **Quality** | The share of records that must be accepted, the latest a run may be, whether to notice changes in the feed's structure, and the size of the validation sample. |
-| **Routing** | The review queue its records go to, whether they may be published automatically, and the requirements they serve. |
+| **Routing** | The requirements its records serve. |
 | **Observability** | Whether a failed run alerts its owner, and after how many failures in a row. |
 
 A source that is active must be paused before you change it. Write a **Change summary** and select **Save draft**; **Discard** drops your changes. Each save is a new version of the settings, which must be validated and activated again.
+
+**Changes** at the end of the workspace lists every version that was saved and every change of state, with its reason, who did it and when.
+
+### Read everything or only what changed
+
+A TAXII or MISP server is read page by page. A run that reaches **Maximum records per run** stops there, and the next one goes on behind it, until the whole server is read.
+
+- **What changed since the last run** then reads only new and changed records. An indicator that the server does not change expires at the end of its type's validity.
+- **Everything, from the beginning** reads the whole server again. Every indicator it still holds is renewed, so none expires while it is there. Choose this for a server that you want Forecast to mirror.
+
+If you change the endpoint or the wire format, Forecast reads the source from its beginning.
+
+### Indicators a source withdraws
+
+A MISP attribute that is deleted or no longer marked for detection, and a STIX or TAXII object that is revoked, ends the report of that source. When no other source reports the indicator and no analyst confirmed it, its confidence falls to 0 and Nodes stop acting on it. Its page shows when the source withdrew it.
 
 ## Read a run
 

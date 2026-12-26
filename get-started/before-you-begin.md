@@ -2,7 +2,7 @@
 description: "Check the License, roles, clearance, network access and optional components Forecast needs before you connect a source."
 tags: [Forecast, Prerequisites, Access]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-24"
 ---
 
 # Before you begin
@@ -30,7 +30,7 @@ Every Forecast page and action checks a permission, and an administrator grants 
 
 | Role | In Forecast |
 | --- | --- |
-| **Platform administrator**, **Realm administrator** | Everything, including clearances, policy approval and publication, the emergency stop, legal holds and the reference scenario. Only these two read and record source cost bands. |
+| **Platform administrator**, **Tenant administrator** | Everything, including clearances, policy approval and publication, the emergency stop, legal holds and the reference scenario. Only these two read and record source cost bands. |
 | **Security engineer** | Runs Forecast: feeds and sources, curation, publication, sharing, clearances and Forecast settings. |
 | **Security analyst** | Reads indicators and intelligence, and works investigations. Changes no configuration and publishes nothing. |
 
@@ -40,13 +40,14 @@ The complete list is in [Permissions](../reference/permissions.md). To give some
 
 A permission says what a person may do; a Forecast clearance says what they may read. Each person needs a clearance with a role tier (**Analyst**, **Reviewer**, **Consumer** or **Admin**) and a TLP ceiling. Without one, they read no marked intelligence and most actions are refused.
 
-In a realm with no clearance yet, the first one must be **Admin** with **TLP:RED**. See [Assign clearances](../settings/clearances.md).
+In a tenant with no clearance yet, the first one must be **Admin** with **TLP:RED**. See [Assign clearances](../settings/clearances.md).
 
 ## Network access for sources
 
 The Control Plane reads each source over HTTPS, from the **Endpoint** the source names. Allow outbound HTTPS from the Control Plane to every endpoint you use; the free templates in the [Quickstart](quickstart.md) fill theirs in for you.
 
-- Forecast refuses an endpoint that resolves to a private or internal address, unless the source's **Network route** is **Private route**. **Managed proxy** sends the request through the platform's proxy.
+- An endpoint inside your network works as well. Set the source's **Network route** to **Private addresses only**, and Forecast refuses it as soon as its name resolves to a public address.
+- If the Control Plane reaches the internet through a proxy, an administrator names the proxy in its settings. Every source with an https address then uses it.
 - Forecast never follows a redirect. Give the final address.
 - When the Control Plane cannot reach the endpoint, **Fetch sample** fails and runs stop at their first stage.
 
@@ -61,7 +62,7 @@ Nobody types a credential into a source. Store it for the platform first, then c
 | Component | What it adds | Without it |
 | --- | --- | --- |
 | An Indexer for Forecast | Fast search over indicators, threat records, relationships, sightings and decisions. | Lists show the current records your clearance allows, read directly. See [Search freshness](../concepts/read-plane.md) and [Enroll an Indexer](/docs/platform/infrastructure/enroll-an-indexer.md). |
-| Atlas on the same Control Plane | Detection Rules from indicators, indicator matches on your Telemetry, hunt and detection packages Atlas receives, and questions from Atlas analysts. | Forecast still collects, curates and shares. See [Use Forecast intelligence in Atlas](../other-products/atlas.md). |
+| Atlas in the same deployment | Detection Rules from indicators, indicator matches on your Telemetry, hunt and detection packages Atlas receives, and questions from Atlas analysts. | Forecast still collects, curates and shares. See [Use Forecast intelligence in Atlas](../other-products/atlas.md). |
 | Enrichment providers | Context from outside services for the indicators you choose. | Indicators carry only what sources and analysts gave them. See [Configure enrichment providers](../collect/enrichment-providers.md). |
 
 ## If something goes wrong

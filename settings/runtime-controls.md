@@ -28,6 +28,8 @@ Open **Settings** in the Forecast navigation, then **Settings**, then **Runtime 
 4. **In force** shows the version each section runs, or **Defaults** when none was published. **Published** says when.
 5. **Open version** names a version that waits for a decision. Select a section to open it. See [Change Forecast policy](policy.md).
 
+When a MISP server is set, **MISP server** shows its address, how the **Last push** ended, and a **Result** that says how many indicators were sent or taken back, or why the push failed and what to do. See [Send indicators to a MISP server](policy.md#send-indicators-to-a-misp-server).
+
 ## Stop Forecast automation
 
 Select **Emergency stop**. The stop halts at once:
@@ -44,7 +46,7 @@ Analysis and evidence stay available. Give the **Emergency reason**, confirm who
 While the stop is on, sources do not collect and nothing is released. Recover as soon as the cause is contained.
 {% endhint %}
 
-To recover, select **Recover runtime**, give the **Recovery reason**, confirm who you are and type the phrase, then select **Recover runtime**. Forecast restores what its running components use from the active **Intelligence** and **Integrations** versions, then resumes.
+To recover, select **Recover runtime**, give the **Recovery reason**, confirm who you are and type the phrase, then select **Recover runtime**. Forecast puts the published **Integrations** in force again, then resumes.
 
 ## Export signed settings evidence
 
@@ -52,7 +54,7 @@ Select **Export signed evidence**, give the reason, and confirm. The file holds 
 
 ## Read the settings audit
 
-Select **Audit**. **Settings audit** lists the 200 most recent settings decisions and emergency commands, newest first: each **Decision**, its **Section**, who made it (**By**), the **Reason** and when it was **Recorded**. Filter by any of them, or search. Nothing on it can be changed or removed.
+Select **Audit**. **Settings audit** lists every settings decision and emergency command, newest first: each **Decision**, its **Section**, who made it (**By**), the **Reason** and when it was **Recorded**. Filter by any of them, or search. Nothing on it can be changed or removed.
 
 ## Who can do what
 

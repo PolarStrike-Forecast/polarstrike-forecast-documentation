@@ -62,7 +62,7 @@ The counts include only what your clearance lets you read, so two people can see
 | **Automation proposal** | An automation rule asks to publish an indicator. See [Automate indicator curation](../settings/automation-rules.md). |
 | **You were mentioned** | Someone mentioned you in an investigation. |
 
-When more than six rows wait, **All** with the number opens every one in a list. When nothing waits, the panel says **Nothing waits for you.** The decisions a source's rules hold back also stand on **Sources**, **Held for review**. See [Operate sources and runs](../collect/operate-sources.md#decide-held-records).
+When more than six rows wait, **All** with the number opens every one in a list. When nothing waits, the panel says **Nothing needs a decision**. The decisions a source's rules hold back also stand on **Sources**, **Held for review**. See [Operate sources and runs](../collect/operate-sources.md#decide-held-records).
 
 ## Customize your Home
 
@@ -138,7 +138,7 @@ A Forecast clearance decides which records count for you. See [Assign clearances
 | You see | Why | What to do |
 | --- | --- | --- |
 | The counts are zero although sources ran | You have no Forecast clearance, or a low one. | Ask an administrator for a clearance. See [Assign clearances](../settings/clearances.md). |
-| **Nothing waits for you.** while colleagues have decisions | Your role takes none of these decisions. | Ask for the permission in the table above. |
+| **Nothing needs a decision** while colleagues have decisions | Your role takes none of these decisions. | Ask for the permission in the table above. |
 | A decision says it was already decided | A colleague decided it after your page loaded. | Nothing to do. The list updates by itself. |
 
 ## Next steps

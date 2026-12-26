@@ -65,9 +65,9 @@
 * [Limits](reference/limits.md)
 * [Error codes](reference/error-codes.md)
 
-## Working with other products
+## Working with other technologies
 
-* [Working with other products](other-products/README.md)
+* [Working with other technologies](other-products/README.md)
   * [Use Forecast intelligence in Atlas](other-products/atlas.md)
   * [Federate with another Forecast deployment](other-products/federation.md)
   * [Receive indicators from Frontier and Polaris](other-products/frontier-and-polaris.md)

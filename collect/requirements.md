@@ -72,7 +72,7 @@ A requirement needs at least one consumer, one essential element and a matching 
 Open a requirement from the list. Its workspace has these sections: **Direction**, **Essential elements**, **Collection**, **Matched evidence**, **Scenarios**, **Answers** and **Coverage and outcomes**.
 
 1. Select **Activate** and give a reason. When something is missing, the workspace names it.
-2. In **Matched evidence**, select **Run match**. Forecast proposes the intelligence that fits the scope; accept or reject each proposal.
+2. In **Matched evidence**, select **Run match**. Forecast proposes the intelligence that fits the scope, the best 100 at a time; accept or reject each proposal, and run the match again for the next ones.
 3. In **Answers**, write an answer for the whole requirement or for one essential element, cite the evidence you accepted, and submit it for review.
 4. A reviewer validates the answer or returns it with a reason. When every element is answered and validated, the requirement reads **Answered**.
 5. Ask the consumers how useful the answer was, and record what they say about its usefulness, its timeliness and the decision it informed.

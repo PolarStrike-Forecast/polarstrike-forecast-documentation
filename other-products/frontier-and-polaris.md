@@ -1,22 +1,22 @@
 ---
 description: "Receive indicators that Frontier analysts promote from AI security events, and let Polaris read the Forecast indicator store."
-tags: [Forecast, Frontier, Polaris, Cross-product]
+tags: [Forecast, Frontier, Polaris, Technologies]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-24"
 ---
 
 # Receive indicators from Frontier and Polaris
 
-Frontier and Polaris use Forecast as their indicator store when they run on the same Control Plane. Frontier adds to it when an analyst promotes an AI security event. Polaris reads it when its indicator store is managed by Forecast.
+Frontier and Polaris use Forecast as their indicator store when they are part of the same deployment. Frontier adds to it when an analyst promotes an AI security event. Polaris reads it when its indicator store is managed by Forecast.
 
 ## Before you begin
 
-- Frontier or Polaris on the same Control Plane as Forecast, each with an active License. See [Import a License](/docs/platform/administration/import-a-license.md).
+- Frontier or Polaris in the same deployment as Forecast, each with an active License. See [Import a License](/docs/platform/administration/import-a-license.md).
 - To promote from Frontier: `forecast:manage` and a Forecast clearance. See [Permissions](../reference/permissions.md) and [Assign clearances](../settings/clearances.md).
 
 ## Promote a Frontier event into Forecast
 
-In Frontier, open **Inspection**, then **AI IoCs**. On an event, open the row actions, select **Promote to Forecast indicator**, and confirm **Promote** in **Promote to a Forecast indicator**.
+In Frontier, open **Inspection**, then **AI indicators**. Select an indicator, then **Publish as an indicator**, and confirm.
 
 Forecast receives the file hash of the event as an indicator. Its confidence is the event's risk score, its severity and description come from the event, and it is tagged `ai-firewall`, `ai_ioc` and the kind of event.
 
@@ -31,11 +31,11 @@ The Frontier confirmation speaks of publishing the hash. Until it is published i
 
 ## What Forecast gives Polaris investigations
 
-When Forecast and Polaris run on the same Control Plane, Polaris investigations use Forecast without any setup:
+When Forecast and Polaris are part of the same deployment, Polaris investigations use Forecast without any setup:
 
 - Every alert is compared with the published indicators, with their scores and decay. A match moves the case up the queue and starts it with the match as evidence.
 - While a case runs, Polaris finds the reports, actors and campaigns behind a value, and may ask Forecast for an assessment.
-- When a case ends as a true positive, Polaris reports the indicators it confirmed, and Forecast records a sighting of each.
+- When a case ends as a true positive, Polaris reports the indicators it confirmed, and Forecast records a sighting of each. While Forecast does not run, the report waits and reaches it later.
 
 Polaris has its own sources and its own list of values beside Forecast. They never change what Forecast holds: add, score and expire indicators in Forecast here. See [Intelligence in Polaris](/docs/polaris/threat-intel/README.md#with-forecast).
 
@@ -49,6 +49,6 @@ Polaris has its own sources and its own list of values beside Forecast. They nev
 
 ## Next steps
 
-- [Working with other products](README.md)
+- [Working with other technologies](README.md)
 - [Work with indicators](../intelligence/catalog.md)
 - [Automate indicator curation](../settings/automation-rules.md)

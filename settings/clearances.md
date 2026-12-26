@@ -2,7 +2,7 @@
 description: "Give each person a Forecast role tier and the highest marking they may read, starting with the first administrator."
 tags: [Forecast, Clearances, TLP, Access]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Assign clearances
@@ -13,7 +13,7 @@ Clearance is explicit in Forecast. A person without a clearance cannot read mark
 | --- | --- |
 | See who may read what | [Read the clearances](#read-the-clearances) |
 | Give or change a clearance | [Set a clearance](#set-a-clearance) |
-| Start a new realm | [Assign the first administrator](#assign-the-first-administrator) |
+| Start a new tenant | [Assign the first administrator](#assign-the-first-administrator) |
 
 Open **Settings** in the Forecast navigation, then **Settings**, then **Clearances**.
 
@@ -35,14 +35,14 @@ Select a person to read or change their clearance.
 
 Select **Set a clearance**.
 
-1. **User.** An active user of the realm.
+1. **User.** An active user of the tenant.
 2. **Role tier.** **Analyst**, **Reviewer**, **Consumer** or **Admin**.
 3. **TLP ceiling.** The highest marking they may read. It starts at **TLP:AMBER**.
 4. **Save clearance** keeps it. Lowering a ceiling hides the higher-marked intelligence from them at once.
 
 ## Assign the first administrator
 
-In a realm with no clearance yet, the first one is fixed to **Admin** with **TLP:RED**, and it is the only time you may give a clearance to yourself. Select **Set a clearance**, choose yourself, and select **Save clearance**.
+In a tenant with no clearance yet, the first one is fixed to **Admin** with **TLP:RED**, and it is the only time you may give a clearance to yourself. Select **Set a clearance**, choose yourself, and select **Save clearance**.
 
 After that, nobody can change their own clearance, and nobody can grant a ceiling above their own.
 
@@ -62,7 +62,7 @@ An administrator grants these in roles. The names are the ones listed under **Id
 | **Save clearance** cannot be selected on your own clearance | Clearance administrators cannot change their own. | Ask another clearance administrator. |
 | The ceiling is refused | It is above your own ceiling. | Choose a lower ceiling, or ask someone with a higher one. |
 | The clearance is refused because you have none | You have no valid clearance yourself. | Ask a clearance administrator for one. |
-| The user is refused | They are not an active user of this realm. | Check the user in **Identity & Access**. |
+| The user is refused | They are not an active user of this tenant. | Check the user in **Identity & Access**. |
 | A person cannot see intelligence they should | Their ceiling is below its marking, or they are outside its organization or circle. | Raise the ceiling, or add them to the organization. See [Manage partner organizations](organizations.md). |
 
 ## Next steps

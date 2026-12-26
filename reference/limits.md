@@ -27,11 +27,9 @@ Forecast refuses a change or a request that goes past one of these limits, and t
 | Endpoint URL | 8 to 2,000 characters |
 | Interval | 1 minute to 30 days, and never below the **Minimum schedule** of the **Collection** policy (60 seconds unless changed) |
 | Timeout | 1 to 300 seconds |
-| Concurrency | 1 to 32 |
 | Records per run | Up to **Records per run** of the **Collection** policy (100,000 unless changed) |
-| Raw evidence retention | 1 to 36,500 days |
 | Validation sample size | 1 to 1,000 records |
-| A kept sample | 30 days |
+| A kept sample | 1 to 30 days |
 | One fetched document (a feed file, a page of results, a sample) | 128 MiB |
 
 ## Search and lookup
@@ -49,12 +47,13 @@ Forecast refuses a change or a request that goes past one of these limits, and t
 | Limit | Value |
 | --- | --- |
 | A file to import | 4 MB |
-| A table of indicators | 5,000 rows |
+| A table of indicators | 1 GB. The import stops after 10,000 refused rows. |
+| A table that stopped | Can be continued for 7 days |
 | One bulk action | 1,000 records |
 | A bulk action preview | Valid for 15 minutes; preview again after that |
 | Tags in one **Add tags** action | 1 to 20 tags of 1 to 64 characters |
 | A reason for a decision | 8 to 2,000 characters |
-| One export | 10,000 records |
+| One export | A file of up to 4 GB |
 | An export file | Downloadable for 7 days |
 | **Watch in SIEM** | 500 indicators per Detection Rule; a rule name of up to 200 characters |
 

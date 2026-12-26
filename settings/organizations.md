@@ -2,12 +2,12 @@
 description: "Create partner organizations, add their members, and see what depends on an organization before you delete it."
 tags: [Forecast, Organizations, Sharing]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Manage partner organizations
 
-An organization is a boundary inside the realm: intelligence it owns is visible to its members, within their clearance. Organizations also receive packages through audiences and consume requirements. The realm stays the hard boundary; an organization only narrows who sees what inside it.
+An organization is a boundary inside the tenant: intelligence it owns is visible to its members, within their clearance. Organizations also receive packages through audiences and consume requirements. The tenant stays the hard boundary; an organization only narrows who sees what inside it.
 
 | You want to | Read |
 | --- | --- |
@@ -65,7 +65,7 @@ An administrator grants these in roles. The names are the ones listed under **Id
 | The slug is refused | Another organization has it. | Choose another slug. |
 | **Assign another organization administrator first** | The member is its last administrator. | Make another member an administrator, then change this one. |
 | **Delete** is refused | Records, reports, grants, audiences or requirements still refer to it. | Reassign or remove them, as **Organization dependencies** lists. |
-| **Every user is already a member** | Nobody else can be added. | Add the user to the realm first in **Identity & Access**. |
+| **Every user is already a member** | Nobody else can be added. | Add the user to the tenant first in **Identity & Access**. |
 
 ## Next steps
 

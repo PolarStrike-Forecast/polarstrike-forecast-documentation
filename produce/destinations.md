@@ -7,7 +7,7 @@ updatedAt: "2026-12-12"
 
 # Set up a delivery destination
 
-A destination is where Forecast delivers intelligence for one audience: a TAXII collection that subscribers read, a MISP instance, a web address, an index in a security analytics product, a file export, or another PolarStrike product. A destination delivers only after a test of its current settings has passed.
+A destination is where Forecast delivers intelligence for one audience: a TAXII collection that subscribers read, a MISP instance, a web address, an index in a security analytics product, a file export, or another technology of the platform. A destination delivers only after a test of its current settings has passed.
 
 | You want to | Read |
 | --- | --- |
@@ -44,14 +44,14 @@ Below the fields, the sheet shows what the transport promises: how it protects t
 
 | Transport | What it does | What it asks for |
 | --- | --- | --- |
-| **TAXII collection** | Subscribers read the intelligence from the Forecast TAXII server. | **Subscriber API key**, **Collection ceiling** |
+| **TAXII collection** | Subscribers read the intelligence from the Forecast TAXII server. The destination shows the **Collection address** to give them. | **Subscriber API key**, **Collection ceiling** |
 | **MISP** | Forecast sends events to a MISP instance. | **Endpoint URL**, **Destination TLP ceiling**, the stored credential |
 | **Webhook** or **HTTP API** | Forecast sends each package to a web address. | **Endpoint URL**, **Destination TLP ceiling**, the stored credential |
 | **Elastic Security index** or **OpenSearch Security Analytics index** | Forecast adds signed intelligence and withdrawal notices to an index. | **HTTPS index URL**, **Destination TLP ceiling**, the stored credential |
-| **File export** | Forecast writes a file to an export location. | **Export reference**, **Destination TLP ceiling** |
-| **PolarStrike product** | Forecast hands hunt packages and detection proposals to another product of this deployment, such as Atlas. It takes no intelligence packages or subscriptions: products read live indicators directly. | **Receiving product**, **Destination TLP ceiling** |
+| **File export** | Forecast writes each package as a signed JSON file and keeps it. Select **Download file** on the delivery, and bring the file where it is needed. See [Follow deliveries](deliveries.md). | **Export reference**, a name for the files, and **Destination TLP ceiling** |
+| **PolarStrike technology** | Forecast hands hunt packages and detection proposals to another technology of this deployment, such as Atlas. It takes no intelligence packages or subscriptions: technologies read live indicators directly. | **Receiver**, **Destination TLP ceiling** |
 
-For the transports that send, you also set **Verify TLS certificates**, **Timeout, seconds** and **Maximum attempts**. Credentials are chosen from those stored for the platform; the sheet never shows their values. See [Use Forecast intelligence in Atlas](../other-products/atlas.md) for the PolarStrike product transport.
+For the transports that send, you also set **Verify TLS certificates**, **Timeout, seconds** and **Maximum attempts**. Credentials are chosen from those stored for the platform; the sheet never shows their values. See [Use Forecast intelligence in Atlas](../other-products/atlas.md) for the PolarStrike technology transport.
 
 {% hint style="info" %}
 Turn off **Verify TLS certificates** only for an internal endpoint whose certificate your organization issues itself.
@@ -98,7 +98,7 @@ An administrator grants these in roles. The names are the ones listed under **Id
 | **Activate** cannot be selected | No test of the current settings passed in the last 24 hours. | Select **Test**, fix what **Latest test checks** names, and test again. |
 | The test says the address is not allowed | The address leads somewhere Forecast may not connect to, such as an internal service address, or does not resolve. | Use the public address of the receiving service. |
 | The export reference is refused | It points outside the export location. | Give a name inside the export location, without steps such as `../`. |
-| **Receiving product** offers nothing | No other product of this deployment receives Forecast packages. | Ask an administrator which products are installed and licensed. |
+| **Receiver** offers nothing | No other technology of this deployment receives Forecast packages. | Ask an administrator which technologies are installed and licensed. |
 | **Audience** offers nothing | No audience is active. | Create or activate an audience first. See [Define audiences and handling policy](audiences.md). |
 | **Subscriber API key** offers nothing | The audience has no active recipient with a subscriber key. | Add the key as a recipient of the audience. |
 | The name is refused | Another destination has that name. | Choose another name. |

@@ -25,7 +25,7 @@ Open **Threat landscape**, then **Indicators**.
 
 1. **Indicators**, **Observables** and **Infrastructure** switch between the indicators, the raw values seen in evidence, and the servers and networks attackers run.
 2. **Type**, **Review status** and **Validity** keep the indicators of some kinds, those **Staged** or **Published**, and those **Active**, **Expiring in 7 days**, **Expired** or **Revoked**. **Search value or type** beside them finds an indicator by its value or its type.
-3. **Alert me on** sends you a notification when new indicators arrive at or above a severity. It starts at **Alerts off**.
+3. **Alert me on** sends you a notification when new indicators are published at or above a severity and your clearance lets you read them. Many at once, such as an import, are one notification. It starts at **Alerts off**.
 4. **Bulk action** runs one action on every indicator found. See [Run bulk actions and exports](../overview/jobs.md).
 5. **Import** brings in a table, a file or a text. See [Import intelligence](../collect/import.md).
 6. **Add indicator** adds one by hand. See [Add an indicator](#add-an-indicator).

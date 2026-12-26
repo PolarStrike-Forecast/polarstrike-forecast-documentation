@@ -42,7 +42,7 @@ Open **Sharing**, then **Delivery ledger**.
 
 ## Act on a delivery
 
-Select a delivery in the ledger to open its **Delivery receipt**: **Delivery details**, **Package integrity** with its **Fingerprint** and **Signature**, the **Publication policy** that allowed it, every one of the **Delivery attempts**, and the **Acknowledgements**.
+Select a delivery in the ledger to open its **Delivery receipt**: **Delivery details**, **Package integrity** with its **Fingerprint** and **Signature**, the **Publication policy** that allowed it, every one of the **Delivery attempts**, the **Retries and cancellation** with the person and the reason, and the **Acknowledgements**.
 
 | Action | What it does | Offered when |
 | --- | --- | --- |
@@ -51,6 +51,7 @@ Select a delivery in the ledger to open its **Delivery receipt**: **Delivery det
 | **Request acknowledgement** | Asks a workspace recipient to confirm receipt. | The delivery succeeded or was partial. |
 | **Record outcome** | Records a confirmation or a refusal you received another way. | The delivery succeeded, was partial or was withdrawn. |
 | **Download signed receipt** | Downloads the receipt, signed, for your records. | Always. |
+| **Download file** | Downloads the signed package that a **File export** wrote. After a withdrawal it is the notice of the withdrawal. | The destination is a file export and the delivery succeeded. |
 | **Open subject** | Opens the report or the record that was delivered. | Always. |
 
 An action that is not offered says why when you point at it.
@@ -107,7 +108,7 @@ An administrator grants these in roles. The names are the ones listed under **Id
 | **Retry delivery** is not offered | The destination is not active, or the package expired or was withdrawn. | Activate the destination, or deliver a new package. |
 | The withdrawal is refused | The name you typed does not match, or the reason is too short. | Type the name exactly and give a reason of at least 8 characters. |
 | A destination is listed as not told | It cannot receive a recall. | Tell its owner yourself. The withdrawal is recorded. |
-| A delivery to another product waits | That product's License is not active. | Ask an administrator to apply the License. |
+| A delivery to another technology waits | That technology's License is not active. | Ask an administrator to apply the License. |
 
 ## Next steps
 

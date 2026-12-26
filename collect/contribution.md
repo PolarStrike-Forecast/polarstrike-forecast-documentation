@@ -44,7 +44,7 @@ Counts include only what your clearance lets you see.
 
 Below the table, **Overlap** compares sources you pick in **Choose sources**: what each says that no other does (**Only from this source**) and the claims they share (**Shared claims**). The order says when each claim reached Forecast; identical content does not tell who copied whom.
 
-**Behavior and reviews** shows how one source's claims changed over time. **Verify** checks the signatures of its records, **New sample** takes a sample of its records to review, and **Record finding** keeps what you found. **Lineage integrity** checks that its receipts form an unbroken chain; **Verify lineage** runs the check and **Download signed receipt** saves the result.
+**Behavior and reviews** shows how one source's claims changed over time. **Verify** checks the signatures of its records, **New sample** takes a sample of its records to review, and **Record finding** keeps what you found. **Lineage integrity** checks each of its records: the stored document, the run it came with, its signature, and the exact place of every claim in it. **Verify lineage** starts the check in the background, says how many records are checked, and then what how many of them lack. **Download signed receipt** saves the signed result, and **Download results** a file with one line for each record; the receipt names the SHA-256 of that file.
 
 ## Watch for poisoning
 

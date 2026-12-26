@@ -53,6 +53,8 @@ https://reputation.example.com/api/v3/lookup/{value}
 - **Edit** changes its **Name**, **Request URL**, **Observable scope**, **Method** (GET, or POST that also sends the value) and **Timeout (seconds)**. **Save enricher** keeps the change.
 - **Delete** removes it after you confirm.
 
+What you promote from an alert is looked up right after, a few indicators at a time. **Enrich** on an indicator asks the providers again at once.
+
 Calls to providers count against the daily enrichment budget of the **Collection** policy (10,000 a day unless changed). See [Change Forecast policy](../settings/policy.md). What providers answer appears on the indicator and in Discover. See [Search intelligence in Discover](../intelligence/search.md).
 
 ## Who can do what

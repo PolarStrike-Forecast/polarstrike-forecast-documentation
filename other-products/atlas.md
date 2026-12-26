@@ -1,6 +1,6 @@
 ---
 description: "Turn Forecast indicators into Atlas Detection Rules, let Atlas match every live indicator in its Telemetry, deliver hunt and detection packages, and read the verdicts, sightings and questions Atlas sends back."
-tags: [Forecast, Atlas, Detection Rules, Cross-product]
+tags: [Forecast, Atlas, Detection Rules, Technologies]
 publishedAt: "2026-11-20"
 updatedAt: "2026-12-12"
 ---
@@ -41,11 +41,11 @@ A published **Windows account SID** is watched by one shared rule instead: **Wat
 
 ## Follow the rule in Atlas
 
-<figure><picture><source srcset="../.gitbook/assets/forecast-handoffs-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-handoffs.webp" alt="Product handoffs in Sharing with each Detection Rule handed to Atlas, its outcome in Atlas and when it was requested and last synchronized"></picture><figcaption><p>Product handoffs</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/forecast-handoffs-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-handoffs.webp" alt="Handoffs in Sharing with each Detection Rule handed to Atlas, its outcome in Atlas and when it was requested and last synchronized"></picture><figcaption><p>Handoffs</p></figcaption></figure>
 
-Open **Sharing**, then **Product handoffs**.
+Open **Sharing**, then **Handoffs**.
 
-1. **Handoff status**, **Product** and **Handoff type** narrow the list.
+1. **Handoff status**, **Receiver** and **Handoff type** narrow the list.
 2. **Handoff** names the rule and how many indicators it was written from. Select it to open the rule in Atlas.
 3. **Outcome** says what Atlas did: accepted or not, and whether the rule is enabled.
 4. **Timing** says when Forecast asked and when it last checked the rule in Atlas.
@@ -64,14 +64,14 @@ When an indicator becomes live, Atlas searches past logs for it once, so a newly
 
 ## Deliver packages to Atlas
 
-Add a destination of the type **PolarStrike product** and choose Atlas as the receiving product. Atlas takes two kinds of package:
+Add a destination of the type **PolarStrike technology** and choose Atlas as the receiver. Atlas takes two kinds of package:
 
 | Atlas receives | It becomes |
 | --- | --- |
 | A hunt | A planned hunt with its hypothesis, scope and queries. |
 | A detection proposal | A disabled draft rule that waits for review. |
 
-Intelligence packages and subscriptions do not go to a **PolarStrike product** destination. Atlas reads live indicators directly, as described in [Match indicators in Atlas Telemetry](#match-indicators-in-atlas-telemetry). To share intelligence with another system, use a TAXII, MISP or file destination.
+Intelligence packages and subscriptions do not go to a **PolarStrike technology** destination. Atlas reads live indicators directly, as described in [Match indicators in Atlas Telemetry](#match-indicators-in-atlas-telemetry). To share intelligence with another system, use a TAXII, MISP or file destination.
 
 See [Set up a delivery destination](../produce/destinations.md) and [Build and seal a package](../produce/packages.md). Withdrawing a package recalls it from Atlas; a planned hunt nobody started is archived.
 
@@ -91,13 +91,13 @@ See [Work with Forecast](/docs/atlas/security/alerts.md#work-with-forecast) in t
 
 ## Answer questions from Atlas
 
-<figure><picture><source srcset="../.gitbook/assets/forecast-product-requests-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-product-requests.webp" alt="Product requests in Sharing with the values Atlas analysts asked about, the product that asked, the state and the answer"></picture><figcaption><p>Product requests</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/forecast-product-requests-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/forecast-product-requests.webp" alt="Intelligence requests in Sharing with the values Atlas analysts asked about, the technology that asked, the state and the answer"></picture><figcaption><p>Intelligence requests</p></figcaption></figure>
 
-Atlas analysts ask Forecast about a value from an alert, a case or a search result. Forecast answers at once from its published indicators and evidence, within the asking analyst's own clearance. Open **Sharing**, then **Product requests**.
+Atlas analysts ask Forecast about a value from an alert, a case or a search result. Forecast answers at once from its published indicators and evidence, within the asking analyst's own clearance. Open **Sharing**, then **Intelligence requests**.
 
 1. **Request state** keeps the requests **Answered**, **Awaiting answer** or **Refused**.
 2. **Subject** is the value or the name asked about, and what kind of thing it is.
-3. **Asked by** names the product the question came from.
+3. **Asked by** names the technology the question came from.
 4. **Answer** says whether Forecast found something, holds nothing, or an analyst answered.
 
 **State** shows **Answered**, **Accepted** while the request awaits an answer, or **Refused**. Select a request to read its **Question**, the **Answer from the ledger** with the indicators and records Forecast found, and any **Analyst answer**. **Answer** adds yours, with the intelligence to point to; Atlas shows it on the same record.
@@ -109,8 +109,8 @@ An administrator grants these in roles. The names are the ones listed under **Id
 | To | You need |
 | --- | --- |
 | Use **Watch in SIEM** | `forecast:manage` |
-| Read product handoffs | `forecast:jobs.read` |
-| Send packages and answer product requests | `forecast:share` |
+| Read handoffs | `forecast:jobs.read` |
+| Send packages and answer intelligence requests | `forecast:share` |
 | See Forecast matches on an Atlas alert | `forecast:read` |
 | Promote values from an Atlas alert | `forecast:manage`, and `forecast:publish` to publish them at once |
 
@@ -128,4 +128,4 @@ An administrator grants these in roles. The names are the ones listed under **Id
 
 - [Work with indicators](../intelligence/catalog.md)
 - [Set up a delivery destination](../produce/destinations.md)
-- [Working with other products](README.md)
+- [Working with other technologies](README.md)
