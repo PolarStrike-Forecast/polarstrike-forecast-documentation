@@ -2,7 +2,7 @@
 description: "Import a STIX or MISP file, a table of indicators, a report or any text, and see what it holds before anything is kept."
 tags: [Forecast, Import]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-27"
 ---
 
 # Import intelligence
@@ -15,8 +15,8 @@ updatedAt: "2026-12-05"
 
 Open **Collection**, then **Sources**, and select **Import**. The same button stands on **Indicators**.
 
-1. **Choose a file, or drop it here.** JSON, CSV, TXT, MD or HTML, up to 4 MB. A table of indicators may have up to 1 GB.
-2. **Or paste a text**, such as an advisory, a message or a list of addresses and hashes.
+1. **File.** Select **Choose a file**, or drop the file there. JSON, CSV, TXT, MD or HTML, up to 4 MB. A table of indicators may have up to 1 GB. The field then shows the name and the size of the file, and the button beside them takes it away again.
+2. **Or paste a text**, such as an advisory, a message or a list of addresses and hashes. This field is there while no file is chosen.
 3. **Read as.** What Forecast recognized: **STIX 2.1 bundle**, **MISP export**, **Table of indicators (CSV)** or **Report or plain text**. Change it when it is wrong.
 4. **What it holds.** A file shows how many indicators, other records and connections it holds. A table shows its rows, or the first of them when it is larger than 4 MB. A text shows each address, domain, link, email address and hash found in it; untick what you do not want.
 5. **Import** keeps it.

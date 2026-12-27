@@ -2,7 +2,7 @@
 description: "Keep lists of known good values, such as your own addresses and popular domains, so that indicators matching them are flagged as likely false positives."
 tags: [Forecast, Warninglists, Noise]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-27"
 ---
 
 # Filter noise with known good values
@@ -37,9 +37,9 @@ Select **New warninglist**.
 
 1. **Name.** What the list holds.
 2. **Match type.** How a value matches an entry. See the table below.
-3. **Entries (one per line).** The known good values.
+3. **Entries (one per line).** The known good values. Type or paste them, or select **Choose a file** below the field to read them from a text file on your computer.
 
-**Create** saves the list, enabled. Open it later to **Edit** its definition, change its entries with **Save entries**, or **Delete** it. The lists Forecast provides cannot be changed or deleted; disable one instead, or create your own.
+**Create** saves the list, enabled. Open it later to **Edit** its definition, change its entries with **Save entries**, or **Delete** it. The entries of a list of your own can be read from a file there too. The lists Forecast provides cannot be changed or deleted; disable one instead, or create your own.
 
 | Match type | A value matches when |
 | --- | --- |
