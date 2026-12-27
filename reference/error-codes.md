@@ -22,7 +22,7 @@ When Forecast refuses something, the screen explains the cause and what to do. *
 
 | Code | Means | What to do |
 | --- | --- | --- |
-| `CLEARANCE_ASSIGNMENT_REQUIRED`, `CLEARANCE_UNASSIGNED` | You have no Forecast clearance. | Ask an administrator for one. See [Assign clearances](../settings/clearances.md). |
+| `CLEARANCE_UNASSIGNED` | You have no Forecast clearance. | Ask an administrator for one. See [Assign clearances](../settings/clearances.md). |
 | `QUEUE_KIND_FORBIDDEN` | Your role does not take this kind of decision. | Ask for the permission. See [Permissions](permissions.md). |
 | `FEATURE_NOT_LICENSED`, `PRODUCT_SOFT_LOCKED`, `PRODUCT_HARD_LOCKED` | The Forecast License, or the License of the receiver, is not active. | Ask an administrator to apply the License. |
 | `VERSION_CONFLICT` | Someone changed the record after you opened it. | Reload the page and make your change again. |
