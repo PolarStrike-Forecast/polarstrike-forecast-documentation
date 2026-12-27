@@ -2,7 +2,7 @@
 description: "Set how long each kind of Forecast record stays, read the daily retention passes, and protect records from them with legal holds."
 tags: [Forecast, Retention, Legal hold]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-24"
+updatedAt: "2026-12-27"
 ---
 
 # Manage retention and legal holds
@@ -23,7 +23,7 @@ Open **Settings** in the Forecast navigation, then **Settings**.
 
 Select **Retention periods**. It is a policy section: changes go through a draft, a simulation and an approval. See [Change Forecast policy](policy.md).
 
-1. **Source records.** Days the records collected from sources stay. 365 unless changed.
+1. **Source records.** Days the records collected from sources stay. 365 unless changed. Finished work that brought nothing new leaves the database with the same days, also before a policy is published: reads of a source without a new record, questions to enrichment services, runs of automation rules, matches of watches and the counts per day.
 2. **Assertions.** Days the claims taken from them stay. 1,095 unless changed.
 3. **Reports.** Days finished reports stay. 2,555 unless changed.
 4. **Governance events.** Days the record of each decision and change stays in the database. 2,555 unless changed. After that, it stays in the Index `forecast-activity`, as long as the Indexer policy of that Index keeps it.
