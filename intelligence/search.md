@@ -2,7 +2,7 @@
 description: "Search every intelligence record in Discover with StrikeQL, narrow it by field and time, open a record and keep a search."
 tags: [Forecast, Discover, Search]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-08"
+updatedAt: "2027-01-01"
 ---
 
 # Search intelligence in Discover
@@ -45,6 +45,7 @@ An address, a domain, a hash or a name needs nothing else. To be exact, name a f
 | `source:"Malicious web addresses" AND NOT status:revoked` | What one source reports that still stands |
 | `name IN (203.0.113.45, update-check.example.net, 44d88612fea8a8f36de82e1278abb02f)` | Which values of a list Forecast knows. A list can hold tens of thousands of values. |
 | `type:vulnerability AND NOT _exists_:cvss` | Vulnerabilities without a CVSS score. `_exists_:` finds the records that hold a field |
+| `severity != low` | Records with another severity than low. `NOT severity = low` also finds records without a severity |
 
 Combine conditions with `AND`, `OR`, `NOT` and brackets. Put text with a space in quotes. `*` stands for any text and `?` for one character. Inside quotes, write `\*` and `\?` for the characters themselves. The search underlines what it cannot read and says why.
 
