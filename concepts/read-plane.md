@@ -2,7 +2,7 @@
 description: "How a Forecast Indexer makes searches faster, what a page shows when its results lag behind, and what happens without an Indexer."
 tags: [Forecast, Concepts, Indexer, Search]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-24"
+updatedAt: "2027-01-01"
 ---
 
 # Search freshness
@@ -23,7 +23,7 @@ Forecast can keep a searchable copy of its intelligence, sightings and decisions
 | Decisions | What waits for a person, recalculated often because how urgent a decision is depends on the time. |
 | Activity | What people and services did in Forecast. |
 
-Forecast brings the copies up to date in batches. When a copy falls more than two minutes behind, the pages that can read the records directly do so. One Forecast Indexer keeps each copy. When it is removed, or set to take no new records, Forecast makes the copy again on another one and reads the records directly until it is complete. Without a Forecast Indexer, every list still shows the current records your clearance allows. To add one, see [Enroll an Indexer](/docs/platform/infrastructure/enroll-an-indexer.md). To decide where it runs, see [Plan your Indexers](/docs/platform/infrastructure/plan-your-indexers.md).
+Forecast brings the copies up to date in batches. When a copy falls more than two minutes behind, the pages that can read the records directly do so. With several Forecast Indexers, one of them keeps these copies, and the platform names it. An Indexer that [keeps a copy](/docs/platform/infrastructure/plan-your-indexers.md#keep-a-copy-on-another-computer) can go on for it when it is lost. Otherwise Forecast makes the copies again on another one. Until they are complete, and while the Indexer does not answer, Forecast reads the records directly. Without a Forecast Indexer, every list still shows the current records your clearance allows. To add one, see [Enroll an Indexer](/docs/platform/infrastructure/enroll-an-indexer.md). To decide where it runs, see [Plan your Indexers](/docs/platform/infrastructure/plan-your-indexers.md).
 
 ## Read a freshness note
 
