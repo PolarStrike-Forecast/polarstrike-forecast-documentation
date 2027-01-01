@@ -21,8 +21,9 @@ Forecast can keep a searchable copy of its intelligence, sightings and decisions
 | Intelligence | Indicators, intelligence records and their connections. |
 | Sightings | Where indicators were observed. |
 | Decisions | What waits for a person, recalculated often because how urgent a decision is depends on the time. |
+| Activity | What people and services did in Forecast. |
 
-Forecast brings the copies up to date in batches. When a copy falls more than two minutes behind, the pages that can read the records directly do so. Without a Forecast Indexer, every list still shows the current records your clearance allows. To add one, see [Enroll an Indexer](/docs/platform/infrastructure/enroll-an-indexer.md). To decide where it runs, see [Plan your Indexers](/docs/platform/infrastructure/plan-your-indexers.md).
+Forecast brings the copies up to date in batches. When a copy falls more than two minutes behind, the pages that can read the records directly do so. One Forecast Indexer keeps each copy. When it is removed, or set to take no new records, Forecast makes the copy again on another one and reads the records directly until it is complete. Without a Forecast Indexer, every list still shows the current records your clearance allows. To add one, see [Enroll an Indexer](/docs/platform/infrastructure/enroll-an-indexer.md). To decide where it runs, see [Plan your Indexers](/docs/platform/infrastructure/plan-your-indexers.md).
 
 ## Read a freshness note
 

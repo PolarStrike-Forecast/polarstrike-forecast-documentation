@@ -26,7 +26,7 @@ Select **Retention periods**. It is a policy section: changes go through a draft
 1. **Source records.** Days the records collected from sources stay. 365 unless changed. Finished work that brought nothing new leaves the database with the same days, also before a policy is published: reads of a source without a new record, questions to enrichment services, runs of automation rules, matches of watches and the counts per day.
 2. **Assertions.** Days the claims taken from them stay. 1,095 unless changed.
 3. **Reports.** Days finished reports stay. 2,555 unless changed.
-4. **Governance events.** Days the record of each decision and change stays in the database. 2,555 unless changed. After that, it stays in the Index `forecast-activity`, as long as the Indexer policy of that Index keeps it.
+4. **Governance events.** Days the record of each decision and change stays in the database. 2,555 unless changed. After that, it stays in the Index `forecast-activity`, as long as that Index keeps its records. An Indexer that takes over the Index later does not get what had left the database before.
 5. **Legal holds block deletion.** A legal hold stops retention from removing what it covers.
 6. **Archive before delete.** Records are archived before they leave the working set.
 
