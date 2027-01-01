@@ -44,8 +44,9 @@ An address, a domain, a hash or a name needs nothing else. To be exact, name a f
 | `name:APT*` | Records whose name starts with APT |
 | `source:"Malicious web addresses" AND NOT status:revoked` | What one source reports that still stands |
 | `name IN (203.0.113.45, update-check.example.net, 44d88612fea8a8f36de82e1278abb02f)` | Which values of a list Forecast knows. A list can hold tens of thousands of values. |
+| `type:vulnerability AND NOT _exists_:cvss` | Vulnerabilities without a CVSS score. `_exists_:` finds the records that hold a field |
 
-Combine conditions with `AND`, `OR`, `NOT` and brackets. Put text with a space in quotes. The search underlines what it cannot read and says why.
+Combine conditions with `AND`, `OR`, `NOT` and brackets. Put text with a space in quotes. `*` stands for any text and `?` for one character. Inside quotes, write `\*` and `\?` for the characters themselves. The search underlines what it cannot read and says why.
 
 | Field | Holds |
 | --- | --- |
