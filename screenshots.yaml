@@ -77,7 +77,7 @@
 # Search intelligence in Discover (intelligence/search.md)
 - file: forecast-discover.webp
   route: /console/forecast/discover?q=type%3Aintrusion-set&sort=relationships
-  wait_for: "role=button[name=/^Open document from/]"
+  wait_for: "role=button[name=/^Open record from/]"
   callouts:
     - {target: "role=button[name=/^Records/] >> nth=0", side: bottom}
     - {target: "role=button[name='Search'] >> xpath=..", side: bottom}
@@ -90,9 +90,9 @@
   caption: "Discover"
 - file: forecast-discover-record.webp
   route: /console/forecast/discover?q=type%3Aintrusion-set&sort=relationships
-  wait_for: "role=button[name=/^Open document from/]"
+  wait_for: "role=button[name=/^Open record from/]"
   steps:
-    - click: "role=button[name=/^Open document from/] >> nth=0"
+    - click: "role=button[name=/^Open record from/] >> nth=0"
     - wait_for: "role=dialog"
   callouts:
     - {target: "role=dialog >> :text-is('Type') >> xpath=../..", side: right}
@@ -103,7 +103,7 @@
   caption: "A record"
 - file: forecast-discover-actions.webp
   route: /console/forecast/discover?q=type%3Aintrusion-set
-  wait_for: "role=button[name=/^Open document from/]"
+  wait_for: "role=button[name=/^Open record from/]"
   steps:
     - click: "role=button[name='Search actions']"
     - wait_for: "text=Copy the link"
